@@ -3,14 +3,7 @@
 
 > A distributed client/server application that monitors real-time aircraft fuel consumption using live telemetry data transmitted over TCP/IP.
 
----
 
-## Team Members
-- Mohammed Sujahat Ali
-- Tao Boyce
-- Alexa Bowman
-
----
 
 ## Project Overview
 
