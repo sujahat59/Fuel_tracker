@@ -1,0 +1,41 @@
+\doxysection{Telemetry\+File\+Reader.\+h}
+\hypertarget{_telemetry_file_reader_8h_source}{}\label{_telemetry_file_reader_8h_source}\index{FuelTracker/TelemetryFileReader.h@{FuelTracker/TelemetryFileReader.h}}
+\doxymbox{\hyperlink{_telemetry_file_reader_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_telemetry_record_8h}{TelemetryRecord.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ TelemetryFileReader.h}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ Opens\ a\ telemetry\ CSV,\ reads\ +\ validates\ line\ by\ line.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ Skips\ malformed,\ out-\/of-\/order,\ and\ invalid\ records.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ Max\ plausible\ fuel\ for\ any\ aircraft\ in\ the\ data\ files\ (gallons)}}
+\DoxyCodeLine{00013\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{_telemetry_file_reader_8h_adcc2c25b37a15584eb12eeb371ec1d05}{MAX\_FUEL\_GALLONS}}\ =\ 50000.0f;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_telemetry_file_reader_a4a4746d05f08936ce26f58b8ee56b40c}{TelemetryFileReader}}\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_telemetry_file_reader_a4a4746d05f08936ce26f58b8ee56b40c}{TelemetryFileReader}}(\textcolor{keyword}{const}\ std::string\&\ filePath);}
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader_abda2d86a1195c6865a8cb7d209d93571}{\string~TelemetryFileReader}}();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ and\ fills\ 'record'\ if\ a\ valid\ record\ was\ read.}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Returns\ false\ on\ EOF\ or\ unrecoverable\ error.}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_telemetry_file_reader_ae0ecf443216ab1cc3721f4a3eee17c90}{getNextRecord}}(\doxymbox{\hyperlink{struct_telemetry_record}{TelemetryRecord}}\&\ record);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_telemetry_file_reader_a72e0ae42f0b07f3c3bf5bd8a38a1e5c8}{isOpen}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{class_telemetry_file_reader_adf5bca848ca9ff3f1a19adcbb3e0935d}{recordsRead}}()\textcolor{keyword}{\ \ \ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_telemetry_file_reader_a60ef4c96b0171e98afc21beb30687def}{m\_recordsRead}};\ \}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{class_telemetry_file_reader_a0b8f6746e02cc31527bffad614203a57}{recordsSkipped}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_telemetry_file_reader_ab35ea326df940518ecc839fff52de0ef}{m\_recordsSkipped}};\ \}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00029\ \ \ \ \ std::ifstream\ \doxymbox{\hyperlink{class_telemetry_file_reader_a94f4240af588452ad48475edff9ea9b6}{m\_file}};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader_a909e36f76a10f124387618b3424c03f4}{m\_prevTimestamp}}\ \ \ =\ -\/1.0;}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader_a124f40726022597df127b7dc1a73e6a0}{m\_prevFuel}}\ \ \ \ \ \ \ \ =\ -\/1.0f;}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader_a60ef4c96b0171e98afc21beb30687def}{m\_recordsRead}}\ \ \ \ \ =\ 0;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader_ab35ea326df940518ecc839fff52de0ef}{m\_recordsSkipped}}\ \ =\ 0;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader_a753cf6ce6b94852de7ddbb891720b6d9}{m\_lineNumber}}\ \ \ \ \ \ =\ 0;}
+\DoxyCodeLine{00035\ \};}
+
+\end{DoxyCode}

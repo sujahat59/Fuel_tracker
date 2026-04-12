@@ -1,0 +1,108 @@
+\doxysection{Plane\+Data\+Store Class Reference}
+\hypertarget{class_plane_data_store}{}\label{class_plane_data_store}\index{PlaneDataStore@{PlaneDataStore}}
+
+
+{\ttfamily \+\#include $<$Plane\+Data\+Store.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_plane_data_store_ac3325c713d48845d855b92885b507001}{Plane\+Data\+Store}} ()
+\item 
+\doxymbox{\hyperlink{class_plane_data_store_af5f506393f9c09c442a2ba2bba39da6d}{\texorpdfstring{$\sim$}{\string~}\+Plane\+Data\+Store}} ()
+\item 
+bool \doxymbox{\hyperlink{class_plane_data_store_a73e9a1637c217951145c32428b29e18b}{open}} (const std::\+string \&db\+Path="{}telemetry.\+db"{})
+\item 
+void \doxymbox{\hyperlink{class_plane_data_store_a233689c5ed6471af69e68f1b98d10067}{store\+Flight}} (uint32\+\_\+t plane\+ID, double avg\+Fuel\+Consumption, int packet\+Count)
+\item 
+double \doxymbox{\hyperlink{class_plane_data_store_a6f567791f3aa2d0461d11ea1387d1bd7}{get\+Lifetime\+Avg}} (uint32\+\_\+t plane\+ID)
+\item 
+void \doxymbox{\hyperlink{class_plane_data_store_a1cca1254fdd9dceabb1365efed399d41}{close}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_plane_data_store_a676de9273ec44b01b28278688ac3403b}{create\+Table\+If\+Not\+Exists}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_plane_data_store_a0287e51b2a1a45a7eae078cf42003b89}{m\+\_\+db}} = nullptr
+\item 
+std::\+mutex \doxymbox{\hyperlink{class_plane_data_store_a80b3a120c1766e632879723b234a1e75}{m\+\_\+mutex}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_plane_data_store_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_plane_data_store_ac3325c713d48845d855b92885b507001}\index{PlaneDataStore@{PlaneDataStore}!PlaneDataStore@{PlaneDataStore}}
+\index{PlaneDataStore@{PlaneDataStore}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{PlaneDataStore()}{PlaneDataStore()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_ac3325c713d48845d855b92885b507001} 
+Plane\+Data\+Store::\+\+Plane\+Data\+Store (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_plane_data_store_af5f506393f9c09c442a2ba2bba39da6d}\index{PlaneDataStore@{PlaneDataStore}!````~PlaneDataStore@{\texorpdfstring{$\sim$}{\string~}PlaneDataStore}}
+\index{````~PlaneDataStore@{\texorpdfstring{$\sim$}{\string~}PlaneDataStore}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}PlaneDataStore()}{\string~PlaneDataStore()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_af5f506393f9c09c442a2ba2bba39da6d} 
+Plane\+Data\+Store::\+\texorpdfstring{$\sim$}{\string~}\+Plane\+Data\+Store (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_plane_data_store_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_plane_data_store_a1cca1254fdd9dceabb1365efed399d41}\index{PlaneDataStore@{PlaneDataStore}!close@{close}}
+\index{close@{close}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a1cca1254fdd9dceabb1365efed399d41} 
+void Plane\+Data\+Store::\+close (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_plane_data_store_a676de9273ec44b01b28278688ac3403b}\index{PlaneDataStore@{PlaneDataStore}!createTableIfNotExists@{createTableIfNotExists}}
+\index{createTableIfNotExists@{createTableIfNotExists}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{createTableIfNotExists()}{createTableIfNotExists()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a676de9273ec44b01b28278688ac3403b} 
+void Plane\+Data\+Store::\+create\+Table\+If\+Not\+Exists (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_plane_data_store_a6f567791f3aa2d0461d11ea1387d1bd7}\index{PlaneDataStore@{PlaneDataStore}!getLifetimeAvg@{getLifetimeAvg}}
+\index{getLifetimeAvg@{getLifetimeAvg}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{getLifetimeAvg()}{getLifetimeAvg()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a6f567791f3aa2d0461d11ea1387d1bd7} 
+double Plane\+Data\+Store::\+get\+Lifetime\+Avg (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_plane_data_store_a73e9a1637c217951145c32428b29e18b}\index{PlaneDataStore@{PlaneDataStore}!open@{open}}
+\index{open@{open}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{open()}{open()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a73e9a1637c217951145c32428b29e18b} 
+bool Plane\+Data\+Store::\+open (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{db\+Path}{ = {\ttfamily "{}telemetry.db"{}}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_plane_data_store_a233689c5ed6471af69e68f1b98d10067}\index{PlaneDataStore@{PlaneDataStore}!storeFlight@{storeFlight}}
+\index{storeFlight@{storeFlight}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{storeFlight()}{storeFlight()}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a233689c5ed6471af69e68f1b98d10067} 
+void Plane\+Data\+Store::\+store\+Flight (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{, }\item[{double}]{avg\+Fuel\+Consumption}{, }\item[{int}]{packet\+Count}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_plane_data_store_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_plane_data_store_a0287e51b2a1a45a7eae078cf42003b89}\index{PlaneDataStore@{PlaneDataStore}!m\_db@{m\_db}}
+\index{m\_db@{m\_db}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{m\_db}{m\_db}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a0287e51b2a1a45a7eae078cf42003b89} 
+\doxymbox{\hyperlink{structsqlite3}{sqlite3}}\texorpdfstring{$\ast$}{*} Plane\+Data\+Store::\+m\+\_\+db = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_plane_data_store_a80b3a120c1766e632879723b234a1e75}\index{PlaneDataStore@{PlaneDataStore}!m\_mutex@{m\_mutex}}
+\index{m\_mutex@{m\_mutex}!PlaneDataStore@{PlaneDataStore}}
+\doxysubsubsection{\texorpdfstring{m\_mutex}{m\_mutex}}
+{\footnotesize\ttfamily \label{class_plane_data_store_a80b3a120c1766e632879723b234a1e75} 
+std::\+mutex Plane\+Data\+Store::\+m\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+Fuel\+Tracker\+\_\+\+Server/\+\doxymbox{\hyperlink{_plane_data_store_8h}{Plane\+Data\+Store.\+h}}\item 
+Fuel\+Tracker\+\_\+\+Server/\+\doxymbox{\hyperlink{_plane_data_store_8cpp}{Plane\+Data\+Store.\+cpp}}\end{DoxyCompactItemize}

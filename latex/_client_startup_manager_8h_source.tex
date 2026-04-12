@@ -1,0 +1,24 @@
+\doxysection{Client\+Startup\+Manager.\+h}
+\hypertarget{_client_startup_manager_8h_source}{}\label{_client_startup_manager_8h_source}\index{FuelTracker/ClientStartupManager.h@{FuelTracker/ClientStartupManager.h}}
+\doxymbox{\hyperlink{_client_startup_manager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_client_config_8h}{ClientConfig.h}}"{}}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ ClientStartupManager.h}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ Parses\ args,\ initializes\ Winsock,\ returns\ ClientConfig.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ PlaneID\ is\ left\ as\ 0\ here\ —\ filled\ in\ by\ ConnectionManager}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ after\ the\ server\ sends\ it.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_client_startup_manager}{ClientStartupManager}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{//\ Returns\ a\ populated\ ClientConfig\ or\ exits\ the\ process\ on\ error.}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{struct_client_config}{ClientConfig}}\ \doxymbox{\hyperlink{class_client_startup_manager_a343621ea8b238ed9bc80e322156bd7e7}{initialize}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[]);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ Cleans\ up\ Winsock.\ Call\ once\ at\ process\ exit.}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_client_startup_manager_a7553e37648bb58597b794e6790397cc7}{shutdown}}();}
+\DoxyCodeLine{00018\ \};}
+
+\end{DoxyCode}

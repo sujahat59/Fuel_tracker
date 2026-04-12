@@ -1,0 +1,2314 @@
+\doxysection{Fuel\+Tracker\+\_\+\+Server/\+sqlite3ext.h File Reference}
+\hypertarget{sqlite3ext_8h}{}\label{sqlite3ext_8h}\index{FuelTracker\_Server/sqlite3ext.h@{FuelTracker\_Server/sqlite3ext.h}}
+{\ttfamily \+\#include "{}sqlite3.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5b70e8f70abf0266ea0ab0718be8fbe7}{sqlite3\+\_\+aggregate\+\_\+context}}~sqlite3\+\_\+api-\/$>$aggregate\+\_\+context
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af7cb76c994955673f6dd16c87a4f459c}{sqlite3\+\_\+aggregate\+\_\+count}}~sqlite3\+\_\+api-\/$>$aggregate\+\_\+count
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a2af0c9b2f25b4a1ce96832901c06b4f4}{sqlite3\+\_\+bind\+\_\+blob}}~sqlite3\+\_\+api-\/$>$bind\+\_\+blob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4c3ecd9d71d4094e3bd423f3048868a4}{sqlite3\+\_\+bind\+\_\+double}}~sqlite3\+\_\+api-\/$>$bind\+\_\+double
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a669c2fc38fbdb799d1d3e893d6c67d02}{sqlite3\+\_\+bind\+\_\+int}}~sqlite3\+\_\+api-\/$>$bind\+\_\+int
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4d1e58af993114ecf7320e663198a9d6}{sqlite3\+\_\+bind\+\_\+int64}}~sqlite3\+\_\+api-\/$>$bind\+\_\+int64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac497af667eae97cdcd2b1a1bb6634ee8}{sqlite3\+\_\+bind\+\_\+null}}~sqlite3\+\_\+api-\/$>$bind\+\_\+null
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_acc3f1ceff0abd75bf7c8b3a7a9cef244}{sqlite3\+\_\+bind\+\_\+parameter\+\_\+count}}~sqlite3\+\_\+api-\/$>$bind\+\_\+parameter\+\_\+count
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_acc9f14dabdd9aa714180679f494494d1}{sqlite3\+\_\+bind\+\_\+parameter\+\_\+index}}~sqlite3\+\_\+api-\/$>$bind\+\_\+parameter\+\_\+index
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae427e850aaf68586df093dbe2a1ad1e5}{sqlite3\+\_\+bind\+\_\+parameter\+\_\+name}}~sqlite3\+\_\+api-\/$>$bind\+\_\+parameter\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad5a3956d9cff2cc0d9ea1d625256752d}{sqlite3\+\_\+bind\+\_\+text}}~sqlite3\+\_\+api-\/$>$bind\+\_\+text
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aee02a7659dcf7c5722b3386baa477864}{sqlite3\+\_\+bind\+\_\+text16}}~sqlite3\+\_\+api-\/$>$bind\+\_\+text16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a992bdd5d36c6289912383e56d326a68b}{sqlite3\+\_\+bind\+\_\+value}}~sqlite3\+\_\+api-\/$>$bind\+\_\+value
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9fdfbe02b93c8761669375e93f4aad51}{sqlite3\+\_\+busy\+\_\+handler}}~sqlite3\+\_\+api-\/$>$busy\+\_\+handler
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a175093b67931e94480c5b132c811bf90}{sqlite3\+\_\+busy\+\_\+timeout}}~sqlite3\+\_\+api-\/$>$busy\+\_\+timeout
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0c99cafd903d7f279b0466e5ded49e85}{sqlite3\+\_\+changes}}~sqlite3\+\_\+api-\/$>$\doxymbox{\hyperlink{sqlite3_8c_a098b9c6a88d2ab91cdcbd5ee0b4bfe7f}{changes}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac36da05eff28af77a70643b533a0277c}{sqlite3\+\_\+close}}~sqlite3\+\_\+api-\/$>$close
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_acf8a6dc9a63499514806cf0364f2e47a}{sqlite3\+\_\+collation\+\_\+needed}}~sqlite3\+\_\+api-\/$>$collation\+\_\+needed
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a569903211e0292b83c5f302e60230e71}{sqlite3\+\_\+collation\+\_\+needed16}}~sqlite3\+\_\+api-\/$>$collation\+\_\+needed16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae37e3cd01bfd2bb8ab4896ad4d031315}{sqlite3\+\_\+column\+\_\+blob}}~sqlite3\+\_\+api-\/$>$column\+\_\+blob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a70a578aaf641aeaf66d27c7e203fbe41}{sqlite3\+\_\+column\+\_\+bytes}}~sqlite3\+\_\+api-\/$>$column\+\_\+bytes
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aadca095db7975c4bca9b603a0c77a699}{sqlite3\+\_\+column\+\_\+bytes16}}~sqlite3\+\_\+api-\/$>$column\+\_\+bytes16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_add1d25d1035f6d917893afdfc1daa625}{sqlite3\+\_\+column\+\_\+count}}~sqlite3\+\_\+api-\/$>$column\+\_\+count
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6f0fcdb63c4a0815253ceb1d859d7109}{sqlite3\+\_\+column\+\_\+database\+\_\+name}}~sqlite3\+\_\+api-\/$>$column\+\_\+database\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a2ef5f71b86dcef9db4b62361a5fc4f61}{sqlite3\+\_\+column\+\_\+database\+\_\+name16}}~sqlite3\+\_\+api-\/$>$column\+\_\+database\+\_\+name16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9330c3aafa88a2214e60f560c60068e5}{sqlite3\+\_\+column\+\_\+decltype}}~sqlite3\+\_\+api-\/$>$column\+\_\+decltype
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9f47bf6b2235d5fe0e5634a27ebc47c8}{sqlite3\+\_\+column\+\_\+decltype16}}~sqlite3\+\_\+api-\/$>$column\+\_\+decltype16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a2613ba42f65dc1cde0bc7b0e72fbda49}{sqlite3\+\_\+column\+\_\+double}}~sqlite3\+\_\+api-\/$>$column\+\_\+double
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa9594880e23b6c7ed21fb348effc4488}{sqlite3\+\_\+column\+\_\+int}}~sqlite3\+\_\+api-\/$>$column\+\_\+int
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a655cbdf2f7e4f62f86cc7292336f1259}{sqlite3\+\_\+column\+\_\+int64}}~sqlite3\+\_\+api-\/$>$column\+\_\+int64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0054f2cc7b7fca4cae776b2ba76aa063}{sqlite3\+\_\+column\+\_\+name}}~sqlite3\+\_\+api-\/$>$column\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0f621ef2f68a7328779381edbab3a8d3}{sqlite3\+\_\+column\+\_\+name16}}~sqlite3\+\_\+api-\/$>$column\+\_\+name16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa002b46ac36ec4db054d42601ecb2d7c}{sqlite3\+\_\+column\+\_\+origin\+\_\+name}}~sqlite3\+\_\+api-\/$>$column\+\_\+origin\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_abe48c0de79aba43c96a531ed39cdc1cf}{sqlite3\+\_\+column\+\_\+origin\+\_\+name16}}~sqlite3\+\_\+api-\/$>$column\+\_\+origin\+\_\+name16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a175fff33938bc99dc2244d76f1657b07}{sqlite3\+\_\+column\+\_\+table\+\_\+name}}~sqlite3\+\_\+api-\/$>$column\+\_\+table\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac36e79cbbec7d09cb7c712e24c0a9701}{sqlite3\+\_\+column\+\_\+table\+\_\+name16}}~sqlite3\+\_\+api-\/$>$column\+\_\+table\+\_\+name16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad3e37871a589c0a40776da550b1cbff8}{sqlite3\+\_\+column\+\_\+text}}~sqlite3\+\_\+api-\/$>$column\+\_\+text
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab2638455057c5c0c23ec1876adfc759c}{sqlite3\+\_\+column\+\_\+text16}}~sqlite3\+\_\+api-\/$>$column\+\_\+text16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9bb17d244d4ab3a2de75919ebd558533}{sqlite3\+\_\+column\+\_\+type}}~sqlite3\+\_\+api-\/$>$column\+\_\+type
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aaca33d8fbc38068733fae97ab6d8da37}{sqlite3\+\_\+column\+\_\+value}}~sqlite3\+\_\+api-\/$>$column\+\_\+value
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aeed6788e6ff278302bb0d7bf70348687}{sqlite3\+\_\+commit\+\_\+hook}}~sqlite3\+\_\+api-\/$>$commit\+\_\+hook
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5ce735457fad348f2d846b8210b1254a}{sqlite3\+\_\+complete}}~sqlite3\+\_\+api-\/$>$complete
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a1fe7bb1f823b23d593e0a07a655ab4a1}{sqlite3\+\_\+complete16}}~sqlite3\+\_\+api-\/$>$complete16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aadefc09a127c291d71058f17cf8c63e9}{sqlite3\+\_\+create\+\_\+collation}}~sqlite3\+\_\+api-\/$>$create\+\_\+collation
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab19f981ae6e5c4a4cda45070fd05cf3a}{sqlite3\+\_\+create\+\_\+collation16}}~sqlite3\+\_\+api-\/$>$create\+\_\+collation16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae3c640fe16b24653ed7ac97fb43feee7}{sqlite3\+\_\+create\+\_\+function}}~sqlite3\+\_\+api-\/$>$create\+\_\+function
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a33db4163d0b258ec2766e7432f487631}{sqlite3\+\_\+create\+\_\+function16}}~sqlite3\+\_\+api-\/$>$create\+\_\+function16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae1665ab99acb29152caf2ade33bd0cdc}{sqlite3\+\_\+create\+\_\+module}}~sqlite3\+\_\+api-\/$>$create\+\_\+module
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a91fa9f931477ded7d6c24f8032e42fe0}{sqlite3\+\_\+create\+\_\+module\+\_\+v2}}~sqlite3\+\_\+api-\/$>$create\+\_\+module\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3d96fdcde6ff97648921ba960ca6fe21}{sqlite3\+\_\+data\+\_\+count}}~sqlite3\+\_\+api-\/$>$data\+\_\+count
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5c95e4dafe6a0276efb32006404d0f27}{sqlite3\+\_\+db\+\_\+handle}}~sqlite3\+\_\+api-\/$>$db\+\_\+handle
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad57ba6ae77198c18526bef17988912ca}{sqlite3\+\_\+declare\+\_\+vtab}}~sqlite3\+\_\+api-\/$>$declare\+\_\+vtab
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a1cae12dad43436e3225f356eedab8420}{sqlite3\+\_\+enable\+\_\+shared\+\_\+cache}}~sqlite3\+\_\+api-\/$>$enable\+\_\+shared\+\_\+cache
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a95fe9dc5ea8134767e34929704ff10ea}{sqlite3\+\_\+errcode}}~sqlite3\+\_\+api-\/$>$errcode
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a90bf442fe50931fed4d4bb38a66cc38d}{sqlite3\+\_\+errmsg}}~sqlite3\+\_\+api-\/$>$errmsg
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a90b13374788ddf4e4bb3a3da8febeb8b}{sqlite3\+\_\+errmsg16}}~sqlite3\+\_\+api-\/$>$errmsg16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af6cef973040e9df247dab3925cd43f06}{sqlite3\+\_\+exec}}~sqlite3\+\_\+api-\/$>$exec
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9af7a634260cd99d1629629303106514}{sqlite3\+\_\+expired}}~sqlite3\+\_\+api-\/$>$expired
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a7a427eb7d12093d2555b94d8e39c5863}{sqlite3\+\_\+finalize}}~sqlite3\+\_\+api-\/$>$finalize
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a203ed76f7e82e1cde3c835ee248f9d5f}{sqlite3\+\_\+free}}~sqlite3\+\_\+api-\/$>$free
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa92e8d26c2f8a4664b52c739fb8e1f8b}{sqlite3\+\_\+free\+\_\+table}}~sqlite3\+\_\+api-\/$>$free\+\_\+table
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6d347a3d21d12968a8aeaabd0f9199ff}{sqlite3\+\_\+get\+\_\+autocommit}}~sqlite3\+\_\+api-\/$>$get\+\_\+autocommit
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a560a03280e3206f44767561b9daa728b}{sqlite3\+\_\+get\+\_\+auxdata}}~sqlite3\+\_\+api-\/$>$get\+\_\+auxdata
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0c8802fe86e86bfa79a1528a231cd147}{sqlite3\+\_\+get\+\_\+table}}~sqlite3\+\_\+api-\/$>$get\+\_\+table
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a14506cfd4bbe475b1a4a2dd46a366aeb}{sqlite3\+\_\+global\+\_\+recover}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8d0308a9fc0578885e114b5ed034c024}{sqlite3\+\_\+interrupt}}~sqlite3\+\_\+api-\/$>$interruptx
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a042d917ee58d98a19e034ae6c5a7bceb}{sqlite3\+\_\+last\+\_\+insert\+\_\+rowid}}~sqlite3\+\_\+api-\/$>$\doxymbox{\hyperlink{sqlite3_8c_a58bdb5411ca39965cee456c209725009}{last\+\_\+insert\+\_\+rowid}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_abdf1007bf7e77ba41b95f6668ca3de7e}{sqlite3\+\_\+libversion}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af14aed1bbddcc8db7742a3fe5f35c421}{sqlite3\+\_\+libversion\+\_\+number}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a95fb39636aefcf729bc671a37cf0157b}{sqlite3\+\_\+malloc}}~sqlite3\+\_\+api-\/$>$malloc
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6eaef6246a54829c28d076615b8be4fa}{sqlite3\+\_\+mprintf}}~sqlite3\+\_\+api-\/$>$mprintf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a1489bd098f46805d09fdd2c86e796c40}{sqlite3\+\_\+open}}~sqlite3\+\_\+api-\/$>$open
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa9d2066ad01b17099c6ba36d3c54ab96}{sqlite3\+\_\+open16}}~sqlite3\+\_\+api-\/$>$open16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae7f2fd8659bbc677579b5f850df98a8a}{sqlite3\+\_\+prepare}}~sqlite3\+\_\+api-\/$>$prepare
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae80d9ccb2e403c913e1a37604fae3309}{sqlite3\+\_\+prepare16}}~sqlite3\+\_\+api-\/$>$prepare16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aca0f12e897dd8cd0319583648d2341bb}{sqlite3\+\_\+prepare\+\_\+v2}}~sqlite3\+\_\+api-\/$>$prepare\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_adcf71668072160aa76c2ab9fd27e347d}{sqlite3\+\_\+prepare16\+\_\+v2}}~sqlite3\+\_\+api-\/$>$prepare16\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae7c8dd5261999eb9362974b68441366c}{sqlite3\+\_\+profile}}~sqlite3\+\_\+api-\/$>$profile
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aee53afbd1d7c47a398b27f68a08aa501}{sqlite3\+\_\+progress\+\_\+handler}}~sqlite3\+\_\+api-\/$>$progress\+\_\+handler
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a22d60955f1f652319160861162757d89}{sqlite3\+\_\+realloc}}~sqlite3\+\_\+api-\/$>$realloc
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0126061b7862afdb529f19ec381e8c1d}{sqlite3\+\_\+reset}}~sqlite3\+\_\+api-\/$>$reset
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab27b6de9a7bb51bf95f471029c066c21}{sqlite3\+\_\+result\+\_\+blob}}~sqlite3\+\_\+api-\/$>$result\+\_\+blob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_adb56102ba81189d0994aaff618dddb18}{sqlite3\+\_\+result\+\_\+double}}~sqlite3\+\_\+api-\/$>$result\+\_\+double
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a02e97f32ea3f3d44bb0d0eadc7ba1f0f}{sqlite3\+\_\+result\+\_\+error}}~sqlite3\+\_\+api-\/$>$result\+\_\+error
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aba11c9a8403adcf5f2c43ca87ab0e993}{sqlite3\+\_\+result\+\_\+error16}}~sqlite3\+\_\+api-\/$>$result\+\_\+error16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a162c5567f3f4e89b2afa1260b5402782}{sqlite3\+\_\+result\+\_\+int}}~sqlite3\+\_\+api-\/$>$result\+\_\+int
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a71d614552d765e7970f9bbe9122a8b73}{sqlite3\+\_\+result\+\_\+int64}}~sqlite3\+\_\+api-\/$>$result\+\_\+int64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8447f3ee4a3d34481e485f4515434550}{sqlite3\+\_\+result\+\_\+null}}~sqlite3\+\_\+api-\/$>$result\+\_\+null
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3d0446db66b036aab68e66afd68e4c14}{sqlite3\+\_\+result\+\_\+text}}~sqlite3\+\_\+api-\/$>$result\+\_\+text
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a80a795f0c6697c1802d77e9560903d7f}{sqlite3\+\_\+result\+\_\+text16}}~sqlite3\+\_\+api-\/$>$result\+\_\+text16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa1715d7bad2b2bab177ded4b931a396e}{sqlite3\+\_\+result\+\_\+text16be}}~sqlite3\+\_\+api-\/$>$result\+\_\+text16be
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a2f5dd266d9c6ad8180945332c44a449a}{sqlite3\+\_\+result\+\_\+text16le}}~sqlite3\+\_\+api-\/$>$result\+\_\+text16le
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8bfe3bbc6d99b04fdd498661c7eb73f2}{sqlite3\+\_\+result\+\_\+value}}~sqlite3\+\_\+api-\/$>$result\+\_\+value
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a395e3414384e6b0df30696cf795b3774}{sqlite3\+\_\+rollback\+\_\+hook}}~sqlite3\+\_\+api-\/$>$rollback\+\_\+hook
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4bb679c809529fcf7bb35405a46aff54}{sqlite3\+\_\+set\+\_\+authorizer}}~sqlite3\+\_\+api-\/$>$set\+\_\+authorizer
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_afcb9ea074e72b98873b56395242b23f7}{sqlite3\+\_\+set\+\_\+auxdata}}~sqlite3\+\_\+api-\/$>$set\+\_\+auxdata
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a245d60e50d7720f2d5ddfa241adcbcee}{sqlite3\+\_\+snprintf}}~sqlite3\+\_\+api-\/$>$xsnprintf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a1a7049130b3e9aedda8ef262b0c637fb}{sqlite3\+\_\+step}}~sqlite3\+\_\+api-\/$>$step
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a42dd81d2a67fcf257eb840eb4d0f87ab}{sqlite3\+\_\+table\+\_\+column\+\_\+metadata}}~sqlite3\+\_\+api-\/$>$table\+\_\+column\+\_\+metadata
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aab2b90e391f72b7e68d8754a1f0ad4ec}{sqlite3\+\_\+thread\+\_\+cleanup}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a2c261b2cc10706a9f9a09c762daa7152}{sqlite3\+\_\+total\+\_\+changes}}~sqlite3\+\_\+api-\/$>$\doxymbox{\hyperlink{sqlite3_8c_afad48d3e90d72263d3e8707f56d1ccc9}{total\+\_\+changes}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a14366af270d7789f7fe8796a9bcb6b2e}{sqlite3\+\_\+trace}}~sqlite3\+\_\+api-\/$>$trace
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad07091b088fe1ec554b5b940cd4da5b9}{sqlite3\+\_\+transfer\+\_\+bindings}}~sqlite3\+\_\+api-\/$>$transfer\+\_\+bindings
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0a11b5414f7d95e413aeedfa2bfe3f4f}{sqlite3\+\_\+update\+\_\+hook}}~sqlite3\+\_\+api-\/$>$update\+\_\+hook
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae29c9d53f69925323f3d06ae4e887a97}{sqlite3\+\_\+user\+\_\+data}}~sqlite3\+\_\+api-\/$>$user\+\_\+data
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a79c2eef7936b054b5cf49b1756a12eb3}{sqlite3\+\_\+value\+\_\+blob}}~sqlite3\+\_\+api-\/$>$value\+\_\+blob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_acb83d8fe3097b9949f7713dfd05d18d3}{sqlite3\+\_\+value\+\_\+bytes}}~sqlite3\+\_\+api-\/$>$value\+\_\+bytes
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a237461f97aa0b63b9798b19f861056cf}{sqlite3\+\_\+value\+\_\+bytes16}}~sqlite3\+\_\+api-\/$>$value\+\_\+bytes16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4099affbb7b79b9bf39b3864094b84ea}{sqlite3\+\_\+value\+\_\+double}}~sqlite3\+\_\+api-\/$>$value\+\_\+double
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a31ac06566d2765afd6aabcdf64f6b409}{sqlite3\+\_\+value\+\_\+int}}~sqlite3\+\_\+api-\/$>$value\+\_\+int
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0ff0a8583f8f798c92f232ab3e14fa91}{sqlite3\+\_\+value\+\_\+int64}}~sqlite3\+\_\+api-\/$>$value\+\_\+int64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a47dd01287d931236617e653f9aa4f247}{sqlite3\+\_\+value\+\_\+numeric\+\_\+type}}~sqlite3\+\_\+api-\/$>$value\+\_\+numeric\+\_\+type
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab12c837b5f5b7ac0b91a667f4d763cd5}{sqlite3\+\_\+value\+\_\+text}}~sqlite3\+\_\+api-\/$>$value\+\_\+text
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af49eab63f3e2446d853aa31c1e12dc22}{sqlite3\+\_\+value\+\_\+text16}}~sqlite3\+\_\+api-\/$>$value\+\_\+text16
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8f7ed975392dad332e4787de5ae4c389}{sqlite3\+\_\+value\+\_\+text16be}}~sqlite3\+\_\+api-\/$>$value\+\_\+text16be
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac606f39c00df60865020441b93fa0302}{sqlite3\+\_\+value\+\_\+text16le}}~sqlite3\+\_\+api-\/$>$value\+\_\+text16le
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae850c52808791d8cab31703650211fd4}{sqlite3\+\_\+value\+\_\+type}}~sqlite3\+\_\+api-\/$>$value\+\_\+type
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a84c33bbe02f9013722b21ef9432d8d5b}{sqlite3\+\_\+vmprintf}}~sqlite3\+\_\+api-\/$>$vmprintf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a04fa42eb675cbcfc038ac065e198269c}{sqlite3\+\_\+vsnprintf}}~sqlite3\+\_\+api-\/$>$xvsnprintf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af870a6e4f78fdc06453799dddd4cc6a9}{sqlite3\+\_\+overload\+\_\+function}}~sqlite3\+\_\+api-\/$>$overload\+\_\+function
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a76831121c37de3fe64d0e1a66b446220}{sqlite3\+\_\+prepare\+\_\+v2}}~sqlite3\+\_\+api-\/$>$prepare\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a100d1d8693433c4e82370ee560e9ffa8}{sqlite3\+\_\+prepare16\+\_\+v2}}~sqlite3\+\_\+api-\/$>$prepare16\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a45af953536d88fb836d5123dddbdf231}{sqlite3\+\_\+clear\+\_\+bindings}}~sqlite3\+\_\+api-\/$>$clear\+\_\+bindings
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac034ab7fbbb7850f80f4792861e24749}{sqlite3\+\_\+bind\+\_\+zeroblob}}~sqlite3\+\_\+api-\/$>$bind\+\_\+zeroblob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae7bdb4b93338273fe5cd9cc813ba7a9f}{sqlite3\+\_\+blob\+\_\+bytes}}~sqlite3\+\_\+api-\/$>$blob\+\_\+bytes
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3b6b6445b99d7e77179ca82ff45c5ac3}{sqlite3\+\_\+blob\+\_\+close}}~sqlite3\+\_\+api-\/$>$blob\+\_\+close
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a004bbccd474e4fae6730198ffade1932}{sqlite3\+\_\+blob\+\_\+open}}~sqlite3\+\_\+api-\/$>$blob\+\_\+open
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab2c9dda279be5057c2b7e7a0e20618c4}{sqlite3\+\_\+blob\+\_\+read}}~sqlite3\+\_\+api-\/$>$blob\+\_\+read
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a27a4f949275a7952efa579c42c2e81ed}{sqlite3\+\_\+blob\+\_\+write}}~sqlite3\+\_\+api-\/$>$blob\+\_\+write
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae237cd915f20fe2a33e89a5223af355b}{sqlite3\+\_\+create\+\_\+collation\+\_\+v2}}~sqlite3\+\_\+api-\/$>$create\+\_\+collation\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aaa1d49f3c1f9133c26b8b4beab6dc175}{sqlite3\+\_\+file\+\_\+control}}~sqlite3\+\_\+api-\/$>$file\+\_\+control
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae5645525d848f81d548ecdf53e9d068a}{sqlite3\+\_\+memory\+\_\+highwater}}~sqlite3\+\_\+api-\/$>$memory\+\_\+highwater
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a091a387338f993862ec27cf7ecd87ea5}{sqlite3\+\_\+memory\+\_\+used}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6822d99d494cda18ec58e1e1bca620a0}{sqlite3\+\_\+mutex\+\_\+alloc}}~sqlite3\+\_\+api-\/$>$mutex\+\_\+alloc
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad2f03ffe3329d6ce46d533afa9e7bbe6}{sqlite3\+\_\+mutex\+\_\+enter}}~sqlite3\+\_\+api-\/$>$mutex\+\_\+enter
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa43589a26bee946b44f53fc23918f4c0}{sqlite3\+\_\+mutex\+\_\+free}}~sqlite3\+\_\+api-\/$>$mutex\+\_\+free
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad43c4700814b588314b92350373af061}{sqlite3\+\_\+mutex\+\_\+leave}}~sqlite3\+\_\+api-\/$>$mutex\+\_\+leave
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad5e29e10a0145a184ec4e825a28672f4}{sqlite3\+\_\+mutex\+\_\+try}}~sqlite3\+\_\+api-\/$>$mutex\+\_\+try
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5fac1f4cc473af7495b3982654633ec3}{sqlite3\+\_\+open\+\_\+v2}}~sqlite3\+\_\+api-\/$>$open\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae85248b713e8836f1bd5d8e6b0274c75}{sqlite3\+\_\+release\+\_\+memory}}~sqlite3\+\_\+api-\/$>$release\+\_\+memory
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a913ff37c0c0d9a83844848b0c2ff1204}{sqlite3\+\_\+result\+\_\+error\+\_\+nomem}}~sqlite3\+\_\+api-\/$>$result\+\_\+error\+\_\+nomem
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6d56864d6ef09c8b25e8adc97ddc0cc8}{sqlite3\+\_\+result\+\_\+error\+\_\+toobig}}~sqlite3\+\_\+api-\/$>$result\+\_\+error\+\_\+toobig
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_abfec48d212f5ad9c877dad3a9a8377e7}{sqlite3\+\_\+sleep}}~sqlite3\+\_\+api-\/$>$sleep
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a73a1652eb08bf8b4009fd8110bc3fc32}{sqlite3\+\_\+soft\+\_\+heap\+\_\+limit}}~sqlite3\+\_\+api-\/$>$soft\+\_\+heap\+\_\+limit
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a76f0ba67634428f40ee764a5db0be381}{sqlite3\+\_\+vfs\+\_\+find}}~sqlite3\+\_\+api-\/$>$vfs\+\_\+find
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a407299e5f7380bacab970ab4065ea3fa}{sqlite3\+\_\+vfs\+\_\+register}}~sqlite3\+\_\+api-\/$>$vfs\+\_\+register
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab230152ee9df7cfab5b303ff9124107e}{sqlite3\+\_\+vfs\+\_\+unregister}}~sqlite3\+\_\+api-\/$>$vfs\+\_\+unregister
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aeb77c882ddb6faea09f1be8ea8105060}{sqlite3\+\_\+threadsafe}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa57f65d2d4fc3885244e7c69d7a17d4b}{sqlite3\+\_\+result\+\_\+zeroblob}}~sqlite3\+\_\+api-\/$>$result\+\_\+zeroblob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4490609f52c17804ca6e141414c0d438}{sqlite3\+\_\+result\+\_\+error\+\_\+code}}~sqlite3\+\_\+api-\/$>$result\+\_\+error\+\_\+code
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a15f3e4385557afebd53d1aa07fa7ff5a}{sqlite3\+\_\+test\+\_\+control}}~sqlite3\+\_\+api-\/$>$test\+\_\+control
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4963e0efeae2617a8775ddbb8f1c311e}{sqlite3\+\_\+randomness}}~sqlite3\+\_\+api-\/$>$randomness
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af9691b6d2be74a677d8e76c463ae3ca0}{sqlite3\+\_\+context\+\_\+db\+\_\+handle}}~sqlite3\+\_\+api-\/$>$context\+\_\+db\+\_\+handle
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0c8108c384afd60155877394ab96f1c9}{sqlite3\+\_\+extended\+\_\+result\+\_\+codes}}~sqlite3\+\_\+api-\/$>$extended\+\_\+result\+\_\+codes
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aeabe9a020fd3a9fcacf440eaac586fed}{sqlite3\+\_\+limit}}~sqlite3\+\_\+api-\/$>$limit
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae52722aa1e2caecef1abe30e7c900fdb}{sqlite3\+\_\+next\+\_\+stmt}}~sqlite3\+\_\+api-\/$>$next\+\_\+stmt
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3d4ca3152555647cd8562885b1fce301}{sqlite3\+\_\+sql}}~sqlite3\+\_\+api-\/$>$sql
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad6aa0319dee78a75d02a5906fd52b7d3}{sqlite3\+\_\+status}}~sqlite3\+\_\+api-\/$>$status
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a7f53e213226377732152ec56a77b6566}{sqlite3\+\_\+backup\+\_\+finish}}~sqlite3\+\_\+api-\/$>$backup\+\_\+finish
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5b792dfc5db6f565def34a0e5549aad0}{sqlite3\+\_\+backup\+\_\+init}}~sqlite3\+\_\+api-\/$>$backup\+\_\+init
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8bf37018d7e7276606fd1e0b8952fb7f}{sqlite3\+\_\+backup\+\_\+pagecount}}~sqlite3\+\_\+api-\/$>$backup\+\_\+pagecount
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aafbd39f3adab8ab1650deafb1504f366}{sqlite3\+\_\+backup\+\_\+remaining}}~sqlite3\+\_\+api-\/$>$backup\+\_\+remaining
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab3015bf5868dba8ba71c60d6632d4afb}{sqlite3\+\_\+backup\+\_\+step}}~sqlite3\+\_\+api-\/$>$backup\+\_\+step
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9cd689c6640fe024b15904483ee7f10e}{sqlite3\+\_\+compileoption\+\_\+get}}~sqlite3\+\_\+api-\/$>$compileoption\+\_\+get
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a90f1a86cfb7baf52e43642327b4f35dd}{sqlite3\+\_\+compileoption\+\_\+used}}~sqlite3\+\_\+api-\/$>$compileoption\+\_\+used
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a677fadec9dc984ad70261ea679be32ba}{sqlite3\+\_\+create\+\_\+function\+\_\+v2}}~sqlite3\+\_\+api-\/$>$create\+\_\+function\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aaf38530d83dcec22db5fff1460d781b4}{sqlite3\+\_\+db\+\_\+config}}~sqlite3\+\_\+api-\/$>$db\+\_\+config
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad06082d283984c9424fac6f5a065087e}{sqlite3\+\_\+db\+\_\+mutex}}~sqlite3\+\_\+api-\/$>$db\+\_\+mutex
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a92da67f306899f6e7edeb59e53ef0fa4}{sqlite3\+\_\+db\+\_\+status}}~sqlite3\+\_\+api-\/$>$db\+\_\+status
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a95ae36c5fd956c2fd7b8d066c85eb4f2}{sqlite3\+\_\+extended\+\_\+errcode}}~sqlite3\+\_\+api-\/$>$extended\+\_\+errcode
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a7116964bdaac1b881e51339b650d7ef9}{sqlite3\+\_\+log}}~sqlite3\+\_\+api-\/$>$log
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ada772fe72f6802520ec9d41193016b24}{sqlite3\+\_\+soft\+\_\+heap\+\_\+limit64}}~sqlite3\+\_\+api-\/$>$soft\+\_\+heap\+\_\+limit64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a740310325a3968379ee2f8b2dd3a5f2d}{sqlite3\+\_\+sourceid}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a48cd5790bd4504ae82bb67e0f4abb022}{sqlite3\+\_\+stmt\+\_\+status}}~sqlite3\+\_\+api-\/$>$stmt\+\_\+status
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a904d601a66eac4a07a956ed7e4c82039}{sqlite3\+\_\+strnicmp}}~sqlite3\+\_\+api-\/$>$strnicmp
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac1498528c4985daf788d74830334b64a}{sqlite3\+\_\+unlock\+\_\+notify}}~sqlite3\+\_\+api-\/$>$unlock\+\_\+notify
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a78f15a55ed3fdc789dca00a21b527fd7}{sqlite3\+\_\+wal\+\_\+autocheckpoint}}~sqlite3\+\_\+api-\/$>$wal\+\_\+autocheckpoint
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a25217f20018dad965edf913efb275fb7}{sqlite3\+\_\+wal\+\_\+checkpoint}}~sqlite3\+\_\+api-\/$>$wal\+\_\+checkpoint
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a60c24b7df3c60450265a9fff0a9038fc}{sqlite3\+\_\+wal\+\_\+hook}}~sqlite3\+\_\+api-\/$>$wal\+\_\+hook
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a668b587a553ec963c9170efdab72f8f8}{sqlite3\+\_\+blob\+\_\+reopen}}~sqlite3\+\_\+api-\/$>$blob\+\_\+reopen
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a734420eef77f20826df6b130e4bc2820}{sqlite3\+\_\+vtab\+\_\+config}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+config
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a2869c20a06b522254754907ea1f4631f}{sqlite3\+\_\+vtab\+\_\+on\+\_\+conflict}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+on\+\_\+conflict
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad86883ca550f345b9727a913287e2d13}{sqlite3\+\_\+close\+\_\+v2}}~sqlite3\+\_\+api-\/$>$close\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a1c514a8b310a39ed3674aaba9742f2e0}{sqlite3\+\_\+db\+\_\+filename}}~sqlite3\+\_\+api-\/$>$db\+\_\+filename
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aedb834bcffc9aac9c97fd17ff1433b64}{sqlite3\+\_\+db\+\_\+readonly}}~sqlite3\+\_\+api-\/$>$db\+\_\+readonly
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a931be30620f8d697368883c534327ae6}{sqlite3\+\_\+db\+\_\+release\+\_\+memory}}~sqlite3\+\_\+api-\/$>$db\+\_\+release\+\_\+memory
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4c1bbd0b58823669bcccbcedd9130401}{sqlite3\+\_\+errstr}}~sqlite3\+\_\+api-\/$>$errstr
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a29df4334b7d79a297fd84c2054c3127a}{sqlite3\+\_\+stmt\+\_\+busy}}~sqlite3\+\_\+api-\/$>$stmt\+\_\+busy
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a60d141e0726ff1f86e5a67ce5731aff1}{sqlite3\+\_\+stmt\+\_\+readonly}}~sqlite3\+\_\+api-\/$>$stmt\+\_\+readonly
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5decba437e017c0fdb029268bb7a5fa8}{sqlite3\+\_\+stricmp}}~sqlite3\+\_\+api-\/$>$stricmp
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6b6eabb6ea9a8d325e8d67010645de24}{sqlite3\+\_\+uri\+\_\+boolean}}~sqlite3\+\_\+api-\/$>$uri\+\_\+boolean
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab72b98f38aba0dbc9ac91bacbd59d69e}{sqlite3\+\_\+uri\+\_\+int64}}~sqlite3\+\_\+api-\/$>$uri\+\_\+int64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa0c1282be4bbce4a1a23ef485dbcbf27}{sqlite3\+\_\+uri\+\_\+parameter}}~sqlite3\+\_\+api-\/$>$uri\+\_\+parameter
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad5e41b5719cdb9f1d0dcc113791cf58c}{sqlite3\+\_\+uri\+\_\+vsnprintf}}~sqlite3\+\_\+api-\/$>$xvsnprintf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a01f46f65085e7ce33046e14f0c341ea7}{sqlite3\+\_\+wal\+\_\+checkpoint\+\_\+v2}}~sqlite3\+\_\+api-\/$>$wal\+\_\+checkpoint\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a16b86a8ce0078828f677a33b026173d9}{sqlite3\+\_\+auto\+\_\+extension}}~sqlite3\+\_\+api-\/$>$auto\+\_\+extension
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad52556e6854d38f3978c283b1c10a231}{sqlite3\+\_\+bind\+\_\+blob64}}~sqlite3\+\_\+api-\/$>$bind\+\_\+blob64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab76eb484090a4d2a9609927a4edfa383}{sqlite3\+\_\+bind\+\_\+text64}}~sqlite3\+\_\+api-\/$>$bind\+\_\+text64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a02c5804596e32e451b7738feadabc22e}{sqlite3\+\_\+cancel\+\_\+auto\+\_\+extension}}~sqlite3\+\_\+api-\/$>$cancel\+\_\+auto\+\_\+extension
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a5d2578be51df2f8f78e8c67877dac3a8}{sqlite3\+\_\+load\+\_\+extension}}~sqlite3\+\_\+api-\/$>$load\+\_\+extension
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a111fe6dfd371aaffa7a8d8e89a0614c2}{sqlite3\+\_\+malloc64}}~sqlite3\+\_\+api-\/$>$malloc64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_abd0dfd11eda447677f0c852b8b6df8d8}{sqlite3\+\_\+msize}}~sqlite3\+\_\+api-\/$>$msize
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a644231a12e07bd573f4b6d7a198aa872}{sqlite3\+\_\+realloc64}}~sqlite3\+\_\+api-\/$>$realloc64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa99f0d2859b875f253ecc4cb10789aef}{sqlite3\+\_\+reset\+\_\+auto\+\_\+extension}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8a31ff08907eea85bc31128b7cd7253b}{sqlite3\+\_\+result\+\_\+blob64}}~sqlite3\+\_\+api-\/$>$result\+\_\+blob64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a633fbacf6ad479658efa569005f095e4}{sqlite3\+\_\+result\+\_\+text64}}~sqlite3\+\_\+api-\/$>$result\+\_\+text64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a1840220f03174438b12cdc60a8c81425}{sqlite3\+\_\+strglob}}~sqlite3\+\_\+api-\/$>$strglob
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a63191ce60fc26b9b0a450f3b670de027}{sqlite3\+\_\+value\+\_\+dup}}~sqlite3\+\_\+api-\/$>$value\+\_\+dup
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae2330728ffc39a478f75e0d1e2c240e4}{sqlite3\+\_\+value\+\_\+free}}~sqlite3\+\_\+api-\/$>$value\+\_\+free
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aced10e9c4b00b31c8352e3ddd84c0b7b}{sqlite3\+\_\+result\+\_\+zeroblob64}}~sqlite3\+\_\+api-\/$>$result\+\_\+zeroblob64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ab917e1f4b11fa98c2507b0c58416d8cb}{sqlite3\+\_\+bind\+\_\+zeroblob64}}~sqlite3\+\_\+api-\/$>$bind\+\_\+zeroblob64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_adfc0813d55a47de4f0f6666274951c3b}{sqlite3\+\_\+value\+\_\+subtype}}~sqlite3\+\_\+api-\/$>$value\+\_\+subtype
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae7662b3d4e8b83133ad079e175eb8755}{sqlite3\+\_\+result\+\_\+subtype}}~sqlite3\+\_\+api-\/$>$result\+\_\+subtype
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a151e8ad7bd012a9ab6fb5be37ebe6362}{sqlite3\+\_\+status64}}~sqlite3\+\_\+api-\/$>$status64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aab2991e6b66b1dac70b3b55747427a0e}{sqlite3\+\_\+strlike}}~sqlite3\+\_\+api-\/$>$strlike
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aed4da539a5bf2ac398ebcba4d615e4ff}{sqlite3\+\_\+db\+\_\+cacheflush}}~sqlite3\+\_\+api-\/$>$db\+\_\+cacheflush
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac795f625636f6845b5a29da701e3705b}{sqlite3\+\_\+system\+\_\+errno}}~sqlite3\+\_\+api-\/$>$system\+\_\+errno
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_afc511f499a879a4d8e5c471d0261294f}{sqlite3\+\_\+trace\+\_\+v2}}~sqlite3\+\_\+api-\/$>$trace\+\_\+v2
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a4b3cabb071fe5884bf9bc3052dc76d61}{sqlite3\+\_\+expanded\+\_\+sql}}~sqlite3\+\_\+api-\/$>$expanded\+\_\+sql
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af1a3504f2d35c1beaa95143b424792c0}{sqlite3\+\_\+set\+\_\+last\+\_\+insert\+\_\+rowid}}~sqlite3\+\_\+api-\/$>$set\+\_\+last\+\_\+insert\+\_\+rowid
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3e1771bb559189e937ace94f4f627653}{sqlite3\+\_\+prepare\+\_\+v3}}~sqlite3\+\_\+api-\/$>$prepare\+\_\+v3
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac935608477fc6455d7fa6ee87aa4e0f5}{sqlite3\+\_\+prepare16\+\_\+v3}}~sqlite3\+\_\+api-\/$>$prepare16\+\_\+v3
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aef4a8c8759ca4531ac57c390594c9616}{sqlite3\+\_\+bind\+\_\+pointer}}~sqlite3\+\_\+api-\/$>$bind\+\_\+pointer
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a73f935bffef7f7cf50c90ce7eeb85255}{sqlite3\+\_\+result\+\_\+pointer}}~sqlite3\+\_\+api-\/$>$result\+\_\+pointer
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a31cbf77ac447824795206690c4316d6a}{sqlite3\+\_\+value\+\_\+pointer}}~sqlite3\+\_\+api-\/$>$value\+\_\+pointer
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac100f569f03ed007b5509ccd0bff4d8a}{sqlite3\+\_\+vtab\+\_\+nochange}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+nochange
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad66e8b83cdd4a3d1db4ef41f42c6d32a}{sqlite3\+\_\+value\+\_\+nochange}}~sqlite3\+\_\+api-\/$>$value\+\_\+nochange
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a78839e5c0ac139d0713b01280a85550d}{sqlite3\+\_\+vtab\+\_\+collation}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+collation
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0e1cc992c017de87f18e8023546851ec}{sqlite3\+\_\+keyword\+\_\+count}}
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6852433901114b86017541a540cff861}{sqlite3\+\_\+keyword\+\_\+name}}~sqlite3\+\_\+api-\/$>$keyword\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_abba620f2cf76b07af35e8edd0b54a133}{sqlite3\+\_\+keyword\+\_\+check}}~sqlite3\+\_\+api-\/$>$keyword\+\_\+check
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_abd8123ef4d5cc0157eb8ce9ad872789c}{sqlite3\+\_\+str\+\_\+new}}~sqlite3\+\_\+api-\/$>$str\+\_\+new
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae365caa0f261d7c222bb27ba45842ab9}{sqlite3\+\_\+str\+\_\+finish}}~sqlite3\+\_\+api-\/$>$str\+\_\+finish
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0fc73d9fd6894ceba06230e3b6e449f5}{sqlite3\+\_\+str\+\_\+appendf}}~sqlite3\+\_\+api-\/$>$str\+\_\+appendf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_acd8ed9698a78ce2b94db7fae7e483aec}{sqlite3\+\_\+str\+\_\+vappendf}}~sqlite3\+\_\+api-\/$>$str\+\_\+vappendf
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad4e97cb5c81a7d3fa05150183b02a769}{sqlite3\+\_\+str\+\_\+append}}~sqlite3\+\_\+api-\/$>$str\+\_\+append
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a93055b954ec353dbbfdbec2dd75cfdff}{sqlite3\+\_\+str\+\_\+appendall}}~sqlite3\+\_\+api-\/$>$str\+\_\+appendall
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a150285dad3a3e4b226338506690c8bba}{sqlite3\+\_\+str\+\_\+appendchar}}~sqlite3\+\_\+api-\/$>$str\+\_\+appendchar
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad9f9b5160179db56c8b03eb2f9db1f45}{sqlite3\+\_\+str\+\_\+reset}}~sqlite3\+\_\+api-\/$>$str\+\_\+reset
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a0e7a7974578460ef53963bd781dc653e}{sqlite3\+\_\+str\+\_\+errcode}}~sqlite3\+\_\+api-\/$>$str\+\_\+errcode
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a85d155599ab013d9fc85b2724f90e849}{sqlite3\+\_\+str\+\_\+length}}~sqlite3\+\_\+api-\/$>$str\+\_\+length
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aa5deef4bd794b641a4b5b907128a2b0c}{sqlite3\+\_\+str\+\_\+value}}~sqlite3\+\_\+api-\/$>$str\+\_\+value
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a803c4e91d226ae4b8be89c285371a179}{sqlite3\+\_\+create\+\_\+window\+\_\+function}}~sqlite3\+\_\+api-\/$>$create\+\_\+window\+\_\+function
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a57c1e2beb029b66463dbd227c87ae48a}{sqlite3\+\_\+normalized\+\_\+sql}}~sqlite3\+\_\+api-\/$>$normalized\+\_\+sql
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a7a0bd6de484db4231e09b3787bfd714f}{sqlite3\+\_\+stmt\+\_\+isexplain}}~sqlite3\+\_\+api-\/$>$stmt\+\_\+isexplain
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ada7afeeb0daf8f7a1ebf203c99ff3891}{sqlite3\+\_\+value\+\_\+frombind}}~sqlite3\+\_\+api-\/$>$value\+\_\+frombind
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a30a6f1717f7bb4948e309567153ace50}{sqlite3\+\_\+drop\+\_\+modules}}~sqlite3\+\_\+api-\/$>$drop\+\_\+modules
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a84419b9f7f99e74a28d06aa45ce13c22}{sqlite3\+\_\+hard\+\_\+heap\+\_\+limit64}}~sqlite3\+\_\+api-\/$>$hard\+\_\+heap\+\_\+limit64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_adb4cc730710195adc0479539a3ee55ec}{sqlite3\+\_\+uri\+\_\+key}}~sqlite3\+\_\+api-\/$>$uri\+\_\+key
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aaa2d71c330155357b04d5e4ed2b84a3d}{sqlite3\+\_\+filename\+\_\+database}}~sqlite3\+\_\+api-\/$>$filename\+\_\+database
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af0c2873b7a6660a078df54e640a64932}{sqlite3\+\_\+filename\+\_\+journal}}~sqlite3\+\_\+api-\/$>$filename\+\_\+journal
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a726a1dbd641af0cd39d50cdd2be625e9}{sqlite3\+\_\+filename\+\_\+wal}}~sqlite3\+\_\+api-\/$>$filename\+\_\+wal
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a04863e54d97a57214f937a23da357b0b}{sqlite3\+\_\+create\+\_\+filename}}~sqlite3\+\_\+api-\/$>$create\+\_\+filename
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_af27013e032b5695d31d42e6ba0d52d48}{sqlite3\+\_\+free\+\_\+filename}}~sqlite3\+\_\+api-\/$>$free\+\_\+filename
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aac37d01cf06a986403dbc5935980b09a}{sqlite3\+\_\+database\+\_\+file\+\_\+object}}~sqlite3\+\_\+api-\/$>$database\+\_\+file\+\_\+object
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad8f3614ee4c000b284ce172fd1753325}{sqlite3\+\_\+txn\+\_\+state}}~sqlite3\+\_\+api-\/$>$txn\+\_\+state
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a8189f143200133b9057bab8a70c7c804}{sqlite3\+\_\+changes64}}~sqlite3\+\_\+api-\/$>$changes64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a60262e39f96ed93b846c9e57a8ca1661}{sqlite3\+\_\+total\+\_\+changes64}}~sqlite3\+\_\+api-\/$>$total\+\_\+changes64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6ac47a6d5cbd7cd94a2bed72e6ed000f}{sqlite3\+\_\+autovacuum\+\_\+pages}}~sqlite3\+\_\+api-\/$>$autovacuum\+\_\+pages
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aff94f0578bf04b3a16a20d89d1476185}{sqlite3\+\_\+error\+\_\+offset}}~sqlite3\+\_\+api-\/$>$error\+\_\+offset
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ae1cc026f67a16885e5ab735920f3f089}{sqlite3\+\_\+vtab\+\_\+rhs\+\_\+value}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+rhs\+\_\+value
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a7e904b11bba2e8c37928354c6d1305e6}{sqlite3\+\_\+vtab\+\_\+distinct}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+distinct
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aeda15e1fe4f20be134a0d7f8980ac494}{sqlite3\+\_\+vtab\+\_\+in}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+in
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aff062694e1635c5b27838e43cbc5246e}{sqlite3\+\_\+vtab\+\_\+in\+\_\+first}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+in\+\_\+first
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3adbfcc26e0b5a2a671705783157126a}{sqlite3\+\_\+vtab\+\_\+in\+\_\+next}}~sqlite3\+\_\+api-\/$>$vtab\+\_\+in\+\_\+next
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_aceeb984730941fd9d756b77aaae3042a}{sqlite3\+\_\+deserialize}}~sqlite3\+\_\+api-\/$>$deserialize
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a17d42990c67b457a6aa35b2a8bde9eeb}{sqlite3\+\_\+serialize}}~sqlite3\+\_\+api-\/$>$serialize
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad5285567b0079e8e4595c8aef5f9cbb7}{sqlite3\+\_\+db\+\_\+name}}~sqlite3\+\_\+api-\/$>$db\+\_\+name
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ac267757bf16c062aedb6db2df6baf5fe}{sqlite3\+\_\+value\+\_\+encoding}}~sqlite3\+\_\+api-\/$>$value\+\_\+encoding
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a3d9d682ae8d819c2f58a41edd1f41c0f}{sqlite3\+\_\+is\+\_\+interrupted}}~sqlite3\+\_\+api-\/$>$is\+\_\+interrupted
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a291da4c77301ab9ec6d61692edb0115c}{sqlite3\+\_\+stmt\+\_\+explain}}~sqlite3\+\_\+api-\/$>$stmt\+\_\+explain
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad3968c02831f19a370e30af5123fccbf}{sqlite3\+\_\+get\+\_\+clientdata}}~sqlite3\+\_\+api-\/$>$get\+\_\+clientdata
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_ad4a709cd63a8177b7e8bd115ae019aaf}{sqlite3\+\_\+set\+\_\+clientdata}}~sqlite3\+\_\+api-\/$>$set\+\_\+clientdata
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a122723d8f415211261dc295feda2e9be}{sqlite3\+\_\+setlk\+\_\+timeout}}~sqlite3\+\_\+api-\/$>$setlk\+\_\+timeout
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a6585e81ded9ce161d8fa694ecfe98256}{sqlite3\+\_\+set\+\_\+errmsg}}~sqlite3\+\_\+api-\/$>$set\+\_\+errmsg
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9efb6baae9114506408f68f76564c1d1}{sqlite3\+\_\+db\+\_\+status64}}~sqlite3\+\_\+api-\/$>$db\+\_\+status64
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_afff1053b875c905fa8695b458d836b42}{SQLITE\+\_\+\+EXTENSION\+\_\+\+INIT1}}~const \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}} \texorpdfstring{$\ast$}{*}sqlite3\+\_\+api=0;
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a472c32f7c8217246a63b2bceb680d273}{SQLITE\+\_\+\+EXTENSION\+\_\+\+INIT2}}(v)
+\item 
+\+\#define \doxymbox{\hyperlink{sqlite3ext_8h_a9442af0a90d9cb8684e5203137cb2359}{SQLITE\+\_\+\+EXTENSION\+\_\+\+INIT3}}~extern const \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}} \texorpdfstring{$\ast$}{*}sqlite3\+\_\+api;
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef int(\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{sqlite3ext_8h_a291df7bc9fdc23092c5cee1cd950539f}{sqlite3\+\_\+loadext\+\_\+entry}}) (\doxymbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*}db, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}pz\+Err\+Msg, const \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}} \texorpdfstring{$\ast$}{*}p\+Thunk)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{sqlite3ext_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{sqlite3ext_8h_a5b70e8f70abf0266ea0ab0718be8fbe7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_aggregate\_context@{sqlite3\_aggregate\_context}}
+\index{sqlite3\_aggregate\_context@{sqlite3\_aggregate\_context}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_aggregate\_context}{sqlite3\_aggregate\_context}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5b70e8f70abf0266ea0ab0718be8fbe7} 
+\+\#define sqlite3\+\_\+aggregate\+\_\+context~sqlite3\+\_\+api-\/$>$aggregate\+\_\+context}
+
+\Hypertarget{sqlite3ext_8h_af7cb76c994955673f6dd16c87a4f459c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_aggregate\_count@{sqlite3\_aggregate\_count}}
+\index{sqlite3\_aggregate\_count@{sqlite3\_aggregate\_count}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_aggregate\_count}{sqlite3\_aggregate\_count}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af7cb76c994955673f6dd16c87a4f459c} 
+\+\#define sqlite3\+\_\+aggregate\+\_\+count~sqlite3\+\_\+api-\/$>$aggregate\+\_\+count}
+
+\Hypertarget{sqlite3ext_8h_a16b86a8ce0078828f677a33b026173d9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_auto\_extension@{sqlite3\_auto\_extension}}
+\index{sqlite3\_auto\_extension@{sqlite3\_auto\_extension}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_auto\_extension}{sqlite3\_auto\_extension}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a16b86a8ce0078828f677a33b026173d9} 
+\+\#define sqlite3\+\_\+auto\+\_\+extension~sqlite3\+\_\+api-\/$>$auto\+\_\+extension}
+
+\Hypertarget{sqlite3ext_8h_a6ac47a6d5cbd7cd94a2bed72e6ed000f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_autovacuum\_pages@{sqlite3\_autovacuum\_pages}}
+\index{sqlite3\_autovacuum\_pages@{sqlite3\_autovacuum\_pages}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_autovacuum\_pages}{sqlite3\_autovacuum\_pages}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6ac47a6d5cbd7cd94a2bed72e6ed000f} 
+\+\#define sqlite3\+\_\+autovacuum\+\_\+pages~sqlite3\+\_\+api-\/$>$autovacuum\+\_\+pages}
+
+\Hypertarget{sqlite3ext_8h_a7f53e213226377732152ec56a77b6566}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_backup\_finish@{sqlite3\_backup\_finish}}
+\index{sqlite3\_backup\_finish@{sqlite3\_backup\_finish}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_backup\_finish}{sqlite3\_backup\_finish}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a7f53e213226377732152ec56a77b6566} 
+\+\#define sqlite3\+\_\+backup\+\_\+finish~sqlite3\+\_\+api-\/$>$backup\+\_\+finish}
+
+\Hypertarget{sqlite3ext_8h_a5b792dfc5db6f565def34a0e5549aad0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_backup\_init@{sqlite3\_backup\_init}}
+\index{sqlite3\_backup\_init@{sqlite3\_backup\_init}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_backup\_init}{sqlite3\_backup\_init}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5b792dfc5db6f565def34a0e5549aad0} 
+\+\#define sqlite3\+\_\+backup\+\_\+init~sqlite3\+\_\+api-\/$>$backup\+\_\+init}
+
+\Hypertarget{sqlite3ext_8h_a8bf37018d7e7276606fd1e0b8952fb7f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_backup\_pagecount@{sqlite3\_backup\_pagecount}}
+\index{sqlite3\_backup\_pagecount@{sqlite3\_backup\_pagecount}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_backup\_pagecount}{sqlite3\_backup\_pagecount}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8bf37018d7e7276606fd1e0b8952fb7f} 
+\+\#define sqlite3\+\_\+backup\+\_\+pagecount~sqlite3\+\_\+api-\/$>$backup\+\_\+pagecount}
+
+\Hypertarget{sqlite3ext_8h_aafbd39f3adab8ab1650deafb1504f366}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_backup\_remaining@{sqlite3\_backup\_remaining}}
+\index{sqlite3\_backup\_remaining@{sqlite3\_backup\_remaining}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_backup\_remaining}{sqlite3\_backup\_remaining}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aafbd39f3adab8ab1650deafb1504f366} 
+\+\#define sqlite3\+\_\+backup\+\_\+remaining~sqlite3\+\_\+api-\/$>$backup\+\_\+remaining}
+
+\Hypertarget{sqlite3ext_8h_ab3015bf5868dba8ba71c60d6632d4afb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_backup\_step@{sqlite3\_backup\_step}}
+\index{sqlite3\_backup\_step@{sqlite3\_backup\_step}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_backup\_step}{sqlite3\_backup\_step}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab3015bf5868dba8ba71c60d6632d4afb} 
+\+\#define sqlite3\+\_\+backup\+\_\+step~sqlite3\+\_\+api-\/$>$backup\+\_\+step}
+
+\Hypertarget{sqlite3ext_8h_a2af0c9b2f25b4a1ce96832901c06b4f4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_blob@{sqlite3\_bind\_blob}}
+\index{sqlite3\_bind\_blob@{sqlite3\_bind\_blob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_blob}{sqlite3\_bind\_blob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a2af0c9b2f25b4a1ce96832901c06b4f4} 
+\+\#define sqlite3\+\_\+bind\+\_\+blob~sqlite3\+\_\+api-\/$>$bind\+\_\+blob}
+
+\Hypertarget{sqlite3ext_8h_ad52556e6854d38f3978c283b1c10a231}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_blob64@{sqlite3\_bind\_blob64}}
+\index{sqlite3\_bind\_blob64@{sqlite3\_bind\_blob64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_blob64}{sqlite3\_bind\_blob64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad52556e6854d38f3978c283b1c10a231} 
+\+\#define sqlite3\+\_\+bind\+\_\+blob64~sqlite3\+\_\+api-\/$>$bind\+\_\+blob64}
+
+\Hypertarget{sqlite3ext_8h_a4c3ecd9d71d4094e3bd423f3048868a4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_double@{sqlite3\_bind\_double}}
+\index{sqlite3\_bind\_double@{sqlite3\_bind\_double}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_double}{sqlite3\_bind\_double}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4c3ecd9d71d4094e3bd423f3048868a4} 
+\+\#define sqlite3\+\_\+bind\+\_\+double~sqlite3\+\_\+api-\/$>$bind\+\_\+double}
+
+\Hypertarget{sqlite3ext_8h_a669c2fc38fbdb799d1d3e893d6c67d02}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_int@{sqlite3\_bind\_int}}
+\index{sqlite3\_bind\_int@{sqlite3\_bind\_int}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_int}{sqlite3\_bind\_int}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a669c2fc38fbdb799d1d3e893d6c67d02} 
+\+\#define sqlite3\+\_\+bind\+\_\+int~sqlite3\+\_\+api-\/$>$bind\+\_\+int}
+
+\Hypertarget{sqlite3ext_8h_a4d1e58af993114ecf7320e663198a9d6}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_int64@{sqlite3\_bind\_int64}}
+\index{sqlite3\_bind\_int64@{sqlite3\_bind\_int64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_int64}{sqlite3\_bind\_int64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4d1e58af993114ecf7320e663198a9d6} 
+\+\#define sqlite3\+\_\+bind\+\_\+int64~sqlite3\+\_\+api-\/$>$bind\+\_\+int64}
+
+\Hypertarget{sqlite3ext_8h_ac497af667eae97cdcd2b1a1bb6634ee8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_null@{sqlite3\_bind\_null}}
+\index{sqlite3\_bind\_null@{sqlite3\_bind\_null}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_null}{sqlite3\_bind\_null}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac497af667eae97cdcd2b1a1bb6634ee8} 
+\+\#define sqlite3\+\_\+bind\+\_\+null~sqlite3\+\_\+api-\/$>$bind\+\_\+null}
+
+\Hypertarget{sqlite3ext_8h_acc3f1ceff0abd75bf7c8b3a7a9cef244}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_parameter\_count@{sqlite3\_bind\_parameter\_count}}
+\index{sqlite3\_bind\_parameter\_count@{sqlite3\_bind\_parameter\_count}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_parameter\_count}{sqlite3\_bind\_parameter\_count}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_acc3f1ceff0abd75bf7c8b3a7a9cef244} 
+\+\#define sqlite3\+\_\+bind\+\_\+parameter\+\_\+count~sqlite3\+\_\+api-\/$>$bind\+\_\+parameter\+\_\+count}
+
+\Hypertarget{sqlite3ext_8h_acc9f14dabdd9aa714180679f494494d1}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_parameter\_index@{sqlite3\_bind\_parameter\_index}}
+\index{sqlite3\_bind\_parameter\_index@{sqlite3\_bind\_parameter\_index}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_parameter\_index}{sqlite3\_bind\_parameter\_index}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_acc9f14dabdd9aa714180679f494494d1} 
+\+\#define sqlite3\+\_\+bind\+\_\+parameter\+\_\+index~sqlite3\+\_\+api-\/$>$bind\+\_\+parameter\+\_\+index}
+
+\Hypertarget{sqlite3ext_8h_ae427e850aaf68586df093dbe2a1ad1e5}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_parameter\_name@{sqlite3\_bind\_parameter\_name}}
+\index{sqlite3\_bind\_parameter\_name@{sqlite3\_bind\_parameter\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_parameter\_name}{sqlite3\_bind\_parameter\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae427e850aaf68586df093dbe2a1ad1e5} 
+\+\#define sqlite3\+\_\+bind\+\_\+parameter\+\_\+name~sqlite3\+\_\+api-\/$>$bind\+\_\+parameter\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_aef4a8c8759ca4531ac57c390594c9616}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_pointer@{sqlite3\_bind\_pointer}}
+\index{sqlite3\_bind\_pointer@{sqlite3\_bind\_pointer}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_pointer}{sqlite3\_bind\_pointer}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aef4a8c8759ca4531ac57c390594c9616} 
+\+\#define sqlite3\+\_\+bind\+\_\+pointer~sqlite3\+\_\+api-\/$>$bind\+\_\+pointer}
+
+\Hypertarget{sqlite3ext_8h_ad5a3956d9cff2cc0d9ea1d625256752d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_text@{sqlite3\_bind\_text}}
+\index{sqlite3\_bind\_text@{sqlite3\_bind\_text}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_text}{sqlite3\_bind\_text}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad5a3956d9cff2cc0d9ea1d625256752d} 
+\+\#define sqlite3\+\_\+bind\+\_\+text~sqlite3\+\_\+api-\/$>$bind\+\_\+text}
+
+\Hypertarget{sqlite3ext_8h_aee02a7659dcf7c5722b3386baa477864}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_text16@{sqlite3\_bind\_text16}}
+\index{sqlite3\_bind\_text16@{sqlite3\_bind\_text16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_text16}{sqlite3\_bind\_text16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aee02a7659dcf7c5722b3386baa477864} 
+\+\#define sqlite3\+\_\+bind\+\_\+text16~sqlite3\+\_\+api-\/$>$bind\+\_\+text16}
+
+\Hypertarget{sqlite3ext_8h_ab76eb484090a4d2a9609927a4edfa383}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_text64@{sqlite3\_bind\_text64}}
+\index{sqlite3\_bind\_text64@{sqlite3\_bind\_text64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_text64}{sqlite3\_bind\_text64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab76eb484090a4d2a9609927a4edfa383} 
+\+\#define sqlite3\+\_\+bind\+\_\+text64~sqlite3\+\_\+api-\/$>$bind\+\_\+text64}
+
+\Hypertarget{sqlite3ext_8h_a992bdd5d36c6289912383e56d326a68b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_value@{sqlite3\_bind\_value}}
+\index{sqlite3\_bind\_value@{sqlite3\_bind\_value}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_value}{sqlite3\_bind\_value}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a992bdd5d36c6289912383e56d326a68b} 
+\+\#define sqlite3\+\_\+bind\+\_\+value~sqlite3\+\_\+api-\/$>$bind\+\_\+value}
+
+\Hypertarget{sqlite3ext_8h_ac034ab7fbbb7850f80f4792861e24749}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_zeroblob@{sqlite3\_bind\_zeroblob}}
+\index{sqlite3\_bind\_zeroblob@{sqlite3\_bind\_zeroblob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_zeroblob}{sqlite3\_bind\_zeroblob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac034ab7fbbb7850f80f4792861e24749} 
+\+\#define sqlite3\+\_\+bind\+\_\+zeroblob~sqlite3\+\_\+api-\/$>$bind\+\_\+zeroblob}
+
+\Hypertarget{sqlite3ext_8h_ab917e1f4b11fa98c2507b0c58416d8cb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_bind\_zeroblob64@{sqlite3\_bind\_zeroblob64}}
+\index{sqlite3\_bind\_zeroblob64@{sqlite3\_bind\_zeroblob64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_bind\_zeroblob64}{sqlite3\_bind\_zeroblob64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab917e1f4b11fa98c2507b0c58416d8cb} 
+\+\#define sqlite3\+\_\+bind\+\_\+zeroblob64~sqlite3\+\_\+api-\/$>$bind\+\_\+zeroblob64}
+
+\Hypertarget{sqlite3ext_8h_ae7bdb4b93338273fe5cd9cc813ba7a9f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_blob\_bytes@{sqlite3\_blob\_bytes}}
+\index{sqlite3\_blob\_bytes@{sqlite3\_blob\_bytes}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_blob\_bytes}{sqlite3\_blob\_bytes}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae7bdb4b93338273fe5cd9cc813ba7a9f} 
+\+\#define sqlite3\+\_\+blob\+\_\+bytes~sqlite3\+\_\+api-\/$>$blob\+\_\+bytes}
+
+\Hypertarget{sqlite3ext_8h_a3b6b6445b99d7e77179ca82ff45c5ac3}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_blob\_close@{sqlite3\_blob\_close}}
+\index{sqlite3\_blob\_close@{sqlite3\_blob\_close}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_blob\_close}{sqlite3\_blob\_close}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3b6b6445b99d7e77179ca82ff45c5ac3} 
+\+\#define sqlite3\+\_\+blob\+\_\+close~sqlite3\+\_\+api-\/$>$blob\+\_\+close}
+
+\Hypertarget{sqlite3ext_8h_a004bbccd474e4fae6730198ffade1932}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_blob\_open@{sqlite3\_blob\_open}}
+\index{sqlite3\_blob\_open@{sqlite3\_blob\_open}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_blob\_open}{sqlite3\_blob\_open}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a004bbccd474e4fae6730198ffade1932} 
+\+\#define sqlite3\+\_\+blob\+\_\+open~sqlite3\+\_\+api-\/$>$blob\+\_\+open}
+
+\Hypertarget{sqlite3ext_8h_ab2c9dda279be5057c2b7e7a0e20618c4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_blob\_read@{sqlite3\_blob\_read}}
+\index{sqlite3\_blob\_read@{sqlite3\_blob\_read}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_blob\_read}{sqlite3\_blob\_read}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab2c9dda279be5057c2b7e7a0e20618c4} 
+\+\#define sqlite3\+\_\+blob\+\_\+read~sqlite3\+\_\+api-\/$>$blob\+\_\+read}
+
+\Hypertarget{sqlite3ext_8h_a668b587a553ec963c9170efdab72f8f8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_blob\_reopen@{sqlite3\_blob\_reopen}}
+\index{sqlite3\_blob\_reopen@{sqlite3\_blob\_reopen}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_blob\_reopen}{sqlite3\_blob\_reopen}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a668b587a553ec963c9170efdab72f8f8} 
+\+\#define sqlite3\+\_\+blob\+\_\+reopen~sqlite3\+\_\+api-\/$>$blob\+\_\+reopen}
+
+\Hypertarget{sqlite3ext_8h_a27a4f949275a7952efa579c42c2e81ed}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_blob\_write@{sqlite3\_blob\_write}}
+\index{sqlite3\_blob\_write@{sqlite3\_blob\_write}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_blob\_write}{sqlite3\_blob\_write}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a27a4f949275a7952efa579c42c2e81ed} 
+\+\#define sqlite3\+\_\+blob\+\_\+write~sqlite3\+\_\+api-\/$>$blob\+\_\+write}
+
+\Hypertarget{sqlite3ext_8h_a9fdfbe02b93c8761669375e93f4aad51}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_busy\_handler@{sqlite3\_busy\_handler}}
+\index{sqlite3\_busy\_handler@{sqlite3\_busy\_handler}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_busy\_handler}{sqlite3\_busy\_handler}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9fdfbe02b93c8761669375e93f4aad51} 
+\+\#define sqlite3\+\_\+busy\+\_\+handler~sqlite3\+\_\+api-\/$>$busy\+\_\+handler}
+
+\Hypertarget{sqlite3ext_8h_a175093b67931e94480c5b132c811bf90}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_busy\_timeout@{sqlite3\_busy\_timeout}}
+\index{sqlite3\_busy\_timeout@{sqlite3\_busy\_timeout}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_busy\_timeout}{sqlite3\_busy\_timeout}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a175093b67931e94480c5b132c811bf90} 
+\+\#define sqlite3\+\_\+busy\+\_\+timeout~sqlite3\+\_\+api-\/$>$busy\+\_\+timeout}
+
+\Hypertarget{sqlite3ext_8h_a02c5804596e32e451b7738feadabc22e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_cancel\_auto\_extension@{sqlite3\_cancel\_auto\_extension}}
+\index{sqlite3\_cancel\_auto\_extension@{sqlite3\_cancel\_auto\_extension}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_cancel\_auto\_extension}{sqlite3\_cancel\_auto\_extension}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a02c5804596e32e451b7738feadabc22e} 
+\+\#define sqlite3\+\_\+cancel\+\_\+auto\+\_\+extension~sqlite3\+\_\+api-\/$>$cancel\+\_\+auto\+\_\+extension}
+
+\Hypertarget{sqlite3ext_8h_a0c99cafd903d7f279b0466e5ded49e85}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_changes@{sqlite3\_changes}}
+\index{sqlite3\_changes@{sqlite3\_changes}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_changes}{sqlite3\_changes}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0c99cafd903d7f279b0466e5ded49e85} 
+\+\#define sqlite3\+\_\+changes~sqlite3\+\_\+api-\/$>$\doxymbox{\hyperlink{sqlite3_8c_a098b9c6a88d2ab91cdcbd5ee0b4bfe7f}{changes}}}
+
+\Hypertarget{sqlite3ext_8h_a8189f143200133b9057bab8a70c7c804}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_changes64@{sqlite3\_changes64}}
+\index{sqlite3\_changes64@{sqlite3\_changes64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_changes64}{sqlite3\_changes64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8189f143200133b9057bab8a70c7c804} 
+\+\#define sqlite3\+\_\+changes64~sqlite3\+\_\+api-\/$>$changes64}
+
+\Hypertarget{sqlite3ext_8h_a45af953536d88fb836d5123dddbdf231}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_clear\_bindings@{sqlite3\_clear\_bindings}}
+\index{sqlite3\_clear\_bindings@{sqlite3\_clear\_bindings}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_clear\_bindings}{sqlite3\_clear\_bindings}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a45af953536d88fb836d5123dddbdf231} 
+\+\#define sqlite3\+\_\+clear\+\_\+bindings~sqlite3\+\_\+api-\/$>$clear\+\_\+bindings}
+
+\Hypertarget{sqlite3ext_8h_ac36da05eff28af77a70643b533a0277c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_close@{sqlite3\_close}}
+\index{sqlite3\_close@{sqlite3\_close}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_close}{sqlite3\_close}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac36da05eff28af77a70643b533a0277c} 
+\+\#define sqlite3\+\_\+close~sqlite3\+\_\+api-\/$>$close}
+
+\Hypertarget{sqlite3ext_8h_ad86883ca550f345b9727a913287e2d13}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_close\_v2@{sqlite3\_close\_v2}}
+\index{sqlite3\_close\_v2@{sqlite3\_close\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_close\_v2}{sqlite3\_close\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad86883ca550f345b9727a913287e2d13} 
+\+\#define sqlite3\+\_\+close\+\_\+v2~sqlite3\+\_\+api-\/$>$close\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_acf8a6dc9a63499514806cf0364f2e47a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_collation\_needed@{sqlite3\_collation\_needed}}
+\index{sqlite3\_collation\_needed@{sqlite3\_collation\_needed}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_collation\_needed}{sqlite3\_collation\_needed}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_acf8a6dc9a63499514806cf0364f2e47a} 
+\+\#define sqlite3\+\_\+collation\+\_\+needed~sqlite3\+\_\+api-\/$>$collation\+\_\+needed}
+
+\Hypertarget{sqlite3ext_8h_a569903211e0292b83c5f302e60230e71}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_collation\_needed16@{sqlite3\_collation\_needed16}}
+\index{sqlite3\_collation\_needed16@{sqlite3\_collation\_needed16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_collation\_needed16}{sqlite3\_collation\_needed16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a569903211e0292b83c5f302e60230e71} 
+\+\#define sqlite3\+\_\+collation\+\_\+needed16~sqlite3\+\_\+api-\/$>$collation\+\_\+needed16}
+
+\Hypertarget{sqlite3ext_8h_ae37e3cd01bfd2bb8ab4896ad4d031315}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_blob@{sqlite3\_column\_blob}}
+\index{sqlite3\_column\_blob@{sqlite3\_column\_blob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_blob}{sqlite3\_column\_blob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae37e3cd01bfd2bb8ab4896ad4d031315} 
+\+\#define sqlite3\+\_\+column\+\_\+blob~sqlite3\+\_\+api-\/$>$column\+\_\+blob}
+
+\Hypertarget{sqlite3ext_8h_a70a578aaf641aeaf66d27c7e203fbe41}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_bytes@{sqlite3\_column\_bytes}}
+\index{sqlite3\_column\_bytes@{sqlite3\_column\_bytes}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_bytes}{sqlite3\_column\_bytes}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a70a578aaf641aeaf66d27c7e203fbe41} 
+\+\#define sqlite3\+\_\+column\+\_\+bytes~sqlite3\+\_\+api-\/$>$column\+\_\+bytes}
+
+\Hypertarget{sqlite3ext_8h_aadca095db7975c4bca9b603a0c77a699}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_bytes16@{sqlite3\_column\_bytes16}}
+\index{sqlite3\_column\_bytes16@{sqlite3\_column\_bytes16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_bytes16}{sqlite3\_column\_bytes16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aadca095db7975c4bca9b603a0c77a699} 
+\+\#define sqlite3\+\_\+column\+\_\+bytes16~sqlite3\+\_\+api-\/$>$column\+\_\+bytes16}
+
+\Hypertarget{sqlite3ext_8h_add1d25d1035f6d917893afdfc1daa625}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_count@{sqlite3\_column\_count}}
+\index{sqlite3\_column\_count@{sqlite3\_column\_count}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_count}{sqlite3\_column\_count}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_add1d25d1035f6d917893afdfc1daa625} 
+\+\#define sqlite3\+\_\+column\+\_\+count~sqlite3\+\_\+api-\/$>$column\+\_\+count}
+
+\Hypertarget{sqlite3ext_8h_a6f0fcdb63c4a0815253ceb1d859d7109}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_database\_name@{sqlite3\_column\_database\_name}}
+\index{sqlite3\_column\_database\_name@{sqlite3\_column\_database\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_database\_name}{sqlite3\_column\_database\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6f0fcdb63c4a0815253ceb1d859d7109} 
+\+\#define sqlite3\+\_\+column\+\_\+database\+\_\+name~sqlite3\+\_\+api-\/$>$column\+\_\+database\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_a2ef5f71b86dcef9db4b62361a5fc4f61}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_database\_name16@{sqlite3\_column\_database\_name16}}
+\index{sqlite3\_column\_database\_name16@{sqlite3\_column\_database\_name16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_database\_name16}{sqlite3\_column\_database\_name16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a2ef5f71b86dcef9db4b62361a5fc4f61} 
+\+\#define sqlite3\+\_\+column\+\_\+database\+\_\+name16~sqlite3\+\_\+api-\/$>$column\+\_\+database\+\_\+name16}
+
+\Hypertarget{sqlite3ext_8h_a9330c3aafa88a2214e60f560c60068e5}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_decltype@{sqlite3\_column\_decltype}}
+\index{sqlite3\_column\_decltype@{sqlite3\_column\_decltype}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_decltype}{sqlite3\_column\_decltype}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9330c3aafa88a2214e60f560c60068e5} 
+\+\#define sqlite3\+\_\+column\+\_\+decltype~sqlite3\+\_\+api-\/$>$column\+\_\+decltype}
+
+\Hypertarget{sqlite3ext_8h_a9f47bf6b2235d5fe0e5634a27ebc47c8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_decltype16@{sqlite3\_column\_decltype16}}
+\index{sqlite3\_column\_decltype16@{sqlite3\_column\_decltype16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_decltype16}{sqlite3\_column\_decltype16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9f47bf6b2235d5fe0e5634a27ebc47c8} 
+\+\#define sqlite3\+\_\+column\+\_\+decltype16~sqlite3\+\_\+api-\/$>$column\+\_\+decltype16}
+
+\Hypertarget{sqlite3ext_8h_a2613ba42f65dc1cde0bc7b0e72fbda49}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_double@{sqlite3\_column\_double}}
+\index{sqlite3\_column\_double@{sqlite3\_column\_double}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_double}{sqlite3\_column\_double}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a2613ba42f65dc1cde0bc7b0e72fbda49} 
+\+\#define sqlite3\+\_\+column\+\_\+double~sqlite3\+\_\+api-\/$>$column\+\_\+double}
+
+\Hypertarget{sqlite3ext_8h_aa9594880e23b6c7ed21fb348effc4488}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_int@{sqlite3\_column\_int}}
+\index{sqlite3\_column\_int@{sqlite3\_column\_int}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_int}{sqlite3\_column\_int}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa9594880e23b6c7ed21fb348effc4488} 
+\+\#define sqlite3\+\_\+column\+\_\+int~sqlite3\+\_\+api-\/$>$column\+\_\+int}
+
+\Hypertarget{sqlite3ext_8h_a655cbdf2f7e4f62f86cc7292336f1259}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_int64@{sqlite3\_column\_int64}}
+\index{sqlite3\_column\_int64@{sqlite3\_column\_int64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_int64}{sqlite3\_column\_int64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a655cbdf2f7e4f62f86cc7292336f1259} 
+\+\#define sqlite3\+\_\+column\+\_\+int64~sqlite3\+\_\+api-\/$>$column\+\_\+int64}
+
+\Hypertarget{sqlite3ext_8h_a0054f2cc7b7fca4cae776b2ba76aa063}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_name@{sqlite3\_column\_name}}
+\index{sqlite3\_column\_name@{sqlite3\_column\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_name}{sqlite3\_column\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0054f2cc7b7fca4cae776b2ba76aa063} 
+\+\#define sqlite3\+\_\+column\+\_\+name~sqlite3\+\_\+api-\/$>$column\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_a0f621ef2f68a7328779381edbab3a8d3}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_name16@{sqlite3\_column\_name16}}
+\index{sqlite3\_column\_name16@{sqlite3\_column\_name16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_name16}{sqlite3\_column\_name16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0f621ef2f68a7328779381edbab3a8d3} 
+\+\#define sqlite3\+\_\+column\+\_\+name16~sqlite3\+\_\+api-\/$>$column\+\_\+name16}
+
+\Hypertarget{sqlite3ext_8h_aa002b46ac36ec4db054d42601ecb2d7c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_origin\_name@{sqlite3\_column\_origin\_name}}
+\index{sqlite3\_column\_origin\_name@{sqlite3\_column\_origin\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_origin\_name}{sqlite3\_column\_origin\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa002b46ac36ec4db054d42601ecb2d7c} 
+\+\#define sqlite3\+\_\+column\+\_\+origin\+\_\+name~sqlite3\+\_\+api-\/$>$column\+\_\+origin\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_abe48c0de79aba43c96a531ed39cdc1cf}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_origin\_name16@{sqlite3\_column\_origin\_name16}}
+\index{sqlite3\_column\_origin\_name16@{sqlite3\_column\_origin\_name16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_origin\_name16}{sqlite3\_column\_origin\_name16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_abe48c0de79aba43c96a531ed39cdc1cf} 
+\+\#define sqlite3\+\_\+column\+\_\+origin\+\_\+name16~sqlite3\+\_\+api-\/$>$column\+\_\+origin\+\_\+name16}
+
+\Hypertarget{sqlite3ext_8h_a175fff33938bc99dc2244d76f1657b07}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_table\_name@{sqlite3\_column\_table\_name}}
+\index{sqlite3\_column\_table\_name@{sqlite3\_column\_table\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_table\_name}{sqlite3\_column\_table\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a175fff33938bc99dc2244d76f1657b07} 
+\+\#define sqlite3\+\_\+column\+\_\+table\+\_\+name~sqlite3\+\_\+api-\/$>$column\+\_\+table\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_ac36e79cbbec7d09cb7c712e24c0a9701}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_table\_name16@{sqlite3\_column\_table\_name16}}
+\index{sqlite3\_column\_table\_name16@{sqlite3\_column\_table\_name16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_table\_name16}{sqlite3\_column\_table\_name16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac36e79cbbec7d09cb7c712e24c0a9701} 
+\+\#define sqlite3\+\_\+column\+\_\+table\+\_\+name16~sqlite3\+\_\+api-\/$>$column\+\_\+table\+\_\+name16}
+
+\Hypertarget{sqlite3ext_8h_ad3e37871a589c0a40776da550b1cbff8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_text@{sqlite3\_column\_text}}
+\index{sqlite3\_column\_text@{sqlite3\_column\_text}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_text}{sqlite3\_column\_text}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad3e37871a589c0a40776da550b1cbff8} 
+\+\#define sqlite3\+\_\+column\+\_\+text~sqlite3\+\_\+api-\/$>$column\+\_\+text}
+
+\Hypertarget{sqlite3ext_8h_ab2638455057c5c0c23ec1876adfc759c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_text16@{sqlite3\_column\_text16}}
+\index{sqlite3\_column\_text16@{sqlite3\_column\_text16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_text16}{sqlite3\_column\_text16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab2638455057c5c0c23ec1876adfc759c} 
+\+\#define sqlite3\+\_\+column\+\_\+text16~sqlite3\+\_\+api-\/$>$column\+\_\+text16}
+
+\Hypertarget{sqlite3ext_8h_a9bb17d244d4ab3a2de75919ebd558533}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_type@{sqlite3\_column\_type}}
+\index{sqlite3\_column\_type@{sqlite3\_column\_type}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_type}{sqlite3\_column\_type}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9bb17d244d4ab3a2de75919ebd558533} 
+\+\#define sqlite3\+\_\+column\+\_\+type~sqlite3\+\_\+api-\/$>$column\+\_\+type}
+
+\Hypertarget{sqlite3ext_8h_aaca33d8fbc38068733fae97ab6d8da37}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_column\_value@{sqlite3\_column\_value}}
+\index{sqlite3\_column\_value@{sqlite3\_column\_value}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_column\_value}{sqlite3\_column\_value}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aaca33d8fbc38068733fae97ab6d8da37} 
+\+\#define sqlite3\+\_\+column\+\_\+value~sqlite3\+\_\+api-\/$>$column\+\_\+value}
+
+\Hypertarget{sqlite3ext_8h_aeed6788e6ff278302bb0d7bf70348687}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_commit\_hook@{sqlite3\_commit\_hook}}
+\index{sqlite3\_commit\_hook@{sqlite3\_commit\_hook}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_commit\_hook}{sqlite3\_commit\_hook}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aeed6788e6ff278302bb0d7bf70348687} 
+\+\#define sqlite3\+\_\+commit\+\_\+hook~sqlite3\+\_\+api-\/$>$commit\+\_\+hook}
+
+\Hypertarget{sqlite3ext_8h_a9cd689c6640fe024b15904483ee7f10e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_compileoption\_get@{sqlite3\_compileoption\_get}}
+\index{sqlite3\_compileoption\_get@{sqlite3\_compileoption\_get}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_compileoption\_get}{sqlite3\_compileoption\_get}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9cd689c6640fe024b15904483ee7f10e} 
+\+\#define sqlite3\+\_\+compileoption\+\_\+get~sqlite3\+\_\+api-\/$>$compileoption\+\_\+get}
+
+\Hypertarget{sqlite3ext_8h_a90f1a86cfb7baf52e43642327b4f35dd}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_compileoption\_used@{sqlite3\_compileoption\_used}}
+\index{sqlite3\_compileoption\_used@{sqlite3\_compileoption\_used}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_compileoption\_used}{sqlite3\_compileoption\_used}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a90f1a86cfb7baf52e43642327b4f35dd} 
+\+\#define sqlite3\+\_\+compileoption\+\_\+used~sqlite3\+\_\+api-\/$>$compileoption\+\_\+used}
+
+\Hypertarget{sqlite3ext_8h_a5ce735457fad348f2d846b8210b1254a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_complete@{sqlite3\_complete}}
+\index{sqlite3\_complete@{sqlite3\_complete}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_complete}{sqlite3\_complete}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5ce735457fad348f2d846b8210b1254a} 
+\+\#define sqlite3\+\_\+complete~sqlite3\+\_\+api-\/$>$complete}
+
+\Hypertarget{sqlite3ext_8h_a1fe7bb1f823b23d593e0a07a655ab4a1}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_complete16@{sqlite3\_complete16}}
+\index{sqlite3\_complete16@{sqlite3\_complete16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_complete16}{sqlite3\_complete16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a1fe7bb1f823b23d593e0a07a655ab4a1} 
+\+\#define sqlite3\+\_\+complete16~sqlite3\+\_\+api-\/$>$complete16}
+
+\Hypertarget{sqlite3ext_8h_af9691b6d2be74a677d8e76c463ae3ca0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_context\_db\_handle@{sqlite3\_context\_db\_handle}}
+\index{sqlite3\_context\_db\_handle@{sqlite3\_context\_db\_handle}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_context\_db\_handle}{sqlite3\_context\_db\_handle}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af9691b6d2be74a677d8e76c463ae3ca0} 
+\+\#define sqlite3\+\_\+context\+\_\+db\+\_\+handle~sqlite3\+\_\+api-\/$>$context\+\_\+db\+\_\+handle}
+
+\Hypertarget{sqlite3ext_8h_aadefc09a127c291d71058f17cf8c63e9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_collation@{sqlite3\_create\_collation}}
+\index{sqlite3\_create\_collation@{sqlite3\_create\_collation}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_collation}{sqlite3\_create\_collation}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aadefc09a127c291d71058f17cf8c63e9} 
+\+\#define sqlite3\+\_\+create\+\_\+collation~sqlite3\+\_\+api-\/$>$create\+\_\+collation}
+
+\Hypertarget{sqlite3ext_8h_ab19f981ae6e5c4a4cda45070fd05cf3a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_collation16@{sqlite3\_create\_collation16}}
+\index{sqlite3\_create\_collation16@{sqlite3\_create\_collation16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_collation16}{sqlite3\_create\_collation16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab19f981ae6e5c4a4cda45070fd05cf3a} 
+\+\#define sqlite3\+\_\+create\+\_\+collation16~sqlite3\+\_\+api-\/$>$create\+\_\+collation16}
+
+\Hypertarget{sqlite3ext_8h_ae237cd915f20fe2a33e89a5223af355b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_collation\_v2@{sqlite3\_create\_collation\_v2}}
+\index{sqlite3\_create\_collation\_v2@{sqlite3\_create\_collation\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_collation\_v2}{sqlite3\_create\_collation\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae237cd915f20fe2a33e89a5223af355b} 
+\+\#define sqlite3\+\_\+create\+\_\+collation\+\_\+v2~sqlite3\+\_\+api-\/$>$create\+\_\+collation\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_a04863e54d97a57214f937a23da357b0b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_filename@{sqlite3\_create\_filename}}
+\index{sqlite3\_create\_filename@{sqlite3\_create\_filename}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_filename}{sqlite3\_create\_filename}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a04863e54d97a57214f937a23da357b0b} 
+\+\#define sqlite3\+\_\+create\+\_\+filename~sqlite3\+\_\+api-\/$>$create\+\_\+filename}
+
+\Hypertarget{sqlite3ext_8h_ae3c640fe16b24653ed7ac97fb43feee7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_function@{sqlite3\_create\_function}}
+\index{sqlite3\_create\_function@{sqlite3\_create\_function}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_function}{sqlite3\_create\_function}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae3c640fe16b24653ed7ac97fb43feee7} 
+\+\#define sqlite3\+\_\+create\+\_\+function~sqlite3\+\_\+api-\/$>$create\+\_\+function}
+
+\Hypertarget{sqlite3ext_8h_a33db4163d0b258ec2766e7432f487631}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_function16@{sqlite3\_create\_function16}}
+\index{sqlite3\_create\_function16@{sqlite3\_create\_function16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_function16}{sqlite3\_create\_function16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a33db4163d0b258ec2766e7432f487631} 
+\+\#define sqlite3\+\_\+create\+\_\+function16~sqlite3\+\_\+api-\/$>$create\+\_\+function16}
+
+\Hypertarget{sqlite3ext_8h_a677fadec9dc984ad70261ea679be32ba}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_function\_v2@{sqlite3\_create\_function\_v2}}
+\index{sqlite3\_create\_function\_v2@{sqlite3\_create\_function\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_function\_v2}{sqlite3\_create\_function\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a677fadec9dc984ad70261ea679be32ba} 
+\+\#define sqlite3\+\_\+create\+\_\+function\+\_\+v2~sqlite3\+\_\+api-\/$>$create\+\_\+function\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_ae1665ab99acb29152caf2ade33bd0cdc}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_module@{sqlite3\_create\_module}}
+\index{sqlite3\_create\_module@{sqlite3\_create\_module}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_module}{sqlite3\_create\_module}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae1665ab99acb29152caf2ade33bd0cdc} 
+\+\#define sqlite3\+\_\+create\+\_\+module~sqlite3\+\_\+api-\/$>$create\+\_\+module}
+
+\Hypertarget{sqlite3ext_8h_a91fa9f931477ded7d6c24f8032e42fe0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_module\_v2@{sqlite3\_create\_module\_v2}}
+\index{sqlite3\_create\_module\_v2@{sqlite3\_create\_module\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_module\_v2}{sqlite3\_create\_module\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a91fa9f931477ded7d6c24f8032e42fe0} 
+\+\#define sqlite3\+\_\+create\+\_\+module\+\_\+v2~sqlite3\+\_\+api-\/$>$create\+\_\+module\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_a803c4e91d226ae4b8be89c285371a179}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_create\_window\_function@{sqlite3\_create\_window\_function}}
+\index{sqlite3\_create\_window\_function@{sqlite3\_create\_window\_function}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_create\_window\_function}{sqlite3\_create\_window\_function}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a803c4e91d226ae4b8be89c285371a179} 
+\+\#define sqlite3\+\_\+create\+\_\+window\+\_\+function~sqlite3\+\_\+api-\/$>$create\+\_\+window\+\_\+function}
+
+\Hypertarget{sqlite3ext_8h_a3d96fdcde6ff97648921ba960ca6fe21}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_data\_count@{sqlite3\_data\_count}}
+\index{sqlite3\_data\_count@{sqlite3\_data\_count}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_data\_count}{sqlite3\_data\_count}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3d96fdcde6ff97648921ba960ca6fe21} 
+\+\#define sqlite3\+\_\+data\+\_\+count~sqlite3\+\_\+api-\/$>$data\+\_\+count}
+
+\Hypertarget{sqlite3ext_8h_aac37d01cf06a986403dbc5935980b09a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_database\_file\_object@{sqlite3\_database\_file\_object}}
+\index{sqlite3\_database\_file\_object@{sqlite3\_database\_file\_object}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_database\_file\_object}{sqlite3\_database\_file\_object}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aac37d01cf06a986403dbc5935980b09a} 
+\+\#define sqlite3\+\_\+database\+\_\+file\+\_\+object~sqlite3\+\_\+api-\/$>$database\+\_\+file\+\_\+object}
+
+\Hypertarget{sqlite3ext_8h_aed4da539a5bf2ac398ebcba4d615e4ff}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_cacheflush@{sqlite3\_db\_cacheflush}}
+\index{sqlite3\_db\_cacheflush@{sqlite3\_db\_cacheflush}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_cacheflush}{sqlite3\_db\_cacheflush}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aed4da539a5bf2ac398ebcba4d615e4ff} 
+\+\#define sqlite3\+\_\+db\+\_\+cacheflush~sqlite3\+\_\+api-\/$>$db\+\_\+cacheflush}
+
+\Hypertarget{sqlite3ext_8h_aaf38530d83dcec22db5fff1460d781b4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_config@{sqlite3\_db\_config}}
+\index{sqlite3\_db\_config@{sqlite3\_db\_config}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_config}{sqlite3\_db\_config}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aaf38530d83dcec22db5fff1460d781b4} 
+\+\#define sqlite3\+\_\+db\+\_\+config~sqlite3\+\_\+api-\/$>$db\+\_\+config}
+
+\Hypertarget{sqlite3ext_8h_a1c514a8b310a39ed3674aaba9742f2e0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_filename@{sqlite3\_db\_filename}}
+\index{sqlite3\_db\_filename@{sqlite3\_db\_filename}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_filename}{sqlite3\_db\_filename}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a1c514a8b310a39ed3674aaba9742f2e0} 
+\+\#define sqlite3\+\_\+db\+\_\+filename~sqlite3\+\_\+api-\/$>$db\+\_\+filename}
+
+\Hypertarget{sqlite3ext_8h_a5c95e4dafe6a0276efb32006404d0f27}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_handle@{sqlite3\_db\_handle}}
+\index{sqlite3\_db\_handle@{sqlite3\_db\_handle}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_handle}{sqlite3\_db\_handle}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5c95e4dafe6a0276efb32006404d0f27} 
+\+\#define sqlite3\+\_\+db\+\_\+handle~sqlite3\+\_\+api-\/$>$db\+\_\+handle}
+
+\Hypertarget{sqlite3ext_8h_ad06082d283984c9424fac6f5a065087e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_mutex@{sqlite3\_db\_mutex}}
+\index{sqlite3\_db\_mutex@{sqlite3\_db\_mutex}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_mutex}{sqlite3\_db\_mutex}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad06082d283984c9424fac6f5a065087e} 
+\+\#define sqlite3\+\_\+db\+\_\+mutex~sqlite3\+\_\+api-\/$>$db\+\_\+mutex}
+
+\Hypertarget{sqlite3ext_8h_ad5285567b0079e8e4595c8aef5f9cbb7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_name@{sqlite3\_db\_name}}
+\index{sqlite3\_db\_name@{sqlite3\_db\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_name}{sqlite3\_db\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad5285567b0079e8e4595c8aef5f9cbb7} 
+\+\#define sqlite3\+\_\+db\+\_\+name~sqlite3\+\_\+api-\/$>$db\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_aedb834bcffc9aac9c97fd17ff1433b64}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_readonly@{sqlite3\_db\_readonly}}
+\index{sqlite3\_db\_readonly@{sqlite3\_db\_readonly}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_readonly}{sqlite3\_db\_readonly}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aedb834bcffc9aac9c97fd17ff1433b64} 
+\+\#define sqlite3\+\_\+db\+\_\+readonly~sqlite3\+\_\+api-\/$>$db\+\_\+readonly}
+
+\Hypertarget{sqlite3ext_8h_a931be30620f8d697368883c534327ae6}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_release\_memory@{sqlite3\_db\_release\_memory}}
+\index{sqlite3\_db\_release\_memory@{sqlite3\_db\_release\_memory}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_release\_memory}{sqlite3\_db\_release\_memory}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a931be30620f8d697368883c534327ae6} 
+\+\#define sqlite3\+\_\+db\+\_\+release\+\_\+memory~sqlite3\+\_\+api-\/$>$db\+\_\+release\+\_\+memory}
+
+\Hypertarget{sqlite3ext_8h_a92da67f306899f6e7edeb59e53ef0fa4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_status@{sqlite3\_db\_status}}
+\index{sqlite3\_db\_status@{sqlite3\_db\_status}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_status}{sqlite3\_db\_status}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a92da67f306899f6e7edeb59e53ef0fa4} 
+\+\#define sqlite3\+\_\+db\+\_\+status~sqlite3\+\_\+api-\/$>$db\+\_\+status}
+
+\Hypertarget{sqlite3ext_8h_a9efb6baae9114506408f68f76564c1d1}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_db\_status64@{sqlite3\_db\_status64}}
+\index{sqlite3\_db\_status64@{sqlite3\_db\_status64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_db\_status64}{sqlite3\_db\_status64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9efb6baae9114506408f68f76564c1d1} 
+\+\#define sqlite3\+\_\+db\+\_\+status64~sqlite3\+\_\+api-\/$>$db\+\_\+status64}
+
+\Hypertarget{sqlite3ext_8h_ad57ba6ae77198c18526bef17988912ca}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_declare\_vtab@{sqlite3\_declare\_vtab}}
+\index{sqlite3\_declare\_vtab@{sqlite3\_declare\_vtab}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_declare\_vtab}{sqlite3\_declare\_vtab}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad57ba6ae77198c18526bef17988912ca} 
+\+\#define sqlite3\+\_\+declare\+\_\+vtab~sqlite3\+\_\+api-\/$>$declare\+\_\+vtab}
+
+\Hypertarget{sqlite3ext_8h_aceeb984730941fd9d756b77aaae3042a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_deserialize@{sqlite3\_deserialize}}
+\index{sqlite3\_deserialize@{sqlite3\_deserialize}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_deserialize}{sqlite3\_deserialize}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aceeb984730941fd9d756b77aaae3042a} 
+\+\#define sqlite3\+\_\+deserialize~sqlite3\+\_\+api-\/$>$deserialize}
+
+\Hypertarget{sqlite3ext_8h_a30a6f1717f7bb4948e309567153ace50}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_drop\_modules@{sqlite3\_drop\_modules}}
+\index{sqlite3\_drop\_modules@{sqlite3\_drop\_modules}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_drop\_modules}{sqlite3\_drop\_modules}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a30a6f1717f7bb4948e309567153ace50} 
+\+\#define sqlite3\+\_\+drop\+\_\+modules~sqlite3\+\_\+api-\/$>$drop\+\_\+modules}
+
+\Hypertarget{sqlite3ext_8h_a1cae12dad43436e3225f356eedab8420}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_enable\_shared\_cache@{sqlite3\_enable\_shared\_cache}}
+\index{sqlite3\_enable\_shared\_cache@{sqlite3\_enable\_shared\_cache}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_enable\_shared\_cache}{sqlite3\_enable\_shared\_cache}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a1cae12dad43436e3225f356eedab8420} 
+\+\#define sqlite3\+\_\+enable\+\_\+shared\+\_\+cache~sqlite3\+\_\+api-\/$>$enable\+\_\+shared\+\_\+cache}
+
+\Hypertarget{sqlite3ext_8h_a95fe9dc5ea8134767e34929704ff10ea}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_errcode@{sqlite3\_errcode}}
+\index{sqlite3\_errcode@{sqlite3\_errcode}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_errcode}{sqlite3\_errcode}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a95fe9dc5ea8134767e34929704ff10ea} 
+\+\#define sqlite3\+\_\+errcode~sqlite3\+\_\+api-\/$>$errcode}
+
+\Hypertarget{sqlite3ext_8h_a90bf442fe50931fed4d4bb38a66cc38d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_errmsg@{sqlite3\_errmsg}}
+\index{sqlite3\_errmsg@{sqlite3\_errmsg}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_errmsg}{sqlite3\_errmsg}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a90bf442fe50931fed4d4bb38a66cc38d} 
+\+\#define sqlite3\+\_\+errmsg~sqlite3\+\_\+api-\/$>$errmsg}
+
+\Hypertarget{sqlite3ext_8h_a90b13374788ddf4e4bb3a3da8febeb8b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_errmsg16@{sqlite3\_errmsg16}}
+\index{sqlite3\_errmsg16@{sqlite3\_errmsg16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_errmsg16}{sqlite3\_errmsg16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a90b13374788ddf4e4bb3a3da8febeb8b} 
+\+\#define sqlite3\+\_\+errmsg16~sqlite3\+\_\+api-\/$>$errmsg16}
+
+\Hypertarget{sqlite3ext_8h_aff94f0578bf04b3a16a20d89d1476185}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_error\_offset@{sqlite3\_error\_offset}}
+\index{sqlite3\_error\_offset@{sqlite3\_error\_offset}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_error\_offset}{sqlite3\_error\_offset}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aff94f0578bf04b3a16a20d89d1476185} 
+\+\#define sqlite3\+\_\+error\+\_\+offset~sqlite3\+\_\+api-\/$>$error\+\_\+offset}
+
+\Hypertarget{sqlite3ext_8h_a4c1bbd0b58823669bcccbcedd9130401}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_errstr@{sqlite3\_errstr}}
+\index{sqlite3\_errstr@{sqlite3\_errstr}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_errstr}{sqlite3\_errstr}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4c1bbd0b58823669bcccbcedd9130401} 
+\+\#define sqlite3\+\_\+errstr~sqlite3\+\_\+api-\/$>$errstr}
+
+\Hypertarget{sqlite3ext_8h_af6cef973040e9df247dab3925cd43f06}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_exec@{sqlite3\_exec}}
+\index{sqlite3\_exec@{sqlite3\_exec}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_exec}{sqlite3\_exec}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af6cef973040e9df247dab3925cd43f06} 
+\+\#define sqlite3\+\_\+exec~sqlite3\+\_\+api-\/$>$exec}
+
+\Hypertarget{sqlite3ext_8h_a4b3cabb071fe5884bf9bc3052dc76d61}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_expanded\_sql@{sqlite3\_expanded\_sql}}
+\index{sqlite3\_expanded\_sql@{sqlite3\_expanded\_sql}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_expanded\_sql}{sqlite3\_expanded\_sql}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4b3cabb071fe5884bf9bc3052dc76d61} 
+\+\#define sqlite3\+\_\+expanded\+\_\+sql~sqlite3\+\_\+api-\/$>$expanded\+\_\+sql}
+
+\Hypertarget{sqlite3ext_8h_a9af7a634260cd99d1629629303106514}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_expired@{sqlite3\_expired}}
+\index{sqlite3\_expired@{sqlite3\_expired}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_expired}{sqlite3\_expired}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9af7a634260cd99d1629629303106514} 
+\+\#define sqlite3\+\_\+expired~sqlite3\+\_\+api-\/$>$expired}
+
+\Hypertarget{sqlite3ext_8h_a95ae36c5fd956c2fd7b8d066c85eb4f2}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_extended\_errcode@{sqlite3\_extended\_errcode}}
+\index{sqlite3\_extended\_errcode@{sqlite3\_extended\_errcode}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_extended\_errcode}{sqlite3\_extended\_errcode}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a95ae36c5fd956c2fd7b8d066c85eb4f2} 
+\+\#define sqlite3\+\_\+extended\+\_\+errcode~sqlite3\+\_\+api-\/$>$extended\+\_\+errcode}
+
+\Hypertarget{sqlite3ext_8h_a0c8108c384afd60155877394ab96f1c9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_extended\_result\_codes@{sqlite3\_extended\_result\_codes}}
+\index{sqlite3\_extended\_result\_codes@{sqlite3\_extended\_result\_codes}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_extended\_result\_codes}{sqlite3\_extended\_result\_codes}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0c8108c384afd60155877394ab96f1c9} 
+\+\#define sqlite3\+\_\+extended\+\_\+result\+\_\+codes~sqlite3\+\_\+api-\/$>$extended\+\_\+result\+\_\+codes}
+
+\Hypertarget{sqlite3ext_8h_aaa1d49f3c1f9133c26b8b4beab6dc175}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_file\_control@{sqlite3\_file\_control}}
+\index{sqlite3\_file\_control@{sqlite3\_file\_control}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_file\_control}{sqlite3\_file\_control}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aaa1d49f3c1f9133c26b8b4beab6dc175} 
+\+\#define sqlite3\+\_\+file\+\_\+control~sqlite3\+\_\+api-\/$>$file\+\_\+control}
+
+\Hypertarget{sqlite3ext_8h_aaa2d71c330155357b04d5e4ed2b84a3d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_filename\_database@{sqlite3\_filename\_database}}
+\index{sqlite3\_filename\_database@{sqlite3\_filename\_database}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_filename\_database}{sqlite3\_filename\_database}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aaa2d71c330155357b04d5e4ed2b84a3d} 
+\+\#define sqlite3\+\_\+filename\+\_\+database~sqlite3\+\_\+api-\/$>$filename\+\_\+database}
+
+\Hypertarget{sqlite3ext_8h_af0c2873b7a6660a078df54e640a64932}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_filename\_journal@{sqlite3\_filename\_journal}}
+\index{sqlite3\_filename\_journal@{sqlite3\_filename\_journal}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_filename\_journal}{sqlite3\_filename\_journal}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af0c2873b7a6660a078df54e640a64932} 
+\+\#define sqlite3\+\_\+filename\+\_\+journal~sqlite3\+\_\+api-\/$>$filename\+\_\+journal}
+
+\Hypertarget{sqlite3ext_8h_a726a1dbd641af0cd39d50cdd2be625e9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_filename\_wal@{sqlite3\_filename\_wal}}
+\index{sqlite3\_filename\_wal@{sqlite3\_filename\_wal}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_filename\_wal}{sqlite3\_filename\_wal}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a726a1dbd641af0cd39d50cdd2be625e9} 
+\+\#define sqlite3\+\_\+filename\+\_\+wal~sqlite3\+\_\+api-\/$>$filename\+\_\+wal}
+
+\Hypertarget{sqlite3ext_8h_a7a427eb7d12093d2555b94d8e39c5863}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_finalize@{sqlite3\_finalize}}
+\index{sqlite3\_finalize@{sqlite3\_finalize}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_finalize}{sqlite3\_finalize}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a7a427eb7d12093d2555b94d8e39c5863} 
+\+\#define sqlite3\+\_\+finalize~sqlite3\+\_\+api-\/$>$finalize}
+
+\Hypertarget{sqlite3ext_8h_a203ed76f7e82e1cde3c835ee248f9d5f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_free@{sqlite3\_free}}
+\index{sqlite3\_free@{sqlite3\_free}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_free}{sqlite3\_free}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a203ed76f7e82e1cde3c835ee248f9d5f} 
+\+\#define sqlite3\+\_\+free~sqlite3\+\_\+api-\/$>$free}
+
+\Hypertarget{sqlite3ext_8h_af27013e032b5695d31d42e6ba0d52d48}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_free\_filename@{sqlite3\_free\_filename}}
+\index{sqlite3\_free\_filename@{sqlite3\_free\_filename}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_free\_filename}{sqlite3\_free\_filename}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af27013e032b5695d31d42e6ba0d52d48} 
+\+\#define sqlite3\+\_\+free\+\_\+filename~sqlite3\+\_\+api-\/$>$free\+\_\+filename}
+
+\Hypertarget{sqlite3ext_8h_aa92e8d26c2f8a4664b52c739fb8e1f8b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_free\_table@{sqlite3\_free\_table}}
+\index{sqlite3\_free\_table@{sqlite3\_free\_table}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_free\_table}{sqlite3\_free\_table}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa92e8d26c2f8a4664b52c739fb8e1f8b} 
+\+\#define sqlite3\+\_\+free\+\_\+table~sqlite3\+\_\+api-\/$>$free\+\_\+table}
+
+\Hypertarget{sqlite3ext_8h_a6d347a3d21d12968a8aeaabd0f9199ff}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_get\_autocommit@{sqlite3\_get\_autocommit}}
+\index{sqlite3\_get\_autocommit@{sqlite3\_get\_autocommit}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_get\_autocommit}{sqlite3\_get\_autocommit}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6d347a3d21d12968a8aeaabd0f9199ff} 
+\+\#define sqlite3\+\_\+get\+\_\+autocommit~sqlite3\+\_\+api-\/$>$get\+\_\+autocommit}
+
+\Hypertarget{sqlite3ext_8h_a560a03280e3206f44767561b9daa728b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_get\_auxdata@{sqlite3\_get\_auxdata}}
+\index{sqlite3\_get\_auxdata@{sqlite3\_get\_auxdata}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_get\_auxdata}{sqlite3\_get\_auxdata}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a560a03280e3206f44767561b9daa728b} 
+\+\#define sqlite3\+\_\+get\+\_\+auxdata~sqlite3\+\_\+api-\/$>$get\+\_\+auxdata}
+
+\Hypertarget{sqlite3ext_8h_ad3968c02831f19a370e30af5123fccbf}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_get\_clientdata@{sqlite3\_get\_clientdata}}
+\index{sqlite3\_get\_clientdata@{sqlite3\_get\_clientdata}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_get\_clientdata}{sqlite3\_get\_clientdata}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad3968c02831f19a370e30af5123fccbf} 
+\+\#define sqlite3\+\_\+get\+\_\+clientdata~sqlite3\+\_\+api-\/$>$get\+\_\+clientdata}
+
+\Hypertarget{sqlite3ext_8h_a0c8802fe86e86bfa79a1528a231cd147}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_get\_table@{sqlite3\_get\_table}}
+\index{sqlite3\_get\_table@{sqlite3\_get\_table}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_get\_table}{sqlite3\_get\_table}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0c8802fe86e86bfa79a1528a231cd147} 
+\+\#define sqlite3\+\_\+get\+\_\+table~sqlite3\+\_\+api-\/$>$get\+\_\+table}
+
+\Hypertarget{sqlite3ext_8h_a14506cfd4bbe475b1a4a2dd46a366aeb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_global\_recover@{sqlite3\_global\_recover}}
+\index{sqlite3\_global\_recover@{sqlite3\_global\_recover}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_global\_recover}{sqlite3\_global\_recover}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a14506cfd4bbe475b1a4a2dd46a366aeb} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} int sqlite3\+\_\+global\+\_\+recover(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>global\_recover}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_a84419b9f7f99e74a28d06aa45ce13c22}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_hard\_heap\_limit64@{sqlite3\_hard\_heap\_limit64}}
+\index{sqlite3\_hard\_heap\_limit64@{sqlite3\_hard\_heap\_limit64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_hard\_heap\_limit64}{sqlite3\_hard\_heap\_limit64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a84419b9f7f99e74a28d06aa45ce13c22} 
+\+\#define sqlite3\+\_\+hard\+\_\+heap\+\_\+limit64~sqlite3\+\_\+api-\/$>$hard\+\_\+heap\+\_\+limit64}
+
+\Hypertarget{sqlite3ext_8h_a8d0308a9fc0578885e114b5ed034c024}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_interrupt@{sqlite3\_interrupt}}
+\index{sqlite3\_interrupt@{sqlite3\_interrupt}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_interrupt}{sqlite3\_interrupt}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8d0308a9fc0578885e114b5ed034c024} 
+\+\#define sqlite3\+\_\+interrupt~sqlite3\+\_\+api-\/$>$interruptx}
+
+\Hypertarget{sqlite3ext_8h_a3d9d682ae8d819c2f58a41edd1f41c0f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_is\_interrupted@{sqlite3\_is\_interrupted}}
+\index{sqlite3\_is\_interrupted@{sqlite3\_is\_interrupted}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_is\_interrupted}{sqlite3\_is\_interrupted}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3d9d682ae8d819c2f58a41edd1f41c0f} 
+\+\#define sqlite3\+\_\+is\+\_\+interrupted~sqlite3\+\_\+api-\/$>$is\+\_\+interrupted}
+
+\Hypertarget{sqlite3ext_8h_abba620f2cf76b07af35e8edd0b54a133}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_keyword\_check@{sqlite3\_keyword\_check}}
+\index{sqlite3\_keyword\_check@{sqlite3\_keyword\_check}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_keyword\_check}{sqlite3\_keyword\_check}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_abba620f2cf76b07af35e8edd0b54a133} 
+\+\#define sqlite3\+\_\+keyword\+\_\+check~sqlite3\+\_\+api-\/$>$keyword\+\_\+check}
+
+\Hypertarget{sqlite3ext_8h_a0e1cc992c017de87f18e8023546851ec}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_keyword\_count@{sqlite3\_keyword\_count}}
+\index{sqlite3\_keyword\_count@{sqlite3\_keyword\_count}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_keyword\_count}{sqlite3\_keyword\_count}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0e1cc992c017de87f18e8023546851ec} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} int sqlite3\+\_\+keyword\+\_\+count(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>keyword\_count}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_a6852433901114b86017541a540cff861}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_keyword\_name@{sqlite3\_keyword\_name}}
+\index{sqlite3\_keyword\_name@{sqlite3\_keyword\_name}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_keyword\_name}{sqlite3\_keyword\_name}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6852433901114b86017541a540cff861} 
+\+\#define sqlite3\+\_\+keyword\+\_\+name~sqlite3\+\_\+api-\/$>$keyword\+\_\+name}
+
+\Hypertarget{sqlite3ext_8h_a042d917ee58d98a19e034ae6c5a7bceb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_last\_insert\_rowid@{sqlite3\_last\_insert\_rowid}}
+\index{sqlite3\_last\_insert\_rowid@{sqlite3\_last\_insert\_rowid}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_last\_insert\_rowid}{sqlite3\_last\_insert\_rowid}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a042d917ee58d98a19e034ae6c5a7bceb} 
+\+\#define sqlite3\+\_\+last\+\_\+insert\+\_\+rowid~sqlite3\+\_\+api-\/$>$\doxymbox{\hyperlink{sqlite3_8c_a58bdb5411ca39965cee456c209725009}{last\+\_\+insert\+\_\+rowid}}}
+
+\Hypertarget{sqlite3ext_8h_abdf1007bf7e77ba41b95f6668ca3de7e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_libversion@{sqlite3\_libversion}}
+\index{sqlite3\_libversion@{sqlite3\_libversion}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_libversion}{sqlite3\_libversion}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_abdf1007bf7e77ba41b95f6668ca3de7e} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} const char \texorpdfstring{$\ast$}{*} sqlite3\+\_\+libversion(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>libversion}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_af14aed1bbddcc8db7742a3fe5f35c421}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_libversion\_number@{sqlite3\_libversion\_number}}
+\index{sqlite3\_libversion\_number@{sqlite3\_libversion\_number}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_libversion\_number}{sqlite3\_libversion\_number}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af14aed1bbddcc8db7742a3fe5f35c421} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} int sqlite3\+\_\+libversion\+\_\+number(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>libversion\_number}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_aeabe9a020fd3a9fcacf440eaac586fed}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_limit@{sqlite3\_limit}}
+\index{sqlite3\_limit@{sqlite3\_limit}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_limit}{sqlite3\_limit}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aeabe9a020fd3a9fcacf440eaac586fed} 
+\+\#define sqlite3\+\_\+limit~sqlite3\+\_\+api-\/$>$limit}
+
+\Hypertarget{sqlite3ext_8h_a5d2578be51df2f8f78e8c67877dac3a8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_load\_extension@{sqlite3\_load\_extension}}
+\index{sqlite3\_load\_extension@{sqlite3\_load\_extension}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_load\_extension}{sqlite3\_load\_extension}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5d2578be51df2f8f78e8c67877dac3a8} 
+\+\#define sqlite3\+\_\+load\+\_\+extension~sqlite3\+\_\+api-\/$>$load\+\_\+extension}
+
+\Hypertarget{sqlite3ext_8h_a7116964bdaac1b881e51339b650d7ef9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_log@{sqlite3\_log}}
+\index{sqlite3\_log@{sqlite3\_log}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_log}{sqlite3\_log}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a7116964bdaac1b881e51339b650d7ef9} 
+\+\#define sqlite3\+\_\+log~sqlite3\+\_\+api-\/$>$log}
+
+\Hypertarget{sqlite3ext_8h_a95fb39636aefcf729bc671a37cf0157b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_malloc@{sqlite3\_malloc}}
+\index{sqlite3\_malloc@{sqlite3\_malloc}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_malloc}{sqlite3\_malloc}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a95fb39636aefcf729bc671a37cf0157b} 
+\+\#define sqlite3\+\_\+malloc~sqlite3\+\_\+api-\/$>$malloc}
+
+\Hypertarget{sqlite3ext_8h_a111fe6dfd371aaffa7a8d8e89a0614c2}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_malloc64@{sqlite3\_malloc64}}
+\index{sqlite3\_malloc64@{sqlite3\_malloc64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_malloc64}{sqlite3\_malloc64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a111fe6dfd371aaffa7a8d8e89a0614c2} 
+\+\#define sqlite3\+\_\+malloc64~sqlite3\+\_\+api-\/$>$malloc64}
+
+\Hypertarget{sqlite3ext_8h_ae5645525d848f81d548ecdf53e9d068a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_memory\_highwater@{sqlite3\_memory\_highwater}}
+\index{sqlite3\_memory\_highwater@{sqlite3\_memory\_highwater}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_memory\_highwater}{sqlite3\_memory\_highwater}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae5645525d848f81d548ecdf53e9d068a} 
+\+\#define sqlite3\+\_\+memory\+\_\+highwater~sqlite3\+\_\+api-\/$>$memory\+\_\+highwater}
+
+\Hypertarget{sqlite3ext_8h_a091a387338f993862ec27cf7ecd87ea5}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_memory\_used@{sqlite3\_memory\_used}}
+\index{sqlite3\_memory\_used@{sqlite3\_memory\_used}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_memory\_used}{sqlite3\_memory\_used}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a091a387338f993862ec27cf7ecd87ea5} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}} sqlite3\+\_\+memory\+\_\+used(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>memory\_used}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_a6eaef6246a54829c28d076615b8be4fa}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_mprintf@{sqlite3\_mprintf}}
+\index{sqlite3\_mprintf@{sqlite3\_mprintf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_mprintf}{sqlite3\_mprintf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6eaef6246a54829c28d076615b8be4fa} 
+\+\#define sqlite3\+\_\+mprintf~sqlite3\+\_\+api-\/$>$mprintf}
+
+\Hypertarget{sqlite3ext_8h_abd0dfd11eda447677f0c852b8b6df8d8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_msize@{sqlite3\_msize}}
+\index{sqlite3\_msize@{sqlite3\_msize}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_msize}{sqlite3\_msize}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_abd0dfd11eda447677f0c852b8b6df8d8} 
+\+\#define sqlite3\+\_\+msize~sqlite3\+\_\+api-\/$>$msize}
+
+\Hypertarget{sqlite3ext_8h_a6822d99d494cda18ec58e1e1bca620a0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_mutex\_alloc@{sqlite3\_mutex\_alloc}}
+\index{sqlite3\_mutex\_alloc@{sqlite3\_mutex\_alloc}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_mutex\_alloc}{sqlite3\_mutex\_alloc}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6822d99d494cda18ec58e1e1bca620a0} 
+\+\#define sqlite3\+\_\+mutex\+\_\+alloc~sqlite3\+\_\+api-\/$>$mutex\+\_\+alloc}
+
+\Hypertarget{sqlite3ext_8h_ad2f03ffe3329d6ce46d533afa9e7bbe6}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_mutex\_enter@{sqlite3\_mutex\_enter}}
+\index{sqlite3\_mutex\_enter@{sqlite3\_mutex\_enter}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_mutex\_enter}{sqlite3\_mutex\_enter}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad2f03ffe3329d6ce46d533afa9e7bbe6} 
+\+\#define sqlite3\+\_\+mutex\+\_\+enter~sqlite3\+\_\+api-\/$>$mutex\+\_\+enter}
+
+\Hypertarget{sqlite3ext_8h_aa43589a26bee946b44f53fc23918f4c0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_mutex\_free@{sqlite3\_mutex\_free}}
+\index{sqlite3\_mutex\_free@{sqlite3\_mutex\_free}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_mutex\_free}{sqlite3\_mutex\_free}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa43589a26bee946b44f53fc23918f4c0} 
+\+\#define sqlite3\+\_\+mutex\+\_\+free~sqlite3\+\_\+api-\/$>$mutex\+\_\+free}
+
+\Hypertarget{sqlite3ext_8h_ad43c4700814b588314b92350373af061}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_mutex\_leave@{sqlite3\_mutex\_leave}}
+\index{sqlite3\_mutex\_leave@{sqlite3\_mutex\_leave}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_mutex\_leave}{sqlite3\_mutex\_leave}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad43c4700814b588314b92350373af061} 
+\+\#define sqlite3\+\_\+mutex\+\_\+leave~sqlite3\+\_\+api-\/$>$mutex\+\_\+leave}
+
+\Hypertarget{sqlite3ext_8h_ad5e29e10a0145a184ec4e825a28672f4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_mutex\_try@{sqlite3\_mutex\_try}}
+\index{sqlite3\_mutex\_try@{sqlite3\_mutex\_try}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_mutex\_try}{sqlite3\_mutex\_try}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad5e29e10a0145a184ec4e825a28672f4} 
+\+\#define sqlite3\+\_\+mutex\+\_\+try~sqlite3\+\_\+api-\/$>$mutex\+\_\+try}
+
+\Hypertarget{sqlite3ext_8h_ae52722aa1e2caecef1abe30e7c900fdb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_next\_stmt@{sqlite3\_next\_stmt}}
+\index{sqlite3\_next\_stmt@{sqlite3\_next\_stmt}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_next\_stmt}{sqlite3\_next\_stmt}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae52722aa1e2caecef1abe30e7c900fdb} 
+\+\#define sqlite3\+\_\+next\+\_\+stmt~sqlite3\+\_\+api-\/$>$next\+\_\+stmt}
+
+\Hypertarget{sqlite3ext_8h_a57c1e2beb029b66463dbd227c87ae48a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_normalized\_sql@{sqlite3\_normalized\_sql}}
+\index{sqlite3\_normalized\_sql@{sqlite3\_normalized\_sql}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_normalized\_sql}{sqlite3\_normalized\_sql}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a57c1e2beb029b66463dbd227c87ae48a} 
+\+\#define sqlite3\+\_\+normalized\+\_\+sql~sqlite3\+\_\+api-\/$>$normalized\+\_\+sql}
+
+\Hypertarget{sqlite3ext_8h_a1489bd098f46805d09fdd2c86e796c40}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_open@{sqlite3\_open}}
+\index{sqlite3\_open@{sqlite3\_open}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_open}{sqlite3\_open}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a1489bd098f46805d09fdd2c86e796c40} 
+\+\#define sqlite3\+\_\+open~sqlite3\+\_\+api-\/$>$open}
+
+\Hypertarget{sqlite3ext_8h_aa9d2066ad01b17099c6ba36d3c54ab96}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_open16@{sqlite3\_open16}}
+\index{sqlite3\_open16@{sqlite3\_open16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_open16}{sqlite3\_open16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa9d2066ad01b17099c6ba36d3c54ab96} 
+\+\#define sqlite3\+\_\+open16~sqlite3\+\_\+api-\/$>$open16}
+
+\Hypertarget{sqlite3ext_8h_a5fac1f4cc473af7495b3982654633ec3}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_open\_v2@{sqlite3\_open\_v2}}
+\index{sqlite3\_open\_v2@{sqlite3\_open\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_open\_v2}{sqlite3\_open\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5fac1f4cc473af7495b3982654633ec3} 
+\+\#define sqlite3\+\_\+open\+\_\+v2~sqlite3\+\_\+api-\/$>$open\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_af870a6e4f78fdc06453799dddd4cc6a9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_overload\_function@{sqlite3\_overload\_function}}
+\index{sqlite3\_overload\_function@{sqlite3\_overload\_function}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_overload\_function}{sqlite3\_overload\_function}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af870a6e4f78fdc06453799dddd4cc6a9} 
+\+\#define sqlite3\+\_\+overload\+\_\+function~sqlite3\+\_\+api-\/$>$overload\+\_\+function}
+
+\Hypertarget{sqlite3ext_8h_ae7f2fd8659bbc677579b5f850df98a8a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare@{sqlite3\_prepare}}
+\index{sqlite3\_prepare@{sqlite3\_prepare}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare}{sqlite3\_prepare}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae7f2fd8659bbc677579b5f850df98a8a} 
+\+\#define sqlite3\+\_\+prepare~sqlite3\+\_\+api-\/$>$prepare}
+
+\Hypertarget{sqlite3ext_8h_ae80d9ccb2e403c913e1a37604fae3309}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare16@{sqlite3\_prepare16}}
+\index{sqlite3\_prepare16@{sqlite3\_prepare16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare16}{sqlite3\_prepare16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae80d9ccb2e403c913e1a37604fae3309} 
+\+\#define sqlite3\+\_\+prepare16~sqlite3\+\_\+api-\/$>$prepare16}
+
+\Hypertarget{sqlite3ext_8h_a100d1d8693433c4e82370ee560e9ffa8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare16\_v2@{sqlite3\_prepare16\_v2}}
+\index{sqlite3\_prepare16\_v2@{sqlite3\_prepare16\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare16\_v2}{sqlite3\_prepare16\_v2}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a100d1d8693433c4e82370ee560e9ffa8} 
+\+\#define sqlite3\+\_\+prepare16\+\_\+v2~sqlite3\+\_\+api-\/$>$prepare16\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_adcf71668072160aa76c2ab9fd27e347d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare16\_v2@{sqlite3\_prepare16\_v2}}
+\index{sqlite3\_prepare16\_v2@{sqlite3\_prepare16\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare16\_v2}{sqlite3\_prepare16\_v2}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_adcf71668072160aa76c2ab9fd27e347d} 
+\+\#define sqlite3\+\_\+prepare16\+\_\+v2~sqlite3\+\_\+api-\/$>$prepare16\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_ac935608477fc6455d7fa6ee87aa4e0f5}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare16\_v3@{sqlite3\_prepare16\_v3}}
+\index{sqlite3\_prepare16\_v3@{sqlite3\_prepare16\_v3}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare16\_v3}{sqlite3\_prepare16\_v3}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac935608477fc6455d7fa6ee87aa4e0f5} 
+\+\#define sqlite3\+\_\+prepare16\+\_\+v3~sqlite3\+\_\+api-\/$>$prepare16\+\_\+v3}
+
+\Hypertarget{sqlite3ext_8h_a76831121c37de3fe64d0e1a66b446220}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare\_v2@{sqlite3\_prepare\_v2}}
+\index{sqlite3\_prepare\_v2@{sqlite3\_prepare\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare\_v2}{sqlite3\_prepare\_v2}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a76831121c37de3fe64d0e1a66b446220} 
+\+\#define sqlite3\+\_\+prepare\+\_\+v2~sqlite3\+\_\+api-\/$>$prepare\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_aca0f12e897dd8cd0319583648d2341bb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare\_v2@{sqlite3\_prepare\_v2}}
+\index{sqlite3\_prepare\_v2@{sqlite3\_prepare\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare\_v2}{sqlite3\_prepare\_v2}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aca0f12e897dd8cd0319583648d2341bb} 
+\+\#define sqlite3\+\_\+prepare\+\_\+v2~sqlite3\+\_\+api-\/$>$prepare\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_a3e1771bb559189e937ace94f4f627653}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_prepare\_v3@{sqlite3\_prepare\_v3}}
+\index{sqlite3\_prepare\_v3@{sqlite3\_prepare\_v3}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_prepare\_v3}{sqlite3\_prepare\_v3}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3e1771bb559189e937ace94f4f627653} 
+\+\#define sqlite3\+\_\+prepare\+\_\+v3~sqlite3\+\_\+api-\/$>$prepare\+\_\+v3}
+
+\Hypertarget{sqlite3ext_8h_ae7c8dd5261999eb9362974b68441366c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_profile@{sqlite3\_profile}}
+\index{sqlite3\_profile@{sqlite3\_profile}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_profile}{sqlite3\_profile}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae7c8dd5261999eb9362974b68441366c} 
+\+\#define sqlite3\+\_\+profile~sqlite3\+\_\+api-\/$>$profile}
+
+\Hypertarget{sqlite3ext_8h_aee53afbd1d7c47a398b27f68a08aa501}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_progress\_handler@{sqlite3\_progress\_handler}}
+\index{sqlite3\_progress\_handler@{sqlite3\_progress\_handler}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_progress\_handler}{sqlite3\_progress\_handler}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aee53afbd1d7c47a398b27f68a08aa501} 
+\+\#define sqlite3\+\_\+progress\+\_\+handler~sqlite3\+\_\+api-\/$>$progress\+\_\+handler}
+
+\Hypertarget{sqlite3ext_8h_a4963e0efeae2617a8775ddbb8f1c311e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_randomness@{sqlite3\_randomness}}
+\index{sqlite3\_randomness@{sqlite3\_randomness}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_randomness}{sqlite3\_randomness}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4963e0efeae2617a8775ddbb8f1c311e} 
+\+\#define sqlite3\+\_\+randomness~sqlite3\+\_\+api-\/$>$randomness}
+
+\Hypertarget{sqlite3ext_8h_a22d60955f1f652319160861162757d89}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_realloc@{sqlite3\_realloc}}
+\index{sqlite3\_realloc@{sqlite3\_realloc}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_realloc}{sqlite3\_realloc}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a22d60955f1f652319160861162757d89} 
+\+\#define sqlite3\+\_\+realloc~sqlite3\+\_\+api-\/$>$realloc}
+
+\Hypertarget{sqlite3ext_8h_a644231a12e07bd573f4b6d7a198aa872}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_realloc64@{sqlite3\_realloc64}}
+\index{sqlite3\_realloc64@{sqlite3\_realloc64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_realloc64}{sqlite3\_realloc64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a644231a12e07bd573f4b6d7a198aa872} 
+\+\#define sqlite3\+\_\+realloc64~sqlite3\+\_\+api-\/$>$realloc64}
+
+\Hypertarget{sqlite3ext_8h_ae85248b713e8836f1bd5d8e6b0274c75}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_release\_memory@{sqlite3\_release\_memory}}
+\index{sqlite3\_release\_memory@{sqlite3\_release\_memory}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_release\_memory}{sqlite3\_release\_memory}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae85248b713e8836f1bd5d8e6b0274c75} 
+\+\#define sqlite3\+\_\+release\+\_\+memory~sqlite3\+\_\+api-\/$>$release\+\_\+memory}
+
+\Hypertarget{sqlite3ext_8h_a0126061b7862afdb529f19ec381e8c1d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_reset@{sqlite3\_reset}}
+\index{sqlite3\_reset@{sqlite3\_reset}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_reset}{sqlite3\_reset}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0126061b7862afdb529f19ec381e8c1d} 
+\+\#define sqlite3\+\_\+reset~sqlite3\+\_\+api-\/$>$reset}
+
+\Hypertarget{sqlite3ext_8h_aa99f0d2859b875f253ecc4cb10789aef}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_reset\_auto\_extension@{sqlite3\_reset\_auto\_extension}}
+\index{sqlite3\_reset\_auto\_extension@{sqlite3\_reset\_auto\_extension}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_reset\_auto\_extension}{sqlite3\_reset\_auto\_extension}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa99f0d2859b875f253ecc4cb10789aef} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} void sqlite3\+\_\+reset\+\_\+auto\+\_\+extension(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>reset\_auto\_extension}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_ab27b6de9a7bb51bf95f471029c066c21}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_blob@{sqlite3\_result\_blob}}
+\index{sqlite3\_result\_blob@{sqlite3\_result\_blob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_blob}{sqlite3\_result\_blob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab27b6de9a7bb51bf95f471029c066c21} 
+\+\#define sqlite3\+\_\+result\+\_\+blob~sqlite3\+\_\+api-\/$>$result\+\_\+blob}
+
+\Hypertarget{sqlite3ext_8h_a8a31ff08907eea85bc31128b7cd7253b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_blob64@{sqlite3\_result\_blob64}}
+\index{sqlite3\_result\_blob64@{sqlite3\_result\_blob64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_blob64}{sqlite3\_result\_blob64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8a31ff08907eea85bc31128b7cd7253b} 
+\+\#define sqlite3\+\_\+result\+\_\+blob64~sqlite3\+\_\+api-\/$>$result\+\_\+blob64}
+
+\Hypertarget{sqlite3ext_8h_adb56102ba81189d0994aaff618dddb18}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_double@{sqlite3\_result\_double}}
+\index{sqlite3\_result\_double@{sqlite3\_result\_double}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_double}{sqlite3\_result\_double}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_adb56102ba81189d0994aaff618dddb18} 
+\+\#define sqlite3\+\_\+result\+\_\+double~sqlite3\+\_\+api-\/$>$result\+\_\+double}
+
+\Hypertarget{sqlite3ext_8h_a02e97f32ea3f3d44bb0d0eadc7ba1f0f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_error@{sqlite3\_result\_error}}
+\index{sqlite3\_result\_error@{sqlite3\_result\_error}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_error}{sqlite3\_result\_error}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a02e97f32ea3f3d44bb0d0eadc7ba1f0f} 
+\+\#define sqlite3\+\_\+result\+\_\+error~sqlite3\+\_\+api-\/$>$result\+\_\+error}
+
+\Hypertarget{sqlite3ext_8h_aba11c9a8403adcf5f2c43ca87ab0e993}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_error16@{sqlite3\_result\_error16}}
+\index{sqlite3\_result\_error16@{sqlite3\_result\_error16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_error16}{sqlite3\_result\_error16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aba11c9a8403adcf5f2c43ca87ab0e993} 
+\+\#define sqlite3\+\_\+result\+\_\+error16~sqlite3\+\_\+api-\/$>$result\+\_\+error16}
+
+\Hypertarget{sqlite3ext_8h_a4490609f52c17804ca6e141414c0d438}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_error\_code@{sqlite3\_result\_error\_code}}
+\index{sqlite3\_result\_error\_code@{sqlite3\_result\_error\_code}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_error\_code}{sqlite3\_result\_error\_code}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4490609f52c17804ca6e141414c0d438} 
+\+\#define sqlite3\+\_\+result\+\_\+error\+\_\+code~sqlite3\+\_\+api-\/$>$result\+\_\+error\+\_\+code}
+
+\Hypertarget{sqlite3ext_8h_a913ff37c0c0d9a83844848b0c2ff1204}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_error\_nomem@{sqlite3\_result\_error\_nomem}}
+\index{sqlite3\_result\_error\_nomem@{sqlite3\_result\_error\_nomem}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_error\_nomem}{sqlite3\_result\_error\_nomem}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a913ff37c0c0d9a83844848b0c2ff1204} 
+\+\#define sqlite3\+\_\+result\+\_\+error\+\_\+nomem~sqlite3\+\_\+api-\/$>$result\+\_\+error\+\_\+nomem}
+
+\Hypertarget{sqlite3ext_8h_a6d56864d6ef09c8b25e8adc97ddc0cc8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_error\_toobig@{sqlite3\_result\_error\_toobig}}
+\index{sqlite3\_result\_error\_toobig@{sqlite3\_result\_error\_toobig}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_error\_toobig}{sqlite3\_result\_error\_toobig}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6d56864d6ef09c8b25e8adc97ddc0cc8} 
+\+\#define sqlite3\+\_\+result\+\_\+error\+\_\+toobig~sqlite3\+\_\+api-\/$>$result\+\_\+error\+\_\+toobig}
+
+\Hypertarget{sqlite3ext_8h_a162c5567f3f4e89b2afa1260b5402782}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_int@{sqlite3\_result\_int}}
+\index{sqlite3\_result\_int@{sqlite3\_result\_int}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_int}{sqlite3\_result\_int}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a162c5567f3f4e89b2afa1260b5402782} 
+\+\#define sqlite3\+\_\+result\+\_\+int~sqlite3\+\_\+api-\/$>$result\+\_\+int}
+
+\Hypertarget{sqlite3ext_8h_a71d614552d765e7970f9bbe9122a8b73}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_int64@{sqlite3\_result\_int64}}
+\index{sqlite3\_result\_int64@{sqlite3\_result\_int64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_int64}{sqlite3\_result\_int64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a71d614552d765e7970f9bbe9122a8b73} 
+\+\#define sqlite3\+\_\+result\+\_\+int64~sqlite3\+\_\+api-\/$>$result\+\_\+int64}
+
+\Hypertarget{sqlite3ext_8h_a8447f3ee4a3d34481e485f4515434550}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_null@{sqlite3\_result\_null}}
+\index{sqlite3\_result\_null@{sqlite3\_result\_null}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_null}{sqlite3\_result\_null}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8447f3ee4a3d34481e485f4515434550} 
+\+\#define sqlite3\+\_\+result\+\_\+null~sqlite3\+\_\+api-\/$>$result\+\_\+null}
+
+\Hypertarget{sqlite3ext_8h_a73f935bffef7f7cf50c90ce7eeb85255}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_pointer@{sqlite3\_result\_pointer}}
+\index{sqlite3\_result\_pointer@{sqlite3\_result\_pointer}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_pointer}{sqlite3\_result\_pointer}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a73f935bffef7f7cf50c90ce7eeb85255} 
+\+\#define sqlite3\+\_\+result\+\_\+pointer~sqlite3\+\_\+api-\/$>$result\+\_\+pointer}
+
+\Hypertarget{sqlite3ext_8h_ae7662b3d4e8b83133ad079e175eb8755}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_subtype@{sqlite3\_result\_subtype}}
+\index{sqlite3\_result\_subtype@{sqlite3\_result\_subtype}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_subtype}{sqlite3\_result\_subtype}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae7662b3d4e8b83133ad079e175eb8755} 
+\+\#define sqlite3\+\_\+result\+\_\+subtype~sqlite3\+\_\+api-\/$>$result\+\_\+subtype}
+
+\Hypertarget{sqlite3ext_8h_a3d0446db66b036aab68e66afd68e4c14}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_text@{sqlite3\_result\_text}}
+\index{sqlite3\_result\_text@{sqlite3\_result\_text}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_text}{sqlite3\_result\_text}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3d0446db66b036aab68e66afd68e4c14} 
+\+\#define sqlite3\+\_\+result\+\_\+text~sqlite3\+\_\+api-\/$>$result\+\_\+text}
+
+\Hypertarget{sqlite3ext_8h_a80a795f0c6697c1802d77e9560903d7f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_text16@{sqlite3\_result\_text16}}
+\index{sqlite3\_result\_text16@{sqlite3\_result\_text16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_text16}{sqlite3\_result\_text16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a80a795f0c6697c1802d77e9560903d7f} 
+\+\#define sqlite3\+\_\+result\+\_\+text16~sqlite3\+\_\+api-\/$>$result\+\_\+text16}
+
+\Hypertarget{sqlite3ext_8h_aa1715d7bad2b2bab177ded4b931a396e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_text16be@{sqlite3\_result\_text16be}}
+\index{sqlite3\_result\_text16be@{sqlite3\_result\_text16be}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_text16be}{sqlite3\_result\_text16be}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa1715d7bad2b2bab177ded4b931a396e} 
+\+\#define sqlite3\+\_\+result\+\_\+text16be~sqlite3\+\_\+api-\/$>$result\+\_\+text16be}
+
+\Hypertarget{sqlite3ext_8h_a2f5dd266d9c6ad8180945332c44a449a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_text16le@{sqlite3\_result\_text16le}}
+\index{sqlite3\_result\_text16le@{sqlite3\_result\_text16le}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_text16le}{sqlite3\_result\_text16le}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a2f5dd266d9c6ad8180945332c44a449a} 
+\+\#define sqlite3\+\_\+result\+\_\+text16le~sqlite3\+\_\+api-\/$>$result\+\_\+text16le}
+
+\Hypertarget{sqlite3ext_8h_a633fbacf6ad479658efa569005f095e4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_text64@{sqlite3\_result\_text64}}
+\index{sqlite3\_result\_text64@{sqlite3\_result\_text64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_text64}{sqlite3\_result\_text64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a633fbacf6ad479658efa569005f095e4} 
+\+\#define sqlite3\+\_\+result\+\_\+text64~sqlite3\+\_\+api-\/$>$result\+\_\+text64}
+
+\Hypertarget{sqlite3ext_8h_a8bfe3bbc6d99b04fdd498661c7eb73f2}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_value@{sqlite3\_result\_value}}
+\index{sqlite3\_result\_value@{sqlite3\_result\_value}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_value}{sqlite3\_result\_value}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8bfe3bbc6d99b04fdd498661c7eb73f2} 
+\+\#define sqlite3\+\_\+result\+\_\+value~sqlite3\+\_\+api-\/$>$result\+\_\+value}
+
+\Hypertarget{sqlite3ext_8h_aa57f65d2d4fc3885244e7c69d7a17d4b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_zeroblob@{sqlite3\_result\_zeroblob}}
+\index{sqlite3\_result\_zeroblob@{sqlite3\_result\_zeroblob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_zeroblob}{sqlite3\_result\_zeroblob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa57f65d2d4fc3885244e7c69d7a17d4b} 
+\+\#define sqlite3\+\_\+result\+\_\+zeroblob~sqlite3\+\_\+api-\/$>$result\+\_\+zeroblob}
+
+\Hypertarget{sqlite3ext_8h_aced10e9c4b00b31c8352e3ddd84c0b7b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_result\_zeroblob64@{sqlite3\_result\_zeroblob64}}
+\index{sqlite3\_result\_zeroblob64@{sqlite3\_result\_zeroblob64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_result\_zeroblob64}{sqlite3\_result\_zeroblob64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aced10e9c4b00b31c8352e3ddd84c0b7b} 
+\+\#define sqlite3\+\_\+result\+\_\+zeroblob64~sqlite3\+\_\+api-\/$>$result\+\_\+zeroblob64}
+
+\Hypertarget{sqlite3ext_8h_a395e3414384e6b0df30696cf795b3774}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_rollback\_hook@{sqlite3\_rollback\_hook}}
+\index{sqlite3\_rollback\_hook@{sqlite3\_rollback\_hook}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_rollback\_hook}{sqlite3\_rollback\_hook}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a395e3414384e6b0df30696cf795b3774} 
+\+\#define sqlite3\+\_\+rollback\+\_\+hook~sqlite3\+\_\+api-\/$>$rollback\+\_\+hook}
+
+\Hypertarget{sqlite3ext_8h_a17d42990c67b457a6aa35b2a8bde9eeb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_serialize@{sqlite3\_serialize}}
+\index{sqlite3\_serialize@{sqlite3\_serialize}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_serialize}{sqlite3\_serialize}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a17d42990c67b457a6aa35b2a8bde9eeb} 
+\+\#define sqlite3\+\_\+serialize~sqlite3\+\_\+api-\/$>$serialize}
+
+\Hypertarget{sqlite3ext_8h_a4bb679c809529fcf7bb35405a46aff54}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_set\_authorizer@{sqlite3\_set\_authorizer}}
+\index{sqlite3\_set\_authorizer@{sqlite3\_set\_authorizer}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_set\_authorizer}{sqlite3\_set\_authorizer}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4bb679c809529fcf7bb35405a46aff54} 
+\+\#define sqlite3\+\_\+set\+\_\+authorizer~sqlite3\+\_\+api-\/$>$set\+\_\+authorizer}
+
+\Hypertarget{sqlite3ext_8h_afcb9ea074e72b98873b56395242b23f7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_set\_auxdata@{sqlite3\_set\_auxdata}}
+\index{sqlite3\_set\_auxdata@{sqlite3\_set\_auxdata}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_set\_auxdata}{sqlite3\_set\_auxdata}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_afcb9ea074e72b98873b56395242b23f7} 
+\+\#define sqlite3\+\_\+set\+\_\+auxdata~sqlite3\+\_\+api-\/$>$set\+\_\+auxdata}
+
+\Hypertarget{sqlite3ext_8h_ad4a709cd63a8177b7e8bd115ae019aaf}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_set\_clientdata@{sqlite3\_set\_clientdata}}
+\index{sqlite3\_set\_clientdata@{sqlite3\_set\_clientdata}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_set\_clientdata}{sqlite3\_set\_clientdata}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad4a709cd63a8177b7e8bd115ae019aaf} 
+\+\#define sqlite3\+\_\+set\+\_\+clientdata~sqlite3\+\_\+api-\/$>$set\+\_\+clientdata}
+
+\Hypertarget{sqlite3ext_8h_a6585e81ded9ce161d8fa694ecfe98256}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_set\_errmsg@{sqlite3\_set\_errmsg}}
+\index{sqlite3\_set\_errmsg@{sqlite3\_set\_errmsg}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_set\_errmsg}{sqlite3\_set\_errmsg}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6585e81ded9ce161d8fa694ecfe98256} 
+\+\#define sqlite3\+\_\+set\+\_\+errmsg~sqlite3\+\_\+api-\/$>$set\+\_\+errmsg}
+
+\Hypertarget{sqlite3ext_8h_af1a3504f2d35c1beaa95143b424792c0}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_set\_last\_insert\_rowid@{sqlite3\_set\_last\_insert\_rowid}}
+\index{sqlite3\_set\_last\_insert\_rowid@{sqlite3\_set\_last\_insert\_rowid}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_set\_last\_insert\_rowid}{sqlite3\_set\_last\_insert\_rowid}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af1a3504f2d35c1beaa95143b424792c0} 
+\+\#define sqlite3\+\_\+set\+\_\+last\+\_\+insert\+\_\+rowid~sqlite3\+\_\+api-\/$>$set\+\_\+last\+\_\+insert\+\_\+rowid}
+
+\Hypertarget{sqlite3ext_8h_a122723d8f415211261dc295feda2e9be}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_setlk\_timeout@{sqlite3\_setlk\_timeout}}
+\index{sqlite3\_setlk\_timeout@{sqlite3\_setlk\_timeout}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_setlk\_timeout}{sqlite3\_setlk\_timeout}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a122723d8f415211261dc295feda2e9be} 
+\+\#define sqlite3\+\_\+setlk\+\_\+timeout~sqlite3\+\_\+api-\/$>$setlk\+\_\+timeout}
+
+\Hypertarget{sqlite3ext_8h_abfec48d212f5ad9c877dad3a9a8377e7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_sleep@{sqlite3\_sleep}}
+\index{sqlite3\_sleep@{sqlite3\_sleep}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_sleep}{sqlite3\_sleep}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_abfec48d212f5ad9c877dad3a9a8377e7} 
+\+\#define sqlite3\+\_\+sleep~sqlite3\+\_\+api-\/$>$sleep}
+
+\Hypertarget{sqlite3ext_8h_a245d60e50d7720f2d5ddfa241adcbcee}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_snprintf@{sqlite3\_snprintf}}
+\index{sqlite3\_snprintf@{sqlite3\_snprintf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_snprintf}{sqlite3\_snprintf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a245d60e50d7720f2d5ddfa241adcbcee} 
+\+\#define sqlite3\+\_\+snprintf~sqlite3\+\_\+api-\/$>$xsnprintf}
+
+\Hypertarget{sqlite3ext_8h_a73a1652eb08bf8b4009fd8110bc3fc32}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_soft\_heap\_limit@{sqlite3\_soft\_heap\_limit}}
+\index{sqlite3\_soft\_heap\_limit@{sqlite3\_soft\_heap\_limit}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_soft\_heap\_limit}{sqlite3\_soft\_heap\_limit}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a73a1652eb08bf8b4009fd8110bc3fc32} 
+\+\#define sqlite3\+\_\+soft\+\_\+heap\+\_\+limit~sqlite3\+\_\+api-\/$>$soft\+\_\+heap\+\_\+limit}
+
+\Hypertarget{sqlite3ext_8h_ada772fe72f6802520ec9d41193016b24}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_soft\_heap\_limit64@{sqlite3\_soft\_heap\_limit64}}
+\index{sqlite3\_soft\_heap\_limit64@{sqlite3\_soft\_heap\_limit64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_soft\_heap\_limit64}{sqlite3\_soft\_heap\_limit64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ada772fe72f6802520ec9d41193016b24} 
+\+\#define sqlite3\+\_\+soft\+\_\+heap\+\_\+limit64~sqlite3\+\_\+api-\/$>$soft\+\_\+heap\+\_\+limit64}
+
+\Hypertarget{sqlite3ext_8h_a740310325a3968379ee2f8b2dd3a5f2d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_sourceid@{sqlite3\_sourceid}}
+\index{sqlite3\_sourceid@{sqlite3\_sourceid}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_sourceid}{sqlite3\_sourceid}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a740310325a3968379ee2f8b2dd3a5f2d} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} const char \texorpdfstring{$\ast$}{*} sqlite3\+\_\+sourceid(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>sourceid}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_a3d4ca3152555647cd8562885b1fce301}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_sql@{sqlite3\_sql}}
+\index{sqlite3\_sql@{sqlite3\_sql}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_sql}{sqlite3\_sql}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3d4ca3152555647cd8562885b1fce301} 
+\+\#define sqlite3\+\_\+sql~sqlite3\+\_\+api-\/$>$sql}
+
+\Hypertarget{sqlite3ext_8h_ad6aa0319dee78a75d02a5906fd52b7d3}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_status@{sqlite3\_status}}
+\index{sqlite3\_status@{sqlite3\_status}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_status}{sqlite3\_status}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad6aa0319dee78a75d02a5906fd52b7d3} 
+\+\#define sqlite3\+\_\+status~sqlite3\+\_\+api-\/$>$status}
+
+\Hypertarget{sqlite3ext_8h_a151e8ad7bd012a9ab6fb5be37ebe6362}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_status64@{sqlite3\_status64}}
+\index{sqlite3\_status64@{sqlite3\_status64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_status64}{sqlite3\_status64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a151e8ad7bd012a9ab6fb5be37ebe6362} 
+\+\#define sqlite3\+\_\+status64~sqlite3\+\_\+api-\/$>$status64}
+
+\Hypertarget{sqlite3ext_8h_a1a7049130b3e9aedda8ef262b0c637fb}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_step@{sqlite3\_step}}
+\index{sqlite3\_step@{sqlite3\_step}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_step}{sqlite3\_step}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a1a7049130b3e9aedda8ef262b0c637fb} 
+\+\#define sqlite3\+\_\+step~sqlite3\+\_\+api-\/$>$step}
+
+\Hypertarget{sqlite3ext_8h_a29df4334b7d79a297fd84c2054c3127a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_stmt\_busy@{sqlite3\_stmt\_busy}}
+\index{sqlite3\_stmt\_busy@{sqlite3\_stmt\_busy}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_stmt\_busy}{sqlite3\_stmt\_busy}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a29df4334b7d79a297fd84c2054c3127a} 
+\+\#define sqlite3\+\_\+stmt\+\_\+busy~sqlite3\+\_\+api-\/$>$stmt\+\_\+busy}
+
+\Hypertarget{sqlite3ext_8h_a291da4c77301ab9ec6d61692edb0115c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_stmt\_explain@{sqlite3\_stmt\_explain}}
+\index{sqlite3\_stmt\_explain@{sqlite3\_stmt\_explain}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_stmt\_explain}{sqlite3\_stmt\_explain}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a291da4c77301ab9ec6d61692edb0115c} 
+\+\#define sqlite3\+\_\+stmt\+\_\+explain~sqlite3\+\_\+api-\/$>$stmt\+\_\+explain}
+
+\Hypertarget{sqlite3ext_8h_a7a0bd6de484db4231e09b3787bfd714f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_stmt\_isexplain@{sqlite3\_stmt\_isexplain}}
+\index{sqlite3\_stmt\_isexplain@{sqlite3\_stmt\_isexplain}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_stmt\_isexplain}{sqlite3\_stmt\_isexplain}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a7a0bd6de484db4231e09b3787bfd714f} 
+\+\#define sqlite3\+\_\+stmt\+\_\+isexplain~sqlite3\+\_\+api-\/$>$stmt\+\_\+isexplain}
+
+\Hypertarget{sqlite3ext_8h_a60d141e0726ff1f86e5a67ce5731aff1}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_stmt\_readonly@{sqlite3\_stmt\_readonly}}
+\index{sqlite3\_stmt\_readonly@{sqlite3\_stmt\_readonly}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_stmt\_readonly}{sqlite3\_stmt\_readonly}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a60d141e0726ff1f86e5a67ce5731aff1} 
+\+\#define sqlite3\+\_\+stmt\+\_\+readonly~sqlite3\+\_\+api-\/$>$stmt\+\_\+readonly}
+
+\Hypertarget{sqlite3ext_8h_a48cd5790bd4504ae82bb67e0f4abb022}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_stmt\_status@{sqlite3\_stmt\_status}}
+\index{sqlite3\_stmt\_status@{sqlite3\_stmt\_status}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_stmt\_status}{sqlite3\_stmt\_status}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a48cd5790bd4504ae82bb67e0f4abb022} 
+\+\#define sqlite3\+\_\+stmt\+\_\+status~sqlite3\+\_\+api-\/$>$stmt\+\_\+status}
+
+\Hypertarget{sqlite3ext_8h_ad4e97cb5c81a7d3fa05150183b02a769}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_append@{sqlite3\_str\_append}}
+\index{sqlite3\_str\_append@{sqlite3\_str\_append}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_append}{sqlite3\_str\_append}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad4e97cb5c81a7d3fa05150183b02a769} 
+\+\#define sqlite3\+\_\+str\+\_\+append~sqlite3\+\_\+api-\/$>$str\+\_\+append}
+
+\Hypertarget{sqlite3ext_8h_a93055b954ec353dbbfdbec2dd75cfdff}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_appendall@{sqlite3\_str\_appendall}}
+\index{sqlite3\_str\_appendall@{sqlite3\_str\_appendall}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_appendall}{sqlite3\_str\_appendall}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a93055b954ec353dbbfdbec2dd75cfdff} 
+\+\#define sqlite3\+\_\+str\+\_\+appendall~sqlite3\+\_\+api-\/$>$str\+\_\+appendall}
+
+\Hypertarget{sqlite3ext_8h_a150285dad3a3e4b226338506690c8bba}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_appendchar@{sqlite3\_str\_appendchar}}
+\index{sqlite3\_str\_appendchar@{sqlite3\_str\_appendchar}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_appendchar}{sqlite3\_str\_appendchar}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a150285dad3a3e4b226338506690c8bba} 
+\+\#define sqlite3\+\_\+str\+\_\+appendchar~sqlite3\+\_\+api-\/$>$str\+\_\+appendchar}
+
+\Hypertarget{sqlite3ext_8h_a0fc73d9fd6894ceba06230e3b6e449f5}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_appendf@{sqlite3\_str\_appendf}}
+\index{sqlite3\_str\_appendf@{sqlite3\_str\_appendf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_appendf}{sqlite3\_str\_appendf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0fc73d9fd6894ceba06230e3b6e449f5} 
+\+\#define sqlite3\+\_\+str\+\_\+appendf~sqlite3\+\_\+api-\/$>$str\+\_\+appendf}
+
+\Hypertarget{sqlite3ext_8h_a0e7a7974578460ef53963bd781dc653e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_errcode@{sqlite3\_str\_errcode}}
+\index{sqlite3\_str\_errcode@{sqlite3\_str\_errcode}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_errcode}{sqlite3\_str\_errcode}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0e7a7974578460ef53963bd781dc653e} 
+\+\#define sqlite3\+\_\+str\+\_\+errcode~sqlite3\+\_\+api-\/$>$str\+\_\+errcode}
+
+\Hypertarget{sqlite3ext_8h_ae365caa0f261d7c222bb27ba45842ab9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_finish@{sqlite3\_str\_finish}}
+\index{sqlite3\_str\_finish@{sqlite3\_str\_finish}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_finish}{sqlite3\_str\_finish}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae365caa0f261d7c222bb27ba45842ab9} 
+\+\#define sqlite3\+\_\+str\+\_\+finish~sqlite3\+\_\+api-\/$>$str\+\_\+finish}
+
+\Hypertarget{sqlite3ext_8h_a85d155599ab013d9fc85b2724f90e849}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_length@{sqlite3\_str\_length}}
+\index{sqlite3\_str\_length@{sqlite3\_str\_length}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_length}{sqlite3\_str\_length}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a85d155599ab013d9fc85b2724f90e849} 
+\+\#define sqlite3\+\_\+str\+\_\+length~sqlite3\+\_\+api-\/$>$str\+\_\+length}
+
+\Hypertarget{sqlite3ext_8h_abd8123ef4d5cc0157eb8ce9ad872789c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_new@{sqlite3\_str\_new}}
+\index{sqlite3\_str\_new@{sqlite3\_str\_new}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_new}{sqlite3\_str\_new}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_abd8123ef4d5cc0157eb8ce9ad872789c} 
+\+\#define sqlite3\+\_\+str\+\_\+new~sqlite3\+\_\+api-\/$>$str\+\_\+new}
+
+\Hypertarget{sqlite3ext_8h_ad9f9b5160179db56c8b03eb2f9db1f45}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_reset@{sqlite3\_str\_reset}}
+\index{sqlite3\_str\_reset@{sqlite3\_str\_reset}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_reset}{sqlite3\_str\_reset}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad9f9b5160179db56c8b03eb2f9db1f45} 
+\+\#define sqlite3\+\_\+str\+\_\+reset~sqlite3\+\_\+api-\/$>$str\+\_\+reset}
+
+\Hypertarget{sqlite3ext_8h_aa5deef4bd794b641a4b5b907128a2b0c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_value@{sqlite3\_str\_value}}
+\index{sqlite3\_str\_value@{sqlite3\_str\_value}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_value}{sqlite3\_str\_value}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa5deef4bd794b641a4b5b907128a2b0c} 
+\+\#define sqlite3\+\_\+str\+\_\+value~sqlite3\+\_\+api-\/$>$str\+\_\+value}
+
+\Hypertarget{sqlite3ext_8h_acd8ed9698a78ce2b94db7fae7e483aec}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_str\_vappendf@{sqlite3\_str\_vappendf}}
+\index{sqlite3\_str\_vappendf@{sqlite3\_str\_vappendf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_str\_vappendf}{sqlite3\_str\_vappendf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_acd8ed9698a78ce2b94db7fae7e483aec} 
+\+\#define sqlite3\+\_\+str\+\_\+vappendf~sqlite3\+\_\+api-\/$>$str\+\_\+vappendf}
+
+\Hypertarget{sqlite3ext_8h_a1840220f03174438b12cdc60a8c81425}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_strglob@{sqlite3\_strglob}}
+\index{sqlite3\_strglob@{sqlite3\_strglob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_strglob}{sqlite3\_strglob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a1840220f03174438b12cdc60a8c81425} 
+\+\#define sqlite3\+\_\+strglob~sqlite3\+\_\+api-\/$>$strglob}
+
+\Hypertarget{sqlite3ext_8h_a5decba437e017c0fdb029268bb7a5fa8}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_stricmp@{sqlite3\_stricmp}}
+\index{sqlite3\_stricmp@{sqlite3\_stricmp}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_stricmp}{sqlite3\_stricmp}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a5decba437e017c0fdb029268bb7a5fa8} 
+\+\#define sqlite3\+\_\+stricmp~sqlite3\+\_\+api-\/$>$stricmp}
+
+\Hypertarget{sqlite3ext_8h_aab2991e6b66b1dac70b3b55747427a0e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_strlike@{sqlite3\_strlike}}
+\index{sqlite3\_strlike@{sqlite3\_strlike}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_strlike}{sqlite3\_strlike}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aab2991e6b66b1dac70b3b55747427a0e} 
+\+\#define sqlite3\+\_\+strlike~sqlite3\+\_\+api-\/$>$strlike}
+
+\Hypertarget{sqlite3ext_8h_a904d601a66eac4a07a956ed7e4c82039}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_strnicmp@{sqlite3\_strnicmp}}
+\index{sqlite3\_strnicmp@{sqlite3\_strnicmp}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_strnicmp}{sqlite3\_strnicmp}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a904d601a66eac4a07a956ed7e4c82039} 
+\+\#define sqlite3\+\_\+strnicmp~sqlite3\+\_\+api-\/$>$strnicmp}
+
+\Hypertarget{sqlite3ext_8h_ac795f625636f6845b5a29da701e3705b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_system\_errno@{sqlite3\_system\_errno}}
+\index{sqlite3\_system\_errno@{sqlite3\_system\_errno}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_system\_errno}{sqlite3\_system\_errno}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac795f625636f6845b5a29da701e3705b} 
+\+\#define sqlite3\+\_\+system\+\_\+errno~sqlite3\+\_\+api-\/$>$system\+\_\+errno}
+
+\Hypertarget{sqlite3ext_8h_a42dd81d2a67fcf257eb840eb4d0f87ab}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_table\_column\_metadata@{sqlite3\_table\_column\_metadata}}
+\index{sqlite3\_table\_column\_metadata@{sqlite3\_table\_column\_metadata}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_table\_column\_metadata}{sqlite3\_table\_column\_metadata}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a42dd81d2a67fcf257eb840eb4d0f87ab} 
+\+\#define sqlite3\+\_\+table\+\_\+column\+\_\+metadata~sqlite3\+\_\+api-\/$>$table\+\_\+column\+\_\+metadata}
+
+\Hypertarget{sqlite3ext_8h_a15f3e4385557afebd53d1aa07fa7ff5a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_test\_control@{sqlite3\_test\_control}}
+\index{sqlite3\_test\_control@{sqlite3\_test\_control}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_test\_control}{sqlite3\_test\_control}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a15f3e4385557afebd53d1aa07fa7ff5a} 
+\+\#define sqlite3\+\_\+test\+\_\+control~sqlite3\+\_\+api-\/$>$test\+\_\+control}
+
+\Hypertarget{sqlite3ext_8h_aab2b90e391f72b7e68d8754a1f0ad4ec}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_thread\_cleanup@{sqlite3\_thread\_cleanup}}
+\index{sqlite3\_thread\_cleanup@{sqlite3\_thread\_cleanup}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_thread\_cleanup}{sqlite3\_thread\_cleanup}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aab2b90e391f72b7e68d8754a1f0ad4ec} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} void sqlite3\+\_\+thread\+\_\+cleanup(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>thread\_cleanup}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_aeb77c882ddb6faea09f1be8ea8105060}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_threadsafe@{sqlite3\_threadsafe}}
+\index{sqlite3\_threadsafe@{sqlite3\_threadsafe}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_threadsafe}{sqlite3\_threadsafe}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aeb77c882ddb6faea09f1be8ea8105060} 
+\doxymbox{\hyperlink{sqlite3_8c_a14feea4bcf1475ff121cce7112a61de7}{SQLITE\+\_\+\+API}} int sqlite3\+\_\+threadsafe(\begin{DoxyParamCaption}\item[{}]{void}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api-\/>xthreadsafe}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_a2c261b2cc10706a9f9a09c762daa7152}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_total\_changes@{sqlite3\_total\_changes}}
+\index{sqlite3\_total\_changes@{sqlite3\_total\_changes}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_total\_changes}{sqlite3\_total\_changes}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a2c261b2cc10706a9f9a09c762daa7152} 
+\+\#define sqlite3\+\_\+total\+\_\+changes~sqlite3\+\_\+api-\/$>$\doxymbox{\hyperlink{sqlite3_8c_afad48d3e90d72263d3e8707f56d1ccc9}{total\+\_\+changes}}}
+
+\Hypertarget{sqlite3ext_8h_a60262e39f96ed93b846c9e57a8ca1661}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_total\_changes64@{sqlite3\_total\_changes64}}
+\index{sqlite3\_total\_changes64@{sqlite3\_total\_changes64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_total\_changes64}{sqlite3\_total\_changes64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a60262e39f96ed93b846c9e57a8ca1661} 
+\+\#define sqlite3\+\_\+total\+\_\+changes64~sqlite3\+\_\+api-\/$>$total\+\_\+changes64}
+
+\Hypertarget{sqlite3ext_8h_a14366af270d7789f7fe8796a9bcb6b2e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_trace@{sqlite3\_trace}}
+\index{sqlite3\_trace@{sqlite3\_trace}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_trace}{sqlite3\_trace}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a14366af270d7789f7fe8796a9bcb6b2e} 
+\+\#define sqlite3\+\_\+trace~sqlite3\+\_\+api-\/$>$trace}
+
+\Hypertarget{sqlite3ext_8h_afc511f499a879a4d8e5c471d0261294f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_trace\_v2@{sqlite3\_trace\_v2}}
+\index{sqlite3\_trace\_v2@{sqlite3\_trace\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_trace\_v2}{sqlite3\_trace\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_afc511f499a879a4d8e5c471d0261294f} 
+\+\#define sqlite3\+\_\+trace\+\_\+v2~sqlite3\+\_\+api-\/$>$trace\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_ad07091b088fe1ec554b5b940cd4da5b9}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_transfer\_bindings@{sqlite3\_transfer\_bindings}}
+\index{sqlite3\_transfer\_bindings@{sqlite3\_transfer\_bindings}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_transfer\_bindings}{sqlite3\_transfer\_bindings}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad07091b088fe1ec554b5b940cd4da5b9} 
+\+\#define sqlite3\+\_\+transfer\+\_\+bindings~sqlite3\+\_\+api-\/$>$transfer\+\_\+bindings}
+
+\Hypertarget{sqlite3ext_8h_ad8f3614ee4c000b284ce172fd1753325}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_txn\_state@{sqlite3\_txn\_state}}
+\index{sqlite3\_txn\_state@{sqlite3\_txn\_state}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_txn\_state}{sqlite3\_txn\_state}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad8f3614ee4c000b284ce172fd1753325} 
+\+\#define sqlite3\+\_\+txn\+\_\+state~sqlite3\+\_\+api-\/$>$txn\+\_\+state}
+
+\Hypertarget{sqlite3ext_8h_ac1498528c4985daf788d74830334b64a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_unlock\_notify@{sqlite3\_unlock\_notify}}
+\index{sqlite3\_unlock\_notify@{sqlite3\_unlock\_notify}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_unlock\_notify}{sqlite3\_unlock\_notify}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac1498528c4985daf788d74830334b64a} 
+\+\#define sqlite3\+\_\+unlock\+\_\+notify~sqlite3\+\_\+api-\/$>$unlock\+\_\+notify}
+
+\Hypertarget{sqlite3ext_8h_a0a11b5414f7d95e413aeedfa2bfe3f4f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_update\_hook@{sqlite3\_update\_hook}}
+\index{sqlite3\_update\_hook@{sqlite3\_update\_hook}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_update\_hook}{sqlite3\_update\_hook}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0a11b5414f7d95e413aeedfa2bfe3f4f} 
+\+\#define sqlite3\+\_\+update\+\_\+hook~sqlite3\+\_\+api-\/$>$update\+\_\+hook}
+
+\Hypertarget{sqlite3ext_8h_a6b6eabb6ea9a8d325e8d67010645de24}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_uri\_boolean@{sqlite3\_uri\_boolean}}
+\index{sqlite3\_uri\_boolean@{sqlite3\_uri\_boolean}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_uri\_boolean}{sqlite3\_uri\_boolean}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a6b6eabb6ea9a8d325e8d67010645de24} 
+\+\#define sqlite3\+\_\+uri\+\_\+boolean~sqlite3\+\_\+api-\/$>$uri\+\_\+boolean}
+
+\Hypertarget{sqlite3ext_8h_ab72b98f38aba0dbc9ac91bacbd59d69e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_uri\_int64@{sqlite3\_uri\_int64}}
+\index{sqlite3\_uri\_int64@{sqlite3\_uri\_int64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_uri\_int64}{sqlite3\_uri\_int64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab72b98f38aba0dbc9ac91bacbd59d69e} 
+\+\#define sqlite3\+\_\+uri\+\_\+int64~sqlite3\+\_\+api-\/$>$uri\+\_\+int64}
+
+\Hypertarget{sqlite3ext_8h_adb4cc730710195adc0479539a3ee55ec}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_uri\_key@{sqlite3\_uri\_key}}
+\index{sqlite3\_uri\_key@{sqlite3\_uri\_key}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_uri\_key}{sqlite3\_uri\_key}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_adb4cc730710195adc0479539a3ee55ec} 
+\+\#define sqlite3\+\_\+uri\+\_\+key~sqlite3\+\_\+api-\/$>$uri\+\_\+key}
+
+\Hypertarget{sqlite3ext_8h_aa0c1282be4bbce4a1a23ef485dbcbf27}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_uri\_parameter@{sqlite3\_uri\_parameter}}
+\index{sqlite3\_uri\_parameter@{sqlite3\_uri\_parameter}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_uri\_parameter}{sqlite3\_uri\_parameter}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aa0c1282be4bbce4a1a23ef485dbcbf27} 
+\+\#define sqlite3\+\_\+uri\+\_\+parameter~sqlite3\+\_\+api-\/$>$uri\+\_\+parameter}
+
+\Hypertarget{sqlite3ext_8h_ad5e41b5719cdb9f1d0dcc113791cf58c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_uri\_vsnprintf@{sqlite3\_uri\_vsnprintf}}
+\index{sqlite3\_uri\_vsnprintf@{sqlite3\_uri\_vsnprintf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_uri\_vsnprintf}{sqlite3\_uri\_vsnprintf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad5e41b5719cdb9f1d0dcc113791cf58c} 
+\+\#define sqlite3\+\_\+uri\+\_\+vsnprintf~sqlite3\+\_\+api-\/$>$xvsnprintf}
+
+\Hypertarget{sqlite3ext_8h_ae29c9d53f69925323f3d06ae4e887a97}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_user\_data@{sqlite3\_user\_data}}
+\index{sqlite3\_user\_data@{sqlite3\_user\_data}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_user\_data}{sqlite3\_user\_data}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae29c9d53f69925323f3d06ae4e887a97} 
+\+\#define sqlite3\+\_\+user\+\_\+data~sqlite3\+\_\+api-\/$>$user\+\_\+data}
+
+\Hypertarget{sqlite3ext_8h_a79c2eef7936b054b5cf49b1756a12eb3}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_blob@{sqlite3\_value\_blob}}
+\index{sqlite3\_value\_blob@{sqlite3\_value\_blob}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_blob}{sqlite3\_value\_blob}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a79c2eef7936b054b5cf49b1756a12eb3} 
+\+\#define sqlite3\+\_\+value\+\_\+blob~sqlite3\+\_\+api-\/$>$value\+\_\+blob}
+
+\Hypertarget{sqlite3ext_8h_acb83d8fe3097b9949f7713dfd05d18d3}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_bytes@{sqlite3\_value\_bytes}}
+\index{sqlite3\_value\_bytes@{sqlite3\_value\_bytes}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_bytes}{sqlite3\_value\_bytes}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_acb83d8fe3097b9949f7713dfd05d18d3} 
+\+\#define sqlite3\+\_\+value\+\_\+bytes~sqlite3\+\_\+api-\/$>$value\+\_\+bytes}
+
+\Hypertarget{sqlite3ext_8h_a237461f97aa0b63b9798b19f861056cf}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_bytes16@{sqlite3\_value\_bytes16}}
+\index{sqlite3\_value\_bytes16@{sqlite3\_value\_bytes16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_bytes16}{sqlite3\_value\_bytes16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a237461f97aa0b63b9798b19f861056cf} 
+\+\#define sqlite3\+\_\+value\+\_\+bytes16~sqlite3\+\_\+api-\/$>$value\+\_\+bytes16}
+
+\Hypertarget{sqlite3ext_8h_a4099affbb7b79b9bf39b3864094b84ea}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_double@{sqlite3\_value\_double}}
+\index{sqlite3\_value\_double@{sqlite3\_value\_double}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_double}{sqlite3\_value\_double}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a4099affbb7b79b9bf39b3864094b84ea} 
+\+\#define sqlite3\+\_\+value\+\_\+double~sqlite3\+\_\+api-\/$>$value\+\_\+double}
+
+\Hypertarget{sqlite3ext_8h_a63191ce60fc26b9b0a450f3b670de027}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_dup@{sqlite3\_value\_dup}}
+\index{sqlite3\_value\_dup@{sqlite3\_value\_dup}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_dup}{sqlite3\_value\_dup}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a63191ce60fc26b9b0a450f3b670de027} 
+\+\#define sqlite3\+\_\+value\+\_\+dup~sqlite3\+\_\+api-\/$>$value\+\_\+dup}
+
+\Hypertarget{sqlite3ext_8h_ac267757bf16c062aedb6db2df6baf5fe}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_encoding@{sqlite3\_value\_encoding}}
+\index{sqlite3\_value\_encoding@{sqlite3\_value\_encoding}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_encoding}{sqlite3\_value\_encoding}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac267757bf16c062aedb6db2df6baf5fe} 
+\+\#define sqlite3\+\_\+value\+\_\+encoding~sqlite3\+\_\+api-\/$>$value\+\_\+encoding}
+
+\Hypertarget{sqlite3ext_8h_ae2330728ffc39a478f75e0d1e2c240e4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_free@{sqlite3\_value\_free}}
+\index{sqlite3\_value\_free@{sqlite3\_value\_free}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_free}{sqlite3\_value\_free}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae2330728ffc39a478f75e0d1e2c240e4} 
+\+\#define sqlite3\+\_\+value\+\_\+free~sqlite3\+\_\+api-\/$>$value\+\_\+free}
+
+\Hypertarget{sqlite3ext_8h_ada7afeeb0daf8f7a1ebf203c99ff3891}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_frombind@{sqlite3\_value\_frombind}}
+\index{sqlite3\_value\_frombind@{sqlite3\_value\_frombind}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_frombind}{sqlite3\_value\_frombind}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ada7afeeb0daf8f7a1ebf203c99ff3891} 
+\+\#define sqlite3\+\_\+value\+\_\+frombind~sqlite3\+\_\+api-\/$>$value\+\_\+frombind}
+
+\Hypertarget{sqlite3ext_8h_a31ac06566d2765afd6aabcdf64f6b409}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_int@{sqlite3\_value\_int}}
+\index{sqlite3\_value\_int@{sqlite3\_value\_int}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_int}{sqlite3\_value\_int}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a31ac06566d2765afd6aabcdf64f6b409} 
+\+\#define sqlite3\+\_\+value\+\_\+int~sqlite3\+\_\+api-\/$>$value\+\_\+int}
+
+\Hypertarget{sqlite3ext_8h_a0ff0a8583f8f798c92f232ab3e14fa91}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_int64@{sqlite3\_value\_int64}}
+\index{sqlite3\_value\_int64@{sqlite3\_value\_int64}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_int64}{sqlite3\_value\_int64}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a0ff0a8583f8f798c92f232ab3e14fa91} 
+\+\#define sqlite3\+\_\+value\+\_\+int64~sqlite3\+\_\+api-\/$>$value\+\_\+int64}
+
+\Hypertarget{sqlite3ext_8h_ad66e8b83cdd4a3d1db4ef41f42c6d32a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_nochange@{sqlite3\_value\_nochange}}
+\index{sqlite3\_value\_nochange@{sqlite3\_value\_nochange}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_nochange}{sqlite3\_value\_nochange}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ad66e8b83cdd4a3d1db4ef41f42c6d32a} 
+\+\#define sqlite3\+\_\+value\+\_\+nochange~sqlite3\+\_\+api-\/$>$value\+\_\+nochange}
+
+\Hypertarget{sqlite3ext_8h_a47dd01287d931236617e653f9aa4f247}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_numeric\_type@{sqlite3\_value\_numeric\_type}}
+\index{sqlite3\_value\_numeric\_type@{sqlite3\_value\_numeric\_type}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_numeric\_type}{sqlite3\_value\_numeric\_type}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a47dd01287d931236617e653f9aa4f247} 
+\+\#define sqlite3\+\_\+value\+\_\+numeric\+\_\+type~sqlite3\+\_\+api-\/$>$value\+\_\+numeric\+\_\+type}
+
+\Hypertarget{sqlite3ext_8h_a31cbf77ac447824795206690c4316d6a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_pointer@{sqlite3\_value\_pointer}}
+\index{sqlite3\_value\_pointer@{sqlite3\_value\_pointer}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_pointer}{sqlite3\_value\_pointer}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a31cbf77ac447824795206690c4316d6a} 
+\+\#define sqlite3\+\_\+value\+\_\+pointer~sqlite3\+\_\+api-\/$>$value\+\_\+pointer}
+
+\Hypertarget{sqlite3ext_8h_adfc0813d55a47de4f0f6666274951c3b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_subtype@{sqlite3\_value\_subtype}}
+\index{sqlite3\_value\_subtype@{sqlite3\_value\_subtype}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_subtype}{sqlite3\_value\_subtype}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_adfc0813d55a47de4f0f6666274951c3b} 
+\+\#define sqlite3\+\_\+value\+\_\+subtype~sqlite3\+\_\+api-\/$>$value\+\_\+subtype}
+
+\Hypertarget{sqlite3ext_8h_ab12c837b5f5b7ac0b91a667f4d763cd5}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_text@{sqlite3\_value\_text}}
+\index{sqlite3\_value\_text@{sqlite3\_value\_text}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_text}{sqlite3\_value\_text}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab12c837b5f5b7ac0b91a667f4d763cd5} 
+\+\#define sqlite3\+\_\+value\+\_\+text~sqlite3\+\_\+api-\/$>$value\+\_\+text}
+
+\Hypertarget{sqlite3ext_8h_af49eab63f3e2446d853aa31c1e12dc22}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_text16@{sqlite3\_value\_text16}}
+\index{sqlite3\_value\_text16@{sqlite3\_value\_text16}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_text16}{sqlite3\_value\_text16}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_af49eab63f3e2446d853aa31c1e12dc22} 
+\+\#define sqlite3\+\_\+value\+\_\+text16~sqlite3\+\_\+api-\/$>$value\+\_\+text16}
+
+\Hypertarget{sqlite3ext_8h_a8f7ed975392dad332e4787de5ae4c389}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_text16be@{sqlite3\_value\_text16be}}
+\index{sqlite3\_value\_text16be@{sqlite3\_value\_text16be}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_text16be}{sqlite3\_value\_text16be}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a8f7ed975392dad332e4787de5ae4c389} 
+\+\#define sqlite3\+\_\+value\+\_\+text16be~sqlite3\+\_\+api-\/$>$value\+\_\+text16be}
+
+\Hypertarget{sqlite3ext_8h_ac606f39c00df60865020441b93fa0302}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_text16le@{sqlite3\_value\_text16le}}
+\index{sqlite3\_value\_text16le@{sqlite3\_value\_text16le}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_text16le}{sqlite3\_value\_text16le}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac606f39c00df60865020441b93fa0302} 
+\+\#define sqlite3\+\_\+value\+\_\+text16le~sqlite3\+\_\+api-\/$>$value\+\_\+text16le}
+
+\Hypertarget{sqlite3ext_8h_ae850c52808791d8cab31703650211fd4}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_value\_type@{sqlite3\_value\_type}}
+\index{sqlite3\_value\_type@{sqlite3\_value\_type}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_value\_type}{sqlite3\_value\_type}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae850c52808791d8cab31703650211fd4} 
+\+\#define sqlite3\+\_\+value\+\_\+type~sqlite3\+\_\+api-\/$>$value\+\_\+type}
+
+\Hypertarget{sqlite3ext_8h_a76f0ba67634428f40ee764a5db0be381}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vfs\_find@{sqlite3\_vfs\_find}}
+\index{sqlite3\_vfs\_find@{sqlite3\_vfs\_find}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vfs\_find}{sqlite3\_vfs\_find}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a76f0ba67634428f40ee764a5db0be381} 
+\+\#define sqlite3\+\_\+vfs\+\_\+find~sqlite3\+\_\+api-\/$>$vfs\+\_\+find}
+
+\Hypertarget{sqlite3ext_8h_a407299e5f7380bacab970ab4065ea3fa}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vfs\_register@{sqlite3\_vfs\_register}}
+\index{sqlite3\_vfs\_register@{sqlite3\_vfs\_register}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vfs\_register}{sqlite3\_vfs\_register}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a407299e5f7380bacab970ab4065ea3fa} 
+\+\#define sqlite3\+\_\+vfs\+\_\+register~sqlite3\+\_\+api-\/$>$vfs\+\_\+register}
+
+\Hypertarget{sqlite3ext_8h_ab230152ee9df7cfab5b303ff9124107e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vfs\_unregister@{sqlite3\_vfs\_unregister}}
+\index{sqlite3\_vfs\_unregister@{sqlite3\_vfs\_unregister}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vfs\_unregister}{sqlite3\_vfs\_unregister}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ab230152ee9df7cfab5b303ff9124107e} 
+\+\#define sqlite3\+\_\+vfs\+\_\+unregister~sqlite3\+\_\+api-\/$>$vfs\+\_\+unregister}
+
+\Hypertarget{sqlite3ext_8h_a84c33bbe02f9013722b21ef9432d8d5b}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vmprintf@{sqlite3\_vmprintf}}
+\index{sqlite3\_vmprintf@{sqlite3\_vmprintf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vmprintf}{sqlite3\_vmprintf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a84c33bbe02f9013722b21ef9432d8d5b} 
+\+\#define sqlite3\+\_\+vmprintf~sqlite3\+\_\+api-\/$>$vmprintf}
+
+\Hypertarget{sqlite3ext_8h_a04fa42eb675cbcfc038ac065e198269c}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vsnprintf@{sqlite3\_vsnprintf}}
+\index{sqlite3\_vsnprintf@{sqlite3\_vsnprintf}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vsnprintf}{sqlite3\_vsnprintf}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a04fa42eb675cbcfc038ac065e198269c} 
+\+\#define sqlite3\+\_\+vsnprintf~sqlite3\+\_\+api-\/$>$xvsnprintf}
+
+\Hypertarget{sqlite3ext_8h_a78839e5c0ac139d0713b01280a85550d}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_collation@{sqlite3\_vtab\_collation}}
+\index{sqlite3\_vtab\_collation@{sqlite3\_vtab\_collation}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_collation}{sqlite3\_vtab\_collation}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a78839e5c0ac139d0713b01280a85550d} 
+\+\#define sqlite3\+\_\+vtab\+\_\+collation~sqlite3\+\_\+api-\/$>$vtab\+\_\+collation}
+
+\Hypertarget{sqlite3ext_8h_a734420eef77f20826df6b130e4bc2820}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_config@{sqlite3\_vtab\_config}}
+\index{sqlite3\_vtab\_config@{sqlite3\_vtab\_config}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_config}{sqlite3\_vtab\_config}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a734420eef77f20826df6b130e4bc2820} 
+\+\#define sqlite3\+\_\+vtab\+\_\+config~sqlite3\+\_\+api-\/$>$vtab\+\_\+config}
+
+\Hypertarget{sqlite3ext_8h_a7e904b11bba2e8c37928354c6d1305e6}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_distinct@{sqlite3\_vtab\_distinct}}
+\index{sqlite3\_vtab\_distinct@{sqlite3\_vtab\_distinct}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_distinct}{sqlite3\_vtab\_distinct}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a7e904b11bba2e8c37928354c6d1305e6} 
+\+\#define sqlite3\+\_\+vtab\+\_\+distinct~sqlite3\+\_\+api-\/$>$vtab\+\_\+distinct}
+
+\Hypertarget{sqlite3ext_8h_aeda15e1fe4f20be134a0d7f8980ac494}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_in@{sqlite3\_vtab\_in}}
+\index{sqlite3\_vtab\_in@{sqlite3\_vtab\_in}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_in}{sqlite3\_vtab\_in}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aeda15e1fe4f20be134a0d7f8980ac494} 
+\+\#define sqlite3\+\_\+vtab\+\_\+in~sqlite3\+\_\+api-\/$>$vtab\+\_\+in}
+
+\Hypertarget{sqlite3ext_8h_aff062694e1635c5b27838e43cbc5246e}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_in\_first@{sqlite3\_vtab\_in\_first}}
+\index{sqlite3\_vtab\_in\_first@{sqlite3\_vtab\_in\_first}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_in\_first}{sqlite3\_vtab\_in\_first}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_aff062694e1635c5b27838e43cbc5246e} 
+\+\#define sqlite3\+\_\+vtab\+\_\+in\+\_\+first~sqlite3\+\_\+api-\/$>$vtab\+\_\+in\+\_\+first}
+
+\Hypertarget{sqlite3ext_8h_a3adbfcc26e0b5a2a671705783157126a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_in\_next@{sqlite3\_vtab\_in\_next}}
+\index{sqlite3\_vtab\_in\_next@{sqlite3\_vtab\_in\_next}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_in\_next}{sqlite3\_vtab\_in\_next}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a3adbfcc26e0b5a2a671705783157126a} 
+\+\#define sqlite3\+\_\+vtab\+\_\+in\+\_\+next~sqlite3\+\_\+api-\/$>$vtab\+\_\+in\+\_\+next}
+
+\Hypertarget{sqlite3ext_8h_ac100f569f03ed007b5509ccd0bff4d8a}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_nochange@{sqlite3\_vtab\_nochange}}
+\index{sqlite3\_vtab\_nochange@{sqlite3\_vtab\_nochange}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_nochange}{sqlite3\_vtab\_nochange}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ac100f569f03ed007b5509ccd0bff4d8a} 
+\+\#define sqlite3\+\_\+vtab\+\_\+nochange~sqlite3\+\_\+api-\/$>$vtab\+\_\+nochange}
+
+\Hypertarget{sqlite3ext_8h_a2869c20a06b522254754907ea1f4631f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_on\_conflict@{sqlite3\_vtab\_on\_conflict}}
+\index{sqlite3\_vtab\_on\_conflict@{sqlite3\_vtab\_on\_conflict}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_on\_conflict}{sqlite3\_vtab\_on\_conflict}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a2869c20a06b522254754907ea1f4631f} 
+\+\#define sqlite3\+\_\+vtab\+\_\+on\+\_\+conflict~sqlite3\+\_\+api-\/$>$vtab\+\_\+on\+\_\+conflict}
+
+\Hypertarget{sqlite3ext_8h_ae1cc026f67a16885e5ab735920f3f089}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_vtab\_rhs\_value@{sqlite3\_vtab\_rhs\_value}}
+\index{sqlite3\_vtab\_rhs\_value@{sqlite3\_vtab\_rhs\_value}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_vtab\_rhs\_value}{sqlite3\_vtab\_rhs\_value}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_ae1cc026f67a16885e5ab735920f3f089} 
+\+\#define sqlite3\+\_\+vtab\+\_\+rhs\+\_\+value~sqlite3\+\_\+api-\/$>$vtab\+\_\+rhs\+\_\+value}
+
+\Hypertarget{sqlite3ext_8h_a78f15a55ed3fdc789dca00a21b527fd7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_wal\_autocheckpoint@{sqlite3\_wal\_autocheckpoint}}
+\index{sqlite3\_wal\_autocheckpoint@{sqlite3\_wal\_autocheckpoint}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_wal\_autocheckpoint}{sqlite3\_wal\_autocheckpoint}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a78f15a55ed3fdc789dca00a21b527fd7} 
+\+\#define sqlite3\+\_\+wal\+\_\+autocheckpoint~sqlite3\+\_\+api-\/$>$wal\+\_\+autocheckpoint}
+
+\Hypertarget{sqlite3ext_8h_a25217f20018dad965edf913efb275fb7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_wal\_checkpoint@{sqlite3\_wal\_checkpoint}}
+\index{sqlite3\_wal\_checkpoint@{sqlite3\_wal\_checkpoint}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_wal\_checkpoint}{sqlite3\_wal\_checkpoint}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a25217f20018dad965edf913efb275fb7} 
+\+\#define sqlite3\+\_\+wal\+\_\+checkpoint~sqlite3\+\_\+api-\/$>$wal\+\_\+checkpoint}
+
+\Hypertarget{sqlite3ext_8h_a01f46f65085e7ce33046e14f0c341ea7}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_wal\_checkpoint\_v2@{sqlite3\_wal\_checkpoint\_v2}}
+\index{sqlite3\_wal\_checkpoint\_v2@{sqlite3\_wal\_checkpoint\_v2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_wal\_checkpoint\_v2}{sqlite3\_wal\_checkpoint\_v2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a01f46f65085e7ce33046e14f0c341ea7} 
+\+\#define sqlite3\+\_\+wal\+\_\+checkpoint\+\_\+v2~sqlite3\+\_\+api-\/$>$wal\+\_\+checkpoint\+\_\+v2}
+
+\Hypertarget{sqlite3ext_8h_a60c24b7df3c60450265a9fff0a9038fc}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_wal\_hook@{sqlite3\_wal\_hook}}
+\index{sqlite3\_wal\_hook@{sqlite3\_wal\_hook}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_wal\_hook}{sqlite3\_wal\_hook}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a60c24b7df3c60450265a9fff0a9038fc} 
+\+\#define sqlite3\+\_\+wal\+\_\+hook~sqlite3\+\_\+api-\/$>$wal\+\_\+hook}
+
+\Hypertarget{sqlite3ext_8h_afff1053b875c905fa8695b458d836b42}\index{sqlite3ext.h@{sqlite3ext.h}!SQLITE\_EXTENSION\_INIT1@{SQLITE\_EXTENSION\_INIT1}}
+\index{SQLITE\_EXTENSION\_INIT1@{SQLITE\_EXTENSION\_INIT1}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{SQLITE\_EXTENSION\_INIT1}{SQLITE\_EXTENSION\_INIT1}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_afff1053b875c905fa8695b458d836b42} 
+\+\#define SQLITE\+\_\+\+EXTENSION\+\_\+\+INIT1~const \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}} \texorpdfstring{$\ast$}{*}sqlite3\+\_\+api=0;}
+
+\Hypertarget{sqlite3ext_8h_a472c32f7c8217246a63b2bceb680d273}\index{sqlite3ext.h@{sqlite3ext.h}!SQLITE\_EXTENSION\_INIT2@{SQLITE\_EXTENSION\_INIT2}}
+\index{SQLITE\_EXTENSION\_INIT2@{SQLITE\_EXTENSION\_INIT2}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{SQLITE\_EXTENSION\_INIT2}{SQLITE\_EXTENSION\_INIT2}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a472c32f7c8217246a63b2bceb680d273} 
+\+\#define SQLITE\+\_\+\+EXTENSION\+\_\+\+INIT2(\begin{DoxyParamCaption}\item[{}]{v}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sqlite3\_api=v;}
+
+\end{DoxyCode}
+\Hypertarget{sqlite3ext_8h_a9442af0a90d9cb8684e5203137cb2359}\index{sqlite3ext.h@{sqlite3ext.h}!SQLITE\_EXTENSION\_INIT3@{SQLITE\_EXTENSION\_INIT3}}
+\index{SQLITE\_EXTENSION\_INIT3@{SQLITE\_EXTENSION\_INIT3}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{SQLITE\_EXTENSION\_INIT3}{SQLITE\_EXTENSION\_INIT3}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a9442af0a90d9cb8684e5203137cb2359} 
+\+\#define SQLITE\+\_\+\+EXTENSION\+\_\+\+INIT3~extern const \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}} \texorpdfstring{$\ast$}{*}sqlite3\+\_\+api;}
+
+
+
+\label{doc-typedef-members}
+\Hypertarget{sqlite3ext_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{sqlite3ext_8h_a291df7bc9fdc23092c5cee1cd950539f}\index{sqlite3ext.h@{sqlite3ext.h}!sqlite3\_loadext\_entry@{sqlite3\_loadext\_entry}}
+\index{sqlite3\_loadext\_entry@{sqlite3\_loadext\_entry}!sqlite3ext.h@{sqlite3ext.h}}
+\doxysubsubsection{\texorpdfstring{sqlite3\_loadext\_entry}{sqlite3\_loadext\_entry}}
+{\footnotesize\ttfamily \label{sqlite3ext_8h_a291df7bc9fdc23092c5cee1cd950539f} 
+typedef int(\texorpdfstring{$\ast$}{*} sqlite3\+\_\+loadext\+\_\+entry) (\doxymbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*}db, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}pz\+Err\+Msg, const \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\+\_\+api\+\_\+routines}} \texorpdfstring{$\ast$}{*}p\+Thunk)}
+

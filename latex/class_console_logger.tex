@@ -1,0 +1,60 @@
+\doxysection{Console\+Logger Class Reference}
+\hypertarget{class_console_logger}{}\label{class_console_logger}\index{ConsoleLogger@{ConsoleLogger}}
+
+
+{\ttfamily \+\#include $<$Console\+Logger.\+h$>$}
+
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{class_console_logger_a309a8514fb15ad00d0b15b11cfa59c4b}{log}} (const std::\+string \&message)
+\item 
+static void \doxymbox{\hyperlink{class_console_logger_a62b240a24bbba583a5335661748b17f9}{log\+Connection}} (uint32\+\_\+t plane\+ID, const std::\+string \&client\+IP)
+\item 
+static void \doxymbox{\hyperlink{class_console_logger_a39cc2eb5c9233acf1134351882d3511a}{log\+Disconnection}} (uint32\+\_\+t plane\+ID, double flight\+Avg, double lifetime\+Avg)
+\item 
+static void \doxymbox{\hyperlink{class_console_logger_a22c75cbff607783b8d7ceb617700b772}{log\+Live\+Update}} (uint32\+\_\+t plane\+ID, double current\+Avg, int packet\+Count)
+\item 
+static void \doxymbox{\hyperlink{class_console_logger_a19d2dcfb71d7cbaee00e4c66734c4115}{log\+Error}} (const std::\+string \&context, int error\+Code)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_console_logger_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_console_logger_a309a8514fb15ad00d0b15b11cfa59c4b}\index{ConsoleLogger@{ConsoleLogger}!log@{log}}
+\index{log@{log}!ConsoleLogger@{ConsoleLogger}}
+\doxysubsubsection{\texorpdfstring{log()}{log()}}
+{\footnotesize\ttfamily \label{class_console_logger_a309a8514fb15ad00d0b15b11cfa59c4b} 
+void Console\+Logger::\+log (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_console_logger_a62b240a24bbba583a5335661748b17f9}\index{ConsoleLogger@{ConsoleLogger}!logConnection@{logConnection}}
+\index{logConnection@{logConnection}!ConsoleLogger@{ConsoleLogger}}
+\doxysubsubsection{\texorpdfstring{logConnection()}{logConnection()}}
+{\footnotesize\ttfamily \label{class_console_logger_a62b240a24bbba583a5335661748b17f9} 
+void Console\+Logger::\+log\+Connection (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{, }\item[{const std::\+string \&}]{client\+IP}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_console_logger_a39cc2eb5c9233acf1134351882d3511a}\index{ConsoleLogger@{ConsoleLogger}!logDisconnection@{logDisconnection}}
+\index{logDisconnection@{logDisconnection}!ConsoleLogger@{ConsoleLogger}}
+\doxysubsubsection{\texorpdfstring{logDisconnection()}{logDisconnection()}}
+{\footnotesize\ttfamily \label{class_console_logger_a39cc2eb5c9233acf1134351882d3511a} 
+void Console\+Logger::\+log\+Disconnection (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{, }\item[{double}]{flight\+Avg}{, }\item[{double}]{lifetime\+Avg}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_console_logger_a19d2dcfb71d7cbaee00e4c66734c4115}\index{ConsoleLogger@{ConsoleLogger}!logError@{logError}}
+\index{logError@{logError}!ConsoleLogger@{ConsoleLogger}}
+\doxysubsubsection{\texorpdfstring{logError()}{logError()}}
+{\footnotesize\ttfamily \label{class_console_logger_a19d2dcfb71d7cbaee00e4c66734c4115} 
+void Console\+Logger::\+log\+Error (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{context}{, }\item[{int}]{error\+Code}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_console_logger_a22c75cbff607783b8d7ceb617700b772}\index{ConsoleLogger@{ConsoleLogger}!logLiveUpdate@{logLiveUpdate}}
+\index{logLiveUpdate@{logLiveUpdate}!ConsoleLogger@{ConsoleLogger}}
+\doxysubsubsection{\texorpdfstring{logLiveUpdate()}{logLiveUpdate()}}
+{\footnotesize\ttfamily \label{class_console_logger_a22c75cbff607783b8d7ceb617700b772} 
+void Console\+Logger::\+log\+Live\+Update (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{, }\item[{double}]{current\+Avg}{, }\item[{int}]{packet\+Count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+Fuel\+Tracker\+\_\+\+Server/\+\doxymbox{\hyperlink{_console_logger_8h}{Console\+Logger.\+h}}\item 
+Fuel\+Tracker\+\_\+\+Server/\+\doxymbox{\hyperlink{_console_logger_8cpp}{Console\+Logger.\+cpp}}\end{DoxyCompactItemize}

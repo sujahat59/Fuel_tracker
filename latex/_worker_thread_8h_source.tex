@@ -1,0 +1,29 @@
+\doxysection{Worker\+Thread.\+h}
+\hypertarget{_worker_thread_8h_source}{}\label{_worker_thread_8h_source}\index{FuelTracker\_Server/WorkerThread.h@{FuelTracker\_Server/WorkerThread.h}}
+\doxymbox{\hyperlink{_worker_thread_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_fuel_calculator_8h}{FuelCalculator.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_plane_data_store_8h}{PlaneDataStore.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <winsock2.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ WorkerThread.h}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ Entry\ point\ for\ each\ per-\/client\ dedicated\ thread.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ \ Receives\ packets,\ drives\ FuelCalculator\ +\ PlaneDataStore.}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_worker_args}{WorkerArgs}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ SOCKET\ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_worker_args_a1f92257b6e0815741ee27f27659cc2c3}{clientSock}};}
+\DoxyCodeLine{00016\ \ \ \ \ uint32\_t\ \ \ \ \ \ \doxymbox{\hyperlink{struct_worker_args_a23724f099e52d7ca540ed756a09f57fd}{planeID}};}
+\DoxyCodeLine{00017\ \ \ \ \ std::string\ \ \ \doxymbox{\hyperlink{struct_worker_args_a25b5c6cf8268270b54afb3c5a0fdfa29}{clientIP}};}
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{class_fuel_calculator}{FuelCalculator}}*\ \doxymbox{\hyperlink{struct_worker_args_a20a91c9412b45d0f1eb87df6f674df4a}{calculator}};\ \ \ \textcolor{comment}{//\ shared\ across\ all\ threads}}
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{class_plane_data_store}{PlaneDataStore}}*\ \doxymbox{\hyperlink{struct_worker_args_a753b5928c2a5b5dc8e2d06f7ad232401}{dataStore}};\ \ \ \ \textcolor{comment}{//\ shared\ across\ all\ threads}}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ Free\ function\ —\ launched\ as\ std::thread\ entry\ point}}
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_worker_thread_8h_a92f1911eb5b0596d1bd2e9b49160bace}{workerThreadFunc}}(\doxymbox{\hyperlink{struct_worker_args}{WorkerArgs}}\ args);}
+
+\end{DoxyCode}

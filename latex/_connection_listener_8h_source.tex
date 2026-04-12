@@ -1,0 +1,25 @@
+\doxysection{Connection\+Listener.\+h}
+\hypertarget{_connection_listener_8h_source}{}\label{_connection_listener_8h_source}\index{FuelTracker\_Server/ConnectionListener.h@{FuelTracker\_Server/ConnectionListener.h}}
+\doxymbox{\hyperlink{_connection_listener_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_server_config_8h}{ServerConfig.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_fuel_calculator_8h}{FuelCalculator.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_plane_data_store_8h}{PlaneDataStore.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <winsock2.h>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ ConnectionListener.h}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ Main\ accept\ loop\ —\ spawns\ a\ WorkerThread\ per\ connection.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ Uses\ std::atomic<uint32\_t>\ to\ assign\ unique\ PlaneIDs.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_connection_listener}{ConnectionListener}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ Blocks\ forever,\ accepting\ connections\ and\ spawning\ threads.}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_connection_listener_a4c2af41e44755a99b0202fb34cb6c1a6}{run}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_server_config}{ServerConfig}}\&\ config,}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_fuel_calculator}{FuelCalculator}}\&\ \ \ \ calculator,}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_plane_data_store}{PlaneDataStore}}\&\ \ \ \ dataStore);}
+\DoxyCodeLine{00019\ \};}
+
+\end{DoxyCode}

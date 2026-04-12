@@ -1,0 +1,29 @@
+\doxysection{Protocol.\+h}
+\hypertarget{_protocol_8h_source}{}\label{_protocol_8h_source}\index{FuelTracker/Protocol.h@{FuelTracker/Protocol.h}}
+\doxymbox{\hyperlink{_protocol_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ Protocol.h\ \ -\/\ \ Shared\ packet\ definition\ (Client\ \&\ Server)}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ Fixed-\/length\ binary\ packet:\ 16\ bytes\ total}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ Byte\ layout\ (network\ byte\ order):}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ [0\ \ -\/\ 3\ ]\ \ PlaneID\ \ \ \ \ \ \ uint32\_t\ \ \ 4\ bytes}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ \ \ \ [4\ \ -\/\ 11]\ \ Timestamp\ \ \ \ \ double\ \ \ \ \ 8\ bytes}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ \ \ \ [12\ -\/\ 15]\ \ FuelRemaining\ float\ \ \ \ \ \ 4\ bytes}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{_protocol_8h_ab689409031467fdec4dcd1e4017be5b6}{PACKET\_SIZE}}\ =\ 16;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#pragma\ pack(push,\ 1)}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_telemetry_packet}{TelemetryPacket}}\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_telemetry_packet_a23bf34432e160a43bb2daa7cb978d0e4}{planeID}};\ \ \ \ \ \ \ \textcolor{comment}{//\ Unique\ aircraft\ identifier}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{double}\ \ \ \doxymbox{\hyperlink{struct_telemetry_packet_ad49d1039f16a3ccdca99ee3532c4f6ee}{timestamp}};\ \ \ \ \ \textcolor{comment}{//\ Seconds\ since\ flight\ start}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \doxymbox{\hyperlink{struct_telemetry_packet_aba525957c6cb7122262e522039148f8a}{fuelRemaining}};\ \textcolor{comment}{//\ Gallons\ of\ fuel\ remaining}}
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#pragma\ pack(pop)}}
+
+\end{DoxyCode}

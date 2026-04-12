@@ -1,0 +1,20 @@
+\doxysection{Packet\+Parser.\+h}
+\hypertarget{_packet_parser_8h_source}{}\label{_packet_parser_8h_source}\index{FuelTracker\_Server/PacketParser.h@{FuelTracker\_Server/PacketParser.h}}
+\doxymbox{\hyperlink{_packet_parser_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_decoded_packet_8h}{DecodedPacket.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_protocol_8h}{Protocol.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ PacketParser.h}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ Stateless:\ deserializes\ a\ 16-\/byte\ network\ buffer\ into}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ a\ typed\ DecodedPacket\ with\ host\ byte\ order\ values.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_packet_parser}{PacketParser}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{struct_decoded_packet}{DecodedPacket}}\ \doxymbox{\hyperlink{class_packet_parser_aab16264514c0e5cedb61fc096222c2ab}{parse}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ buf[\doxymbox{\hyperlink{_protocol_8h_ab689409031467fdec4dcd1e4017be5b6}{PACKET\_SIZE}}]);}
+\DoxyCodeLine{00014\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,25 @@
+\doxysection{Connection\+Manager.\+h}
+\hypertarget{_connection_manager_8h_source}{}\label{_connection_manager_8h_source}\index{FuelTracker/ConnectionManager.h@{FuelTracker/ConnectionManager.h}}
+\doxymbox{\hyperlink{_connection_manager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_client_config_8h}{ClientConfig.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <winsock2.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ ConnectionManager.h}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ Manages\ the\ full\ TCP\ socket\ lifecycle:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ connect\ (with\ 10s\ timeout)\ -\/>\ receive\ PlaneID\ -\/>\ disconnect}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_connection_manager}{ConnectionManager}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{//\ Connect\ to\ server,\ receive\ PlaneID,\ update\ config.planeID.}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ active\ SOCKET\ or\ exits\ on\ failure.}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{static}\ SOCKET\ \doxymbox{\hyperlink{class_connection_manager_adb9a9bae1cf20125573ced4dc1b66831}{connectToServer}}(\doxymbox{\hyperlink{struct_client_config}{ClientConfig}}\&\ config);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ Graceful\ shutdown:\ shutdown\ +\ closesocket.}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_connection_manager_aaa647a446152a1f5894892e1863821b8}{disconnect}}(SOCKET\ sock);}
+\DoxyCodeLine{00019\ \};}
+
+\end{DoxyCode}

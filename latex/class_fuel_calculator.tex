@@ -1,0 +1,76 @@
+\doxysection{Fuel\+Calculator Class Reference}
+\hypertarget{class_fuel_calculator}{}\label{class_fuel_calculator}\index{FuelCalculator@{FuelCalculator}}
+
+
+{\ttfamily \+\#include $<$Fuel\+Calculator.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_fuel_calculator_abdd661423a1047cb8b6a15c857738960}{update}} (uint32\+\_\+t plane\+ID, double timestamp, float fuel\+Remaining)
+\item 
+double \doxymbox{\hyperlink{class_fuel_calculator_a9029b4e0ae1ea6d2e5e69724b11a2589}{get\+Current\+Avg}} (uint32\+\_\+t plane\+ID)
+\item 
+double \doxymbox{\hyperlink{class_fuel_calculator_a3b8ed451fec2ed81063ed94410a90bfd}{finalize}} (uint32\+\_\+t plane\+ID)
+\item 
+int \doxymbox{\hyperlink{class_fuel_calculator_a9d1ea61d7f79d2afb43f14cc1ac36c03}{get\+Packet\+Count}} (uint32\+\_\+t plane\+ID)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std::\+unordered\+\_\+map$<$ uint32\+\_\+t, \doxymbox{\hyperlink{struct_plane_state}{Plane\+State}} $>$ \doxymbox{\hyperlink{class_fuel_calculator_a3c19acb46d026d53dc38303e22e16d3d}{m\+\_\+plane\+Map}}
+\item 
+std::\+mutex \doxymbox{\hyperlink{class_fuel_calculator_a624eaf380ea25f2522052e9384dd6478}{m\+\_\+mutex}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_fuel_calculator_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_fuel_calculator_a3b8ed451fec2ed81063ed94410a90bfd}\index{FuelCalculator@{FuelCalculator}!finalize@{finalize}}
+\index{finalize@{finalize}!FuelCalculator@{FuelCalculator}}
+\doxysubsubsection{\texorpdfstring{finalize()}{finalize()}}
+{\footnotesize\ttfamily \label{class_fuel_calculator_a3b8ed451fec2ed81063ed94410a90bfd} 
+double Fuel\+Calculator::\+finalize (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_fuel_calculator_a9029b4e0ae1ea6d2e5e69724b11a2589}\index{FuelCalculator@{FuelCalculator}!getCurrentAvg@{getCurrentAvg}}
+\index{getCurrentAvg@{getCurrentAvg}!FuelCalculator@{FuelCalculator}}
+\doxysubsubsection{\texorpdfstring{getCurrentAvg()}{getCurrentAvg()}}
+{\footnotesize\ttfamily \label{class_fuel_calculator_a9029b4e0ae1ea6d2e5e69724b11a2589} 
+double Fuel\+Calculator::\+get\+Current\+Avg (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_fuel_calculator_a9d1ea61d7f79d2afb43f14cc1ac36c03}\index{FuelCalculator@{FuelCalculator}!getPacketCount@{getPacketCount}}
+\index{getPacketCount@{getPacketCount}!FuelCalculator@{FuelCalculator}}
+\doxysubsubsection{\texorpdfstring{getPacketCount()}{getPacketCount()}}
+{\footnotesize\ttfamily \label{class_fuel_calculator_a9d1ea61d7f79d2afb43f14cc1ac36c03} 
+int Fuel\+Calculator::\+get\+Packet\+Count (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_fuel_calculator_abdd661423a1047cb8b6a15c857738960}\index{FuelCalculator@{FuelCalculator}!update@{update}}
+\index{update@{update}!FuelCalculator@{FuelCalculator}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_fuel_calculator_abdd661423a1047cb8b6a15c857738960} 
+void Fuel\+Calculator::\+update (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{plane\+ID}{, }\item[{double}]{timestamp}{, }\item[{float}]{fuel\+Remaining}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_fuel_calculator_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_fuel_calculator_a624eaf380ea25f2522052e9384dd6478}\index{FuelCalculator@{FuelCalculator}!m\_mutex@{m\_mutex}}
+\index{m\_mutex@{m\_mutex}!FuelCalculator@{FuelCalculator}}
+\doxysubsubsection{\texorpdfstring{m\_mutex}{m\_mutex}}
+{\footnotesize\ttfamily \label{class_fuel_calculator_a624eaf380ea25f2522052e9384dd6478} 
+std::\+mutex Fuel\+Calculator::\+m\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_fuel_calculator_a3c19acb46d026d53dc38303e22e16d3d}\index{FuelCalculator@{FuelCalculator}!m\_planeMap@{m\_planeMap}}
+\index{m\_planeMap@{m\_planeMap}!FuelCalculator@{FuelCalculator}}
+\doxysubsubsection{\texorpdfstring{m\_planeMap}{m\_planeMap}}
+{\footnotesize\ttfamily \label{class_fuel_calculator_a3c19acb46d026d53dc38303e22e16d3d} 
+std::\+unordered\+\_\+map$<$uint32\+\_\+t, \doxymbox{\hyperlink{struct_plane_state}{Plane\+State}}$>$ Fuel\+Calculator::\+m\+\_\+plane\+Map\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+Fuel\+Tracker\+\_\+\+Server/\+\doxymbox{\hyperlink{_fuel_calculator_8h}{Fuel\+Calculator.\+h}}\item 
+Fuel\+Tracker\+\_\+\+Server/\+\doxymbox{\hyperlink{_fuel_calculator_8cpp}{Fuel\+Calculator.\+cpp}}\end{DoxyCompactItemize}

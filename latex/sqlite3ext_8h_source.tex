@@ -1,0 +1,736 @@
+\doxysection{sqlite3ext.\+h}
+\hypertarget{sqlite3ext_8h_source}{}\label{sqlite3ext_8h_source}\index{FuelTracker\_Server/sqlite3ext.h@{FuelTracker\_Server/sqlite3ext.h}}
+\doxymbox{\hyperlink{sqlite3ext_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{**\ 2006\ June\ 7}}
+\DoxyCodeLine{00003\ \textcolor{comment}{**}}
+\DoxyCodeLine{00004\ \textcolor{comment}{**\ The\ author\ disclaims\ copyright\ to\ this\ source\ code.\ \ In\ place\ of}}
+\DoxyCodeLine{00005\ \textcolor{comment}{**\ a\ legal\ notice,\ here\ is\ a\ blessing:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{**}}
+\DoxyCodeLine{00007\ \textcolor{comment}{**\ \ \ \ May\ you\ do\ good\ and\ not\ evil.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{**\ \ \ \ May\ you\ find\ forgiveness\ for\ yourself\ and\ forgive\ others.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{**\ \ \ \ May\ you\ share\ freely,\ never\ taking\ more\ than\ you\ give.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{**}}
+\DoxyCodeLine{00011\ \textcolor{comment}{*************************************************************************}}
+\DoxyCodeLine{00012\ \textcolor{comment}{**\ This\ header\ file\ defines\ the\ SQLite\ interface\ for\ use\ by}}
+\DoxyCodeLine{00013\ \textcolor{comment}{**\ shared\ libraries\ that\ want\ to\ be\ imported\ as\ extensions\ into}}
+\DoxyCodeLine{00014\ \textcolor{comment}{**\ an\ SQLite\ instance.\ \ Shared\ libraries\ that\ intend\ to\ be\ loaded}}
+\DoxyCodeLine{00015\ \textcolor{comment}{**\ as\ extensions\ by\ SQLite\ should\ \#include\ this\ file\ instead\ of\ }}
+\DoxyCodeLine{00016\ \textcolor{comment}{**\ sqlite3.h.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#ifndef\ SQLITE3EXT\_H}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ SQLITE3EXT\_H}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{sqlite3_8h}{sqlite3.h}}"{}}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00023\ \textcolor{comment}{**\ The\ following\ structure\ holds\ pointers\ to\ all\ of\ the\ SQLite\ API}}
+\DoxyCodeLine{00024\ \textcolor{comment}{**\ routines.}}
+\DoxyCodeLine{00025\ \textcolor{comment}{**}}
+\DoxyCodeLine{00026\ \textcolor{comment}{**\ WARNING:\ \ In\ order\ to\ maintain\ backwards\ compatibility,\ add\ new}}
+\DoxyCodeLine{00027\ \textcolor{comment}{**\ interfaces\ to\ the\ end\ of\ this\ structure\ only.\ \ If\ you\ insert\ new}}
+\DoxyCodeLine{00028\ \textcolor{comment}{**\ interfaces\ in\ the\ middle\ of\ this\ structure,\ then\ older\ different}}
+\DoxyCodeLine{00029\ \textcolor{comment}{**\ versions\ of\ SQLite\ will\ not\ be\ able\ to\ load\ each\ other's\ shared}}
+\DoxyCodeLine{00030\ \textcolor{comment}{**\ libraries!}}
+\DoxyCodeLine{00031\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00032\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\_api\_routines}}\ \{}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{void}\ *\ (*aggregate\_context)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keywordtype}{int}\ nBytes);}
+\DoxyCodeLine{00034\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8373f7a5dd2d6f1c86bbf024b1796156}{aggregate\_count}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00035\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_afeb41d70ab5a221fec488560934c825b}{bind\_blob}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,\textcolor{keywordtype}{int}\ n,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00036\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aca43a229ce28397ba8c18a4d6e03e40c}{bind\_double}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,double);}
+\DoxyCodeLine{00037\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6fef49e6c9c1fa573c55cc6668a8448f}{bind\_int}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,int);}
+\DoxyCodeLine{00038\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a489304cada65abca390da9b751da8800}{bind\_int64}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\doxymbox{\hyperlink{sqlite3_8c_a520a95f9080c018b2fade39885bd2e2a}{sqlite\_int64}});}
+\DoxyCodeLine{00039\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a74d16d0bb57db37d654e95fb7e72c93c}{bind\_null}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00040\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab27285b7fb132f697d5ef22f21469dd6}{bind\_parameter\_count}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00041\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1985681b1e13047a8aae17676debb39d}{bind\_parameter\_index}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\doxymbox{\hyperlink{sqlite3_8c_aa249904642cc7f55f2f42fbf9a61f131}{zName}});}
+\DoxyCodeLine{00042\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*bind\_parameter\_name)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00043\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4e64c1e01f7317ce0924683bf26b165a}{bind\_text}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keywordtype}{int}\ n,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00044\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4613c5fa0a1fac009914ddd0f4415cfd}{bind\_text16}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00045\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aca47715615cc037cd2f850e8c87cd68d}{bind\_value}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keyword}{const}\ \doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00046\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4dd578712242bb36acf8568f1c0da278}{busy\_handler}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int(*)(\textcolor{keywordtype}{void}*,int),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00047\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a403a82d983e3a60444761e4f78d6269c}{busy\_timeout}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keywordtype}{int}\ ms);}
+\DoxyCodeLine{00048\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1379bef0cb6e5e352dc26a34e2d02477}{changes}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00049\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a26f93f921a5f6709be46902616ca8bcf}{close}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00050\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa26fb10907a304b5afd943061dd08ab7}{collation\_needed}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keywordtype}{void}*,void(*)(\textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ eTextRep,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*));}
+\DoxyCodeLine{00052\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a35eb5a4b4df8b310e5e9ffbaa735d38f}{collation\_needed16}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keywordtype}{void}*,void(*)(\textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ eTextRep,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00054\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_blob)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00055\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a79150244afb5f778840bc9df72d55342}{column\_bytes}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00056\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ac1daf0a08de4a33c8db27a29f13a26ad}{column\_bytes16}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00057\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_af750a4727dc59edb4ad2933e28bfa358}{column\_count}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*pStmt);}
+\DoxyCodeLine{00058\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*column\_database\_name)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00059\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_database\_name16)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00060\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*column\_decltype)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ i);}
+\DoxyCodeLine{00061\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_decltype16)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00062\ \ \ double\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_afd21003df28cb46354c00599b90e6de5}{column\_double}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00063\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6211d95cf114f26cb48eed02d3b5eb70}{column\_int}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00064\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a520a95f9080c018b2fade39885bd2e2a}{sqlite\_int64}}\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a523a8d125fe83c9ea45eb4057a4d2458}{column\_int64}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00065\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*column\_name)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00066\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_name16)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*column\_origin\_name)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00068\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_origin\_name16)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00069\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*column\_table\_name)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00070\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_table\_name16)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00071\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *\ (*column\_text)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00072\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*column\_text16)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00073\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1bfa18703e814caf9b940bd89247fde5}{column\_type}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00074\ \ \ \doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*\ (*column\_value)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\textcolor{keywordtype}{int}\ iCol);}
+\DoxyCodeLine{00075\ \ \ \textcolor{keywordtype}{void}\ *\ (*commit\_hook)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int(*)(\textcolor{keywordtype}{void}*),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00076\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4bd1a90b2a40c58ecc1c2ceb67be48f5}{complete}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\doxymbox{\hyperlink{structsqlite3__api__routines_ae49256600a9579f1d41c345757cb8c76}{sql}});}
+\DoxyCodeLine{00077\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae3e27f61b6c43cf549360f1bb8b3b591}{complete16}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\doxymbox{\hyperlink{structsqlite3__api__routines_ae49256600a9579f1d41c345757cb8c76}{sql}});}
+\DoxyCodeLine{00078\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aed840be5b7cc7add4f21ba88f1981f58}{create\_collation}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int(*)(\textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00080\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2f05772713bb942bff670352a96ee1e6}{create\_collation16}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int(*)(\textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00082\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aaf30781efad4fb70111f391e6fe20a9c}{create\_function}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void\ (*xFunc)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xStep)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xFinal)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*));}
+\DoxyCodeLine{00086\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0c3f05b118b89293ff5d35774504b44d}{create\_function16}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void\ (*xFunc)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xStep)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xFinal)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*));}
+\DoxyCodeLine{00090\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a25834b37191417562ecd2ee67b85617b}{create\_module}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \doxymbox{\hyperlink{sqlite3_8c_a2a3d7c1acb4eed3eee8a22b8ebcf66b9}{sqlite3\_module}}*,\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00091\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aea0a7b7483770202ef9eae88b4eb70cd}{data\_count}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*pStmt);}
+\DoxyCodeLine{00092\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}\ *\ (*db\_handle)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00093\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6b6035b36ea9d0800181e69e20059b32}{declare\_vtab}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00094\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a3e6b7bbdd68cde43ef4afffd73e957ea}{enable\_shared\_cache}})(int);}
+\DoxyCodeLine{00095\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0f1cf42108e6d872d03b78eaf27dfc45}{errcode}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*db);}
+\DoxyCodeLine{00096\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*errmsg)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00097\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*errmsg16)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00098\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a16e1fe4f9dccfe8da742d7087822d379}{exec}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_aede337a366367e94a52d849482967ddd}{sqlite3\_callback}},\textcolor{keywordtype}{void}*,\textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00099\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a574080049ce24e639e7487bcfc74e06a}{expired}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00100\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad7cee4127bfd0583ccfea40943858de2}{finalize}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*pStmt);}
+\DoxyCodeLine{00101\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5778783c18a96cff28a516168db77ae9}{free}})(\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00102\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a16d39862f10f54f34e2d52b4da51fdac}{free\_table}})(\textcolor{keywordtype}{char}**result);}
+\DoxyCodeLine{00103\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8724984acc7ccfefaa17f04a739fc396}{get\_autocommit}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00104\ \ \ \textcolor{keywordtype}{void}\ *\ (*get\_auxdata)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int);}
+\DoxyCodeLine{00105\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a49be6136a17441b04e3feec330d9dd52}{get\_table}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keywordtype}{char}***,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00106\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a9b90b5ea9b2fae5a60b9ddc86c72e1a8}{global\_recover}})(void);}
+\DoxyCodeLine{00107\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a3cfec591003c4e8b1f1bdb82a80b8e19}{interruptx}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00108\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a520a95f9080c018b2fade39885bd2e2a}{sqlite\_int64}}\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aeeda8d84c8060c99e24d97ae60bf6046}{last\_insert\_rowid}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00109\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ (*libversion)(void);}
+\DoxyCodeLine{00110\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a70d0b04a52493c15f26815990a50afa7}{libversion\_number}})(void);}
+\DoxyCodeLine{00111\ \ \ \textcolor{keywordtype}{void}\ *(*malloc)(int);}
+\DoxyCodeLine{00112\ \ \ \textcolor{keywordtype}{char}\ *\ (*mprintf)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,...);}
+\DoxyCodeLine{00113\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1d0126d7384e1e4e0975d3084007af89}{open}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}**);}
+\DoxyCodeLine{00114\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8394f1e962c0c3172ef7a0b6243303ca}{open16}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}**);}
+\DoxyCodeLine{00115\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6d5170ffef9564b7f9b157a14df4fd4d}{prepare}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}**,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00116\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a3877cfcfebeb05e357317ab50a47e52e}{prepare16}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}**,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}**);}
+\DoxyCodeLine{00117\ \ \ \textcolor{keywordtype}{void}\ *\ (*profile)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,void(*)(\textcolor{keywordtype}{void}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a127a9c18f6d067a05b994f5d0111ee25}{sqlite\_uint64}}),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00118\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2888055619addf1d754e25d159d85718}{progress\_handler}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,int(*)(\textcolor{keywordtype}{void}*),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00119\ \ \ \textcolor{keywordtype}{void}\ *(*realloc)(\textcolor{keywordtype}{void}*,int);}
+\DoxyCodeLine{00120\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0ac99b0282f1843dbd0170c22be99957}{reset}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*pStmt);}
+\DoxyCodeLine{00121\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aab44964ab19917a95c1513890c5cdca2}{result\_blob}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00122\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2a30d668aa648384ab1058cf77924c33}{result\_double}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,double);}
+\DoxyCodeLine{00123\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa056e7b903ab75742336977a511ef14c}{result\_error}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int);}
+\DoxyCodeLine{00124\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a70665eda481c4fcafdfd1462700be04e}{result\_error16}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int);}
+\DoxyCodeLine{00125\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aca3c3c95e95664898bf88da2e509e5af}{result\_int}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int);}
+\DoxyCodeLine{00126\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a92556e67d3485c59031e3d3acf401501}{result\_int64}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\doxymbox{\hyperlink{sqlite3_8c_a520a95f9080c018b2fade39885bd2e2a}{sqlite\_int64}});}
+\DoxyCodeLine{00127\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a00666e8dbc927015e5885d8397fe87b5}{result\_null}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00128\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aab7d23eb300244a843b8b88f07253b17}{result\_text}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00129\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a65aabe03e23304ceb885829bf2393aa5}{result\_text16}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00130\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a328415dd9961d9e0d6b15a76fe134b9d}{result\_text16be}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00131\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ac8f4c207ad255db5b0f8e0974fdcba16}{result\_text16le}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00132\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae1ff210b0883098bb16c807e0dae6a80}{result\_value}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00133\ \ \ \textcolor{keywordtype}{void}\ *\ (*rollback\_hook)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,void(*)(\textcolor{keywordtype}{void}*),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00134\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad271da3c9d522555a4be69114f57de13}{set\_authorizer}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int(*)(\textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00136\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a71c6f4befd8497adcf3bd78b720d4c6d}{set\_auxdata}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\textcolor{keywordtype}{void}*,void\ (*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00137\ \ \ \textcolor{keywordtype}{char}\ *\ (*xsnprintf)(int,\textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,...);}
+\DoxyCodeLine{00138\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a40f899787bbfd866efa43f5337addbdc}{step}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00139\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8fdf517f6c889edf0e0206fd8846eba5}{table\_column\_metadata}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}**,\textcolor{keywordtype}{char}\ \textcolor{keyword}{const}**,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{int}*);}
+\DoxyCodeLine{00141\ \ \ void\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aafef606568e3b1706477c795e343da66}{thread\_cleanup}})(void);}
+\DoxyCodeLine{00142\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5bf72c6b416c8a29ed60940947ce5737}{total\_changes}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00143\ \ \ \textcolor{keywordtype}{void}\ *\ (*trace)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,void(*xTrace)(\textcolor{keywordtype}{void}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00144\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a76b183a79f69910802d39aa9898cef4e}{transfer\_bindings}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00145\ \ \ \textcolor{keywordtype}{void}\ *\ (*update\_hook)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,void(*)(\textcolor{keywordtype}{void}*,int\ ,\textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*,\textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*,}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{sqlite3_8c_a520a95f9080c018b2fade39885bd2e2a}{sqlite\_int64}}),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00147\ \ \ \textcolor{keywordtype}{void}\ *\ (*user\_data)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00148\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*value\_blob)(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00149\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a36456594eab68bf7907db9582a53ea0a}{value\_bytes}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00150\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5bbfaab79c286e78fe420d96d65d7167}{value\_bytes16}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00151\ \ \ double\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa023ab267b40e50bec5ccacd32486eb8}{value\_double}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00152\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a31b7443c4d35480567266930a3d4e64f}{value\_int}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00153\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a520a95f9080c018b2fade39885bd2e2a}{sqlite\_int64}}\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae2eb08ff1ad717cf6737d657fd8a11b5}{value\_int64}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00154\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a9032977e99c01fc28d3c3f054192f7cd}{value\_numeric\_type}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00155\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *\ (*value\_text)(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00156\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*value\_text16)(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00157\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*value\_text16be)(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00158\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\ (*value\_text16le)(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00159\ \ \ int\ \ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a682549a9b9c8d95f9dcee8428cd25377}{value\_type}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00160\ \ \ \textcolor{keywordtype}{char}\ *(*vmprintf)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,va\_list);}
+\DoxyCodeLine{00161\ \ \ \textcolor{comment}{/*\ Added\ ???\ */}}
+\DoxyCodeLine{00162\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aae9b181f076ae18804590924aa791101}{overload\_function}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *zFuncName,\ \textcolor{keywordtype}{int}\ nArg);}
+\DoxyCodeLine{00163\ \ \ \textcolor{comment}{/*\ Added\ by\ 3.3.13\ */}}
+\DoxyCodeLine{00164\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_adf1956e4240b4573ec5d1c0e079a0dc2}{prepare\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}**,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00165\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa2ac35f69a60c329e4129dd67f7c5662}{prepare16\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}**,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}**);}
+\DoxyCodeLine{00166\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6154fab4f9101c9ababb806dac91d01f}{clear\_bindings}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00167\ \ \ \textcolor{comment}{/*\ Added\ by\ 3.4.1\ */}}
+\DoxyCodeLine{00168\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad95940b07bd59f087160cf3a3428c8fa}{create\_module\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \doxymbox{\hyperlink{sqlite3_8c_a2a3d7c1acb4eed3eee8a22b8ebcf66b9}{sqlite3\_module}}*,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void\ (*xDestroy)(\textcolor{keywordtype}{void}\ *));}
+\DoxyCodeLine{00170\ \ \ \textcolor{comment}{/*\ Added\ by\ 3.5.0\ */}}
+\DoxyCodeLine{00171\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1a1257f2722e96c06e8db5aa22aebddb}{bind\_zeroblob}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,int);}
+\DoxyCodeLine{00172\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a435b470368220faf25063c1a673952ea}{blob\_bytes}})(\doxymbox{\hyperlink{sqlite3_8c_a3eb4857c157c542bb3fb7d8cbf38a662}{sqlite3\_blob}}*);}
+\DoxyCodeLine{00173\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a7b7749cb4e412443b7903205c0ebacf2}{blob\_close}})(\doxymbox{\hyperlink{sqlite3_8c_a3eb4857c157c542bb3fb7d8cbf38a662}{sqlite3\_blob}}*);}
+\DoxyCodeLine{00174\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_abec3f9100c800aaac49c7eb881f24d4c}{blob\_open}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}},}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int,\doxymbox{\hyperlink{sqlite3_8c_a3eb4857c157c542bb3fb7d8cbf38a662}{sqlite3\_blob}}**);}
+\DoxyCodeLine{00176\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a916f53dfaedab13e9fcf33c80b10c341}{blob\_read}})(\doxymbox{\hyperlink{sqlite3_8c_a3eb4857c157c542bb3fb7d8cbf38a662}{sqlite3\_blob}}*,\textcolor{keywordtype}{void}*,int,int);}
+\DoxyCodeLine{00177\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a49a8e111c2b4f033b93820e0199a653e}{blob\_write}})(\doxymbox{\hyperlink{sqlite3_8c_a3eb4857c157c542bb3fb7d8cbf38a662}{sqlite3\_blob}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,int);}
+\DoxyCodeLine{00178\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_afeaa51f6fd046328ba845ebcacdeb335}{create\_collation\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int(*)(\textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*),}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00181\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_afe67e4e8a6dd2e44cc24e99e0555b807}{file\_control}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00182\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a56ce6c9b67e916c6c1aeda3aafbaa5da}{memory\_highwater}})(int);}
+\DoxyCodeLine{00183\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6e43dd2050d1ee2f2a178b698bed2aeb}{memory\_used}})(void);}
+\DoxyCodeLine{00184\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0f546860bde03fddb33a9fed920da05c}{sqlite3\_mutex}}\ *(*mutex\_alloc)(int);}
+\DoxyCodeLine{00185\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8da853b8ddd55bdb71e3cb82bf6fa77a}{mutex\_enter}})(\doxymbox{\hyperlink{sqlite3_8c_a0f546860bde03fddb33a9fed920da05c}{sqlite3\_mutex}}*);}
+\DoxyCodeLine{00186\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a055c0e268a30b76af04f7cfac6ad2b6d}{mutex\_free}})(\doxymbox{\hyperlink{sqlite3_8c_a0f546860bde03fddb33a9fed920da05c}{sqlite3\_mutex}}*);}
+\DoxyCodeLine{00187\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae599184431cf669551ae88f4ca7373c0}{mutex\_leave}})(\doxymbox{\hyperlink{sqlite3_8c_a0f546860bde03fddb33a9fed920da05c}{sqlite3\_mutex}}*);}
+\DoxyCodeLine{00188\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a04b95233a9977a34ff0f2d9fab44e507}{mutex\_try}})(\doxymbox{\hyperlink{sqlite3_8c_a0f546860bde03fddb33a9fed920da05c}{sqlite3\_mutex}}*);}
+\DoxyCodeLine{00189\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ac6da992cdbb490e1d1e856a4864851bf}{open\_v2}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}**,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00190\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2dbb78dde331812425108d9eaeba7bf1}{release\_memory}})(int);}
+\DoxyCodeLine{00191\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_abaccd85342d77c068d05de2b9cd9c7e0}{result\_error\_nomem}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00192\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_acc888c07a82710c1f0c791ba3058c44c}{result\_error\_toobig}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00193\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae7d2a4258889ab0de44cfce3a9f4b02b}{sleep}})(int);}
+\DoxyCodeLine{00194\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a217004dbd021cb40d5ad24f963c68451}{soft\_heap\_limit}})(int);}
+\DoxyCodeLine{00195\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a4b3859573509d792fc68dfed06ba888b}{sqlite3\_vfs}}\ *(*vfs\_find)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00196\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0bc5bcc67851f8ceab8114b89f59328d}{vfs\_register}})(\doxymbox{\hyperlink{sqlite3_8c_a4b3859573509d792fc68dfed06ba888b}{sqlite3\_vfs}}*,int);}
+\DoxyCodeLine{00197\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad501d3d8cf518597e863660dfe6922e8}{vfs\_unregister}})(\doxymbox{\hyperlink{sqlite3_8c_a4b3859573509d792fc68dfed06ba888b}{sqlite3\_vfs}}*);}
+\DoxyCodeLine{00198\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab3607e01452a88c8bd0251cf732ff796}{xthreadsafe}})(void);}
+\DoxyCodeLine{00199\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5d27abfb3889e2fffdb6bd0b087ce390}{result\_zeroblob}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int);}
+\DoxyCodeLine{00200\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a9c1248e6ec11a77ea298a0d3b9f3bbe6}{result\_error\_code}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int);}
+\DoxyCodeLine{00201\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5b1a547de99292de4aa0b474ffe3462e}{test\_control}})(int,\ ...);}
+\DoxyCodeLine{00202\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4135547c03dfacc513274bb007386d05}{randomness}})(int,\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00203\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}\ *(*context\_db\_handle)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00204\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab1f8f2e2de939f53365bf6b6f439e379}{extended\_result\_codes}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int);}
+\DoxyCodeLine{00205\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa48e99fcfae600229799f773c3edfef6}{limit}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,int);}
+\DoxyCodeLine{00206\ \ \ \doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}\ *(*next\_stmt)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00207\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*sql)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00208\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0021bed44509b5085f5187db3aa43eb8}{status}})(int,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{int}*,int);}
+\DoxyCodeLine{00209\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_abb9900ba9f5faed0031817665594eeec}{backup\_finish}})(\doxymbox{\hyperlink{sqlite3_8c_a758dbaa6678a107d36a2646342623635}{sqlite3\_backup}}*);}
+\DoxyCodeLine{00210\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a758dbaa6678a107d36a2646342623635}{sqlite3\_backup}}\ *(*backup\_init)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00211\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ac796f94cb46e331a880131b5dc67e635}{backup\_pagecount}})(\doxymbox{\hyperlink{sqlite3_8c_a758dbaa6678a107d36a2646342623635}{sqlite3\_backup}}*);}
+\DoxyCodeLine{00212\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae376d7dfa771f1c72272b32e2203c6f1}{backup\_remaining}})(\doxymbox{\hyperlink{sqlite3_8c_a758dbaa6678a107d36a2646342623635}{sqlite3\_backup}}*);}
+\DoxyCodeLine{00213\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a3a8f0bc14589950ee606d5354ff364ed}{backup\_step}})(\doxymbox{\hyperlink{sqlite3_8c_a758dbaa6678a107d36a2646342623635}{sqlite3\_backup}}*,int);}
+\DoxyCodeLine{00214\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*compileoption\_get)(int);}
+\DoxyCodeLine{00215\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a788dd672feeff349c417beff9a7eb26c}{compileoption\_used}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00216\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae2cd022f6c2bb188773ef656d79d26f1}{create\_function\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void\ (*xFunc)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xStep)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xFinal)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*),}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}(*xDestroy)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00221\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a60ceed179513c5ac09b0ed39c725dbf6}{db\_config}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,...);}
+\DoxyCodeLine{00222\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0f546860bde03fddb33a9fed920da05c}{sqlite3\_mutex}}\ *(*db\_mutex)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00223\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ac3ea73ff30ee0c21446f94a643581280}{db\_status}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{int}*,int);}
+\DoxyCodeLine{00224\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_abc8b842c381e74bd6880f49df71ec395}{extended\_errcode}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00225\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab7e50803433fe04a73e581b0c293f417}{log}})(int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,...);}
+\DoxyCodeLine{00226\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a823e82c8ced7470846ff94857b67c1f0}{soft\_heap\_limit64}})(\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}});}
+\DoxyCodeLine{00227\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*sourceid)(void);}
+\DoxyCodeLine{00228\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a965fb4dd8b649c8192bcdb436ea8ee4c}{stmt\_status}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,int);}
+\DoxyCodeLine{00229\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1ca0d03d2340d21b5f1d2d6b60651e5c}{strnicmp}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int);}
+\DoxyCodeLine{00230\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aad63fcc63d8102991ba13bcb23d3d42c}{unlock\_notify}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,void(*)(\textcolor{keywordtype}{void}**,int),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00231\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6f9743cc31d029be8a765529bc693552}{wal\_autocheckpoint}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int);}
+\DoxyCodeLine{00232\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8161479d3298a910a21e9d6dd92e1083}{wal\_checkpoint}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00233\ \ \ \textcolor{keywordtype}{void}\ *(*wal\_hook)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int(*)(\textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00234\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa908e25dd18c6a891a767eec620484e5}{blob\_reopen}})(\doxymbox{\hyperlink{sqlite3_8c_a3eb4857c157c542bb3fb7d8cbf38a662}{sqlite3\_blob}}*,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}});}
+\DoxyCodeLine{00235\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a9670fe7124c3bd00b32354933c15313f}{vtab\_config}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keywordtype}{int}\ op,...);}
+\DoxyCodeLine{00236\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae153b85e12e894c0bfb433c13c2690d7}{vtab\_on\_conflict}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00237\ \ \ \textcolor{comment}{/*\ Version\ 3.7.16\ and\ later\ */}}
+\DoxyCodeLine{00238\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a432793b7437f57a622d9bae6172b345b}{close\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00239\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*db\_filename)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00240\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad1a3ff6e98715e9d0c9bdf6661dcbfc5}{db\_readonly}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00241\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae2363076a42752e78fbbd95df7d904f2}{db\_release\_memory}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00242\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*errstr)(int);}
+\DoxyCodeLine{00243\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_acb29457d970ab9854d35446f207933e4}{stmt\_busy}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00244\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a6d2a2daec1f9215ac15ac9c941919248}{stmt\_readonly}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00245\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0e2d9055bbe019f4232902c413c240d5}{stricmp}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00246\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5b22d69516c01562f7e5bfa61a5a09e4}{uri\_boolean}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int);}
+\DoxyCodeLine{00247\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a03be0cdc22e246acc8c0fc15a7be4b24}{uri\_int64}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}});}
+\DoxyCodeLine{00248\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*uri\_parameter)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00249\ \ \ \textcolor{keywordtype}{char}\ *(*xvsnprintf)(int,\textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,va\_list);}
+\DoxyCodeLine{00250\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aff09d36bf959eb60923935f855b7f7b4}{wal\_checkpoint\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\textcolor{keywordtype}{int}*,\textcolor{keywordtype}{int}*);}
+\DoxyCodeLine{00251\ \ \ \textcolor{comment}{/*\ Version\ 3.8.7\ and\ later\ */}}
+\DoxyCodeLine{00252\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_afd7c008f165176aeeea8d6e4e0bfabc0}{auto\_extension}})(void(*)(void));}
+\DoxyCodeLine{00253\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_af7cf21f7a1465dd0c4d6947762998aa2}{bind\_blob64}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}},}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00255\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aafda4305000f885aabf0fe18bd86b905}{bind\_text64}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}},}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void(*)(\textcolor{keywordtype}{void}*),\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char});}
+\DoxyCodeLine{00257\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a33a813156c2973e7b41f4e1d01ec93da}{cancel\_auto\_extension}})(void(*)(void));}
+\DoxyCodeLine{00258\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a88b361b72306cad840dedefeb19edc43}{load\_extension}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00259\ \ \ \textcolor{keywordtype}{void}\ *(*malloc64)(\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}});}
+\DoxyCodeLine{00260\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5d3a2ab51526f5ca02c97f9227abbcf3}{msize}})(\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00261\ \ \ \textcolor{keywordtype}{void}\ *(*realloc64)(\textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}});}
+\DoxyCodeLine{00262\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4b6b665952a3dfdf31bc6dc227353617}{reset\_auto\_extension}})(void);}
+\DoxyCodeLine{00263\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1a122d054b1085e09d7c99db0fbf33d7}{result\_blob64}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}},}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00265\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa731fddf6223075f2c988a61db715908}{result\_text64}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}},}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void(*)(\textcolor{keywordtype}{void}*),\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char});}
+\DoxyCodeLine{00267\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5768d018c3bc78c1e7017aa350473891}{strglob}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00268\ \ \ \textcolor{comment}{/*\ Version\ 3.8.11\ and\ later\ */}}
+\DoxyCodeLine{00269\ \ \ \doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}\ *(*value\_dup)(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00270\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae6b17c54a3fdcd73f8152ac1cb12b1af}{value\_free}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00271\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_adfdaba542143d957923791ed43097971}{result\_zeroblob64}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}});}
+\DoxyCodeLine{00272\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a9fb795f050b41775676588e9c325f5d3}{bind\_zeroblob64}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,\ int,\ \doxymbox{\hyperlink{sqlite3_8c_a181c20ecfd72bc6627635746d382c610}{sqlite3\_uint64}});}
+\DoxyCodeLine{00273\ \ \ \textcolor{comment}{/*\ Version\ 3.9.0\ and\ later\ */}}
+\DoxyCodeLine{00274\ \ \ \textcolor{keywordtype}{unsigned}\ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aa73dd127586eb6cce223be7438661be7}{value\_subtype}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00275\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a452de7bcd3ff27aebfc1cf4a34125274}{result\_subtype}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keywordtype}{unsigned}\ int);}
+\DoxyCodeLine{00276\ \ \ \textcolor{comment}{/*\ Version\ 3.10.0\ and\ later\ */}}
+\DoxyCodeLine{00277\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8e26258830d05f8a579bf8a46fdb95fd}{status64}})(int,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}*,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}*,int);}
+\DoxyCodeLine{00278\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a215ac857a5a0ddf91279973011a8245b}{strlike}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keywordtype}{unsigned}\ int);}
+\DoxyCodeLine{00279\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab971ab55e64914b6dc1ec0fdb357d9f5}{db\_cacheflush}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00280\ \ \ \textcolor{comment}{/*\ Version\ 3.12.0\ and\ later\ */}}
+\DoxyCodeLine{00281\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_affc996e347835ac8ea395524d95897bd}{system\_errno}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00282\ \ \ \textcolor{comment}{/*\ Version\ 3.14.0\ and\ later\ */}}
+\DoxyCodeLine{00283\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab5bd1ea521d5bb44e4f78c7bb07aa068}{trace\_v2}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,unsigned,int(*)(unsigned,\textcolor{keywordtype}{void}*,\textcolor{keywordtype}{void}*,\textcolor{keywordtype}{void}*),\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00284\ \ \ \textcolor{keywordtype}{char}\ *(*expanded\_sql)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00285\ \ \ \textcolor{comment}{/*\ Version\ 3.18.0\ and\ later\ */}}
+\DoxyCodeLine{00286\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a86ed1d57a52fec50be42302c320ebe90}{set\_last\_insert\_rowid}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}});}
+\DoxyCodeLine{00287\ \ \ \textcolor{comment}{/*\ Version\ 3.20.0\ and\ later\ */}}
+\DoxyCodeLine{00288\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_adaf10e0755ee842fac648ce4bd4c673a}{prepare\_v3}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,\textcolor{keywordtype}{unsigned}\ int,}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}**,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00290\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a3636e838670e508f8d21c170cda1babc}{prepare16\_v3}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*,int,\textcolor{keywordtype}{unsigned}\ int,}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}**,\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}**);}
+\DoxyCodeLine{00292\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_af9447d3919114e43828a5efd362ed77c}{bind\_pointer}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int,\textcolor{keywordtype}{void}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00293\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a7d233897d8619faa17b081383c4f98db}{result\_pointer}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,\textcolor{keywordtype}{void}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00294\ \ \ \textcolor{keywordtype}{void}\ *(*value\_pointer)(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00295\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a60eb3cf3557e5d9f86973f9bd180dabd}{vtab\_nochange}})(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*);}
+\DoxyCodeLine{00296\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a3d00910fbf3eec639d53436bf092ab56}{value\_nochange}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00297\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*vtab\_collation)(\doxymbox{\hyperlink{sqlite3_8c_af84aeea6e8548cb9f19b9df5a5363d4c}{sqlite3\_index\_info}}*,int);}
+\DoxyCodeLine{00298\ \ \ \textcolor{comment}{/*\ Version\ 3.24.0\ and\ later\ */}}
+\DoxyCodeLine{00299\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a60cee2c07b73f93026f62bc4066b5877}{keyword\_count}})(void);}
+\DoxyCodeLine{00300\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ace3d039b2308d49bd8153533f1197a7c}{keyword\_name}})(int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**,\textcolor{keywordtype}{int}*);}
+\DoxyCodeLine{00301\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2dfc13081584436aad85ed6e076471b8}{keyword\_check}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int);}
+\DoxyCodeLine{00302\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}\ *(*str\_new)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00303\ \ \ \textcolor{keywordtype}{char}\ *(*str\_finish)(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*);}
+\DoxyCodeLine{00304\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a532c41c5869187e148e7915338d7b5e6}{str\_appendf}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *zFormat,\ ...);}
+\DoxyCodeLine{00305\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a8ec15cc235687b10920f817d55580755}{str\_vappendf}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *zFormat,\ va\_list);}
+\DoxyCodeLine{00306\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a7f8fec9b3ba79d1d2f1c70397a7eac59}{str\_append}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *zIn,\ \textcolor{keywordtype}{int}\ N);}
+\DoxyCodeLine{00307\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2e835cea71bf73f948a4aec22ab7a921}{str\_appendall}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *zIn);}
+\DoxyCodeLine{00308\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5b8963971da61a40a63d60c682fa7a0f}{str\_appendchar}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*,\ \textcolor{keywordtype}{int}\ N,\ \textcolor{keywordtype}{char}\ C);}
+\DoxyCodeLine{00309\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a7959b027a3865444a2ab8b2780523acb}{str\_reset}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*);}
+\DoxyCodeLine{00310\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a31129a35c5336326041369e27c68f961}{str\_errcode}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*);}
+\DoxyCodeLine{00311\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ae254676f01afca2c8eeb7454ae430462}{str\_length}})(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*);}
+\DoxyCodeLine{00312\ \ \ \textcolor{keywordtype}{char}\ *(*str\_value)(\doxymbox{\hyperlink{sqlite3_8c_a20dc0bf0e01444f3fb16d01b39eeddbc}{sqlite3\_str}}*);}
+\DoxyCodeLine{00313\ \ \ \textcolor{comment}{/*\ Version\ 3.25.0\ and\ later\ */}}
+\DoxyCodeLine{00314\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab54c7b3ee9249d6e7855d706cb58940a}{create\_window\_function}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int,int,\textcolor{keywordtype}{void}*,}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ void\ (*xStep)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xFinal)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*),}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xValue)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*),}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ (*xInv)(\doxymbox{\hyperlink{sqlite3_8c_a3b519553ffec8fc42b2356f5b1ebdc57}{sqlite3\_context}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**),}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}(*xDestroy)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00320\ \ \ \textcolor{comment}{/*\ Version\ 3.26.0\ and\ later\ */}}
+\DoxyCodeLine{00321\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*normalized\_sql)(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00322\ \ \ \textcolor{comment}{/*\ Version\ 3.28.0\ and\ later\ */}}
+\DoxyCodeLine{00323\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad4e7f6e6b9a7c4e5acff873740f3d529}{stmt\_isexplain}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*);}
+\DoxyCodeLine{00324\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a7ea232a07f1ff831ecdb40483b2c01a2}{value\_frombind}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00325\ \ \ \textcolor{comment}{/*\ Version\ 3.30.0\ and\ later\ */}}
+\DoxyCodeLine{00326\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_aed2adf47fbf05c99866ae78ebe59bb7e}{drop\_modules}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00327\ \ \ \textcolor{comment}{/*\ Version\ 3.31.0\ and\ later\ */}}
+\DoxyCodeLine{00328\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5ea7a87ff4c50edd008bde27420013d5}{hard\_heap\_limit64}})(\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}});}
+\DoxyCodeLine{00329\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*uri\_key)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,int);}
+\DoxyCodeLine{00330\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*filename\_database)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00331\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*filename\_journal)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00332\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*filename\_wal)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00333\ \ \ \textcolor{comment}{/*\ Version\ 3.32.0\ and\ later\ */}}
+\DoxyCodeLine{00334\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*create\_filename)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**);}
+\DoxyCodeLine{00336\ \ \ void\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a5599fe418351e5d243ef2e1e752bdbb9}{free\_filename}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00337\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a3691103fd7c57f5f69123c4c03aea05a}{sqlite3\_file}}\ *(*database\_file\_object)(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00338\ \ \ \textcolor{comment}{/*\ Version\ 3.34.0\ and\ later\ */}}
+\DoxyCodeLine{00339\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a0d6b7fa66cf48d285556dda16455d45a}{txn\_state}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00340\ \ \ \textcolor{comment}{/*\ Version\ 3.36.1\ and\ later\ */}}
+\DoxyCodeLine{00341\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a4f5aeed0c709a6d4be030b1b3281b5a7}{changes64}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00342\ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a9e151a4d499fa662baf9e2c070e6ba05}{total\_changes64}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00343\ \ \ \textcolor{comment}{/*\ Version\ 3.37.0\ and\ later\ */}}
+\DoxyCodeLine{00344\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a628fd9d952f7238a27f05edddce23662}{autovacuum\_pages}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,}
+\DoxyCodeLine{00345\ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ int(*)(\textcolor{keywordtype}{void}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keywordtype}{unsigned}\ int,\textcolor{keywordtype}{unsigned}\ int,\textcolor{keywordtype}{unsigned}\ int),}
+\DoxyCodeLine{00346\ \ \ \ \ \ \textcolor{keywordtype}{void}*,\ \textcolor{keywordtype}{void}(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00347\ \ \ \textcolor{comment}{/*\ Version\ 3.38.0\ and\ later\ */}}
+\DoxyCodeLine{00348\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a46d5aba37676713bc82deeef0bc4e209}{error\_offset}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00349\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a656a8c18063880264151eea464ad1bbb}{vtab\_rhs\_value}})(\doxymbox{\hyperlink{sqlite3_8c_af84aeea6e8548cb9f19b9df5a5363d4c}{sqlite3\_index\_info}}*,int,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**);}
+\DoxyCodeLine{00350\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad97fa04a2881604dbc273b3c1244b2e9}{vtab\_distinct}})(\doxymbox{\hyperlink{sqlite3_8c_af84aeea6e8548cb9f19b9df5a5363d4c}{sqlite3\_index\_info}}*);}
+\DoxyCodeLine{00351\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a1325ece862f774e8b9064b01f02375c2}{vtab\_in}})(\doxymbox{\hyperlink{sqlite3_8c_af84aeea6e8548cb9f19b9df5a5363d4c}{sqlite3\_index\_info}}*,int,int);}
+\DoxyCodeLine{00352\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a7cf1848e3acf23837522630c74f04c3a}{vtab\_in\_first}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**);}
+\DoxyCodeLine{00353\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a715b226eb841eb0299dbcfa2e0cfa61d}{vtab\_in\_next}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*,\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}**);}
+\DoxyCodeLine{00354\ \ \ \textcolor{comment}{/*\ Version\ 3.39.0\ and\ later\ */}}
+\DoxyCodeLine{00355\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a32a5217c8c787a8115263749dc713dde}{deserialize}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}*,}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}},\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}},unsigned);}
+\DoxyCodeLine{00357\ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *(*serialize)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}*,}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ int);}
+\DoxyCodeLine{00359\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *(*db\_name)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int);}
+\DoxyCodeLine{00360\ \ \ \textcolor{comment}{/*\ Version\ 3.40.0\ and\ later\ */}}
+\DoxyCodeLine{00361\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a57153bd8463e06536cfd52a108ca892b}{value\_encoding}})(\doxymbox{\hyperlink{sqlite3_8c_ac2fa1ecdb2290d9af6010edbd1cbc83c}{sqlite3\_value}}*);}
+\DoxyCodeLine{00362\ \ \ \textcolor{comment}{/*\ Version\ 3.41.0\ and\ later\ */}}
+\DoxyCodeLine{00363\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a2bcb2f700e71f5ed85b0522a429d2de1}{is\_interrupted}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*);}
+\DoxyCodeLine{00364\ \ \ \textcolor{comment}{/*\ Version\ 3.43.0\ and\ later\ */}}
+\DoxyCodeLine{00365\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_a485b832d4d868849bfef1ee0d43aab2b}{stmt\_explain}})(\doxymbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*,int);}
+\DoxyCodeLine{00366\ \ \ \textcolor{comment}{/*\ Version\ 3.44.0\ and\ later\ */}}
+\DoxyCodeLine{00367\ \ \ \textcolor{keywordtype}{void}\ *(*get\_clientdata)(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00368\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ad3f5499cb03c25d2a14c0d316f7174a9}{set\_clientdata}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\ \textcolor{keywordtype}{void}*,\ void(*)(\textcolor{keywordtype}{void}*));}
+\DoxyCodeLine{00369\ \ \ \textcolor{comment}{/*\ Version\ 3.50.0\ and\ later\ */}}
+\DoxyCodeLine{00370\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_af06926d4cf86bdc1fd388af3229de210}{setlk\_timeout}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,int);}
+\DoxyCodeLine{00371\ \ \ \textcolor{comment}{/*\ Version\ 3.51.0\ and\ later\ */}}
+\DoxyCodeLine{00372\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_ab76e434615241899f03462a9a603aa10}{set\_errmsg}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*);}
+\DoxyCodeLine{00373\ \ \ int\ (*\doxymbox{\hyperlink{structsqlite3__api__routines_afb982cecbb1502a9835d71013fed68c6}{db\_status64}})(\doxymbox{\hyperlink{sqlite3_8c_a0ef6f2646262c8a9b24368d8ac140f69}{sqlite3}}*,int,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}*,\doxymbox{\hyperlink{sqlite3_8c_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\_int64}}*,int);}
+\DoxyCodeLine{00374\ \ \ }
+\DoxyCodeLine{00375\ \};}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00377\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00378\ \textcolor{comment}{**\ This\ is\ the\ function\ signature\ used\ for\ all\ extension\ entry\ points.\ \ It}}
+\DoxyCodeLine{00379\ \textcolor{comment}{**\ is\ also\ defined\ in\ the\ file\ "{}loadext.c"{}.}}
+\DoxyCodeLine{00380\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00381\ \textcolor{keyword}{typedef}\ int\ (*\doxymbox{\hyperlink{sqlite3_8c_a291df7bc9fdc23092c5cee1cd950539f}{sqlite3\_loadext\_entry}})(}
+\DoxyCodeLine{00382\ \ \ \doxymbox{\hyperlink{structsqlite3}{sqlite3}}\ *db,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Handle\ to\ the\ database.\ */}}
+\DoxyCodeLine{00383\ \ \ \textcolor{keywordtype}{char}\ **pzErrMsg,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Used\ to\ set\ error\ string\ on\ failure.\ */}}
+\DoxyCodeLine{00384\ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structsqlite3__api__routines}{sqlite3\_api\_routines}}\ *pThunk\ \textcolor{comment}{/*\ Extension\ API\ function\ pointers.\ */}}
+\DoxyCodeLine{00385\ );}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00387\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00388\ \textcolor{comment}{**\ The\ following\ macros\ redefine\ the\ API\ routines\ so\ that\ they\ are}}
+\DoxyCodeLine{00389\ \textcolor{comment}{**\ redirected\ through\ the\ global\ sqlite3\_api\ structure.}}
+\DoxyCodeLine{00390\ \textcolor{comment}{**}}
+\DoxyCodeLine{00391\ \textcolor{comment}{**\ This\ header\ file\ is\ also\ used\ by\ the\ loadext.c\ source\ file}}
+\DoxyCodeLine{00392\ \textcolor{comment}{**\ (part\ of\ the\ main\ SQLite\ library\ -\/\ not\ an\ extension)\ so\ that}}
+\DoxyCodeLine{00393\ \textcolor{comment}{**\ it\ can\ get\ access\ to\ the\ sqlite3\_api\_routines\ structure}}
+\DoxyCodeLine{00394\ \textcolor{comment}{**\ definition.\ \ But\ the\ main\ library\ does\ not\ want\ to\ redefine}}
+\DoxyCodeLine{00395\ \textcolor{comment}{**\ the\ API.\ \ So\ the\ redefinition\ macros\ are\ only\ valid\ if\ the}}
+\DoxyCodeLine{00396\ \textcolor{comment}{**\ SQLITE\_CORE\ macros\ is\ undefined.}}
+\DoxyCodeLine{00397\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#if\ !defined(SQLITE\_CORE)\ \&\&\ !defined(SQLITE\_OMIT\_LOAD\_EXTENSION)}}
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\#define\ sqlite3\_aggregate\_context\ \ \ \ \ \ sqlite3\_api-\/>aggregate\_context}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#ifndef\ SQLITE\_OMIT\_DEPRECATED}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#define\ sqlite3\_aggregate\_count\ \ \ \ \ \ \ \ sqlite3\_api-\/>aggregate\_count}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_blob\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_blob}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_double\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_double}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_int\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_int}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_int64\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_int64}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_null\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_null}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_parameter\_count\ \ \ sqlite3\_api-\/>bind\_parameter\_count}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_parameter\_index\ \ \ sqlite3\_api-\/>bind\_parameter\_index}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_parameter\_name\ \ \ \ sqlite3\_api-\/>bind\_parameter\_name}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_text\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_text}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_text16\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_text16}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_value\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_value}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#define\ sqlite3\_busy\_handler\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>busy\_handler}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\#define\ sqlite3\_busy\_timeout\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>busy\_timeout}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#define\ sqlite3\_changes\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>changes}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\#define\ sqlite3\_close\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>close}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#define\ sqlite3\_collation\_needed\ \ \ \ \ \ \ sqlite3\_api-\/>collation\_needed}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#define\ sqlite3\_collation\_needed16\ \ \ \ \ sqlite3\_api-\/>collation\_needed16}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_blob\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_blob}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_bytes\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_bytes}}
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_bytes16\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_bytes16}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_count\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_count}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_database\_name\ \ \ sqlite3\_api-\/>column\_database\_name}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_database\_name16\ sqlite3\_api-\/>column\_database\_name16}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_decltype\ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_decltype}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_decltype16\ \ \ \ \ \ sqlite3\_api-\/>column\_decltype16}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_double\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_double}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_int\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_int}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_int64\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_int64}}
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_name\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_name}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_name16\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_name16}}
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_origin\_name\ \ \ \ \ sqlite3\_api-\/>column\_origin\_name}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_origin\_name16\ \ \ sqlite3\_api-\/>column\_origin\_name16}}
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_table\_name\ \ \ \ \ \ sqlite3\_api-\/>column\_table\_name}}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_table\_name16\ \ \ \ sqlite3\_api-\/>column\_table\_name16}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_text\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_text}}
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_text16\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_text16}}
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_type\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_type}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#define\ sqlite3\_column\_value\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>column\_value}}
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#define\ sqlite3\_commit\_hook\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>commit\_hook}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#define\ sqlite3\_complete\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>complete}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#define\ sqlite3\_complete16\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>complete16}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_collation\ \ \ \ \ \ \ sqlite3\_api-\/>create\_collation}}
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_collation16\ \ \ \ \ sqlite3\_api-\/>create\_collation16}}
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_function\ \ \ \ \ \ \ \ sqlite3\_api-\/>create\_function}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_function16\ \ \ \ \ \ sqlite3\_api-\/>create\_function16}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_module\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>create\_module}}
+\DoxyCodeLine{00449\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_module\_v2\ \ \ \ \ \ \ sqlite3\_api-\/>create\_module\_v2}}
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#define\ sqlite3\_data\_count\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>data\_count}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_handle\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_handle}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#define\ sqlite3\_declare\_vtab\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>declare\_vtab}}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#define\ sqlite3\_enable\_shared\_cache\ \ \ \ sqlite3\_api-\/>enable\_shared\_cache}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#define\ sqlite3\_errcode\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>errcode}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#define\ sqlite3\_errmsg\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>errmsg}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#define\ sqlite3\_errmsg16\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>errmsg16}}
+\DoxyCodeLine{00457\ \textcolor{preprocessor}{\#define\ sqlite3\_exec\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>exec}}
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#ifndef\ SQLITE\_OMIT\_DEPRECATED}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#define\ sqlite3\_expired\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>expired}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#define\ sqlite3\_finalize\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>finalize}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#define\ sqlite3\_free\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>free}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#define\ sqlite3\_free\_table\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>free\_table}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ sqlite3\_get\_autocommit\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>get\_autocommit}}
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#define\ sqlite3\_get\_auxdata\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>get\_auxdata}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#define\ sqlite3\_get\_table\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>get\_table}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#ifndef\ SQLITE\_OMIT\_DEPRECATED}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#define\ sqlite3\_global\_recover\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>global\_recover}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#define\ sqlite3\_interrupt\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>interruptx}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#define\ sqlite3\_last\_insert\_rowid\ \ \ \ \ \ sqlite3\_api-\/>last\_insert\_rowid}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#define\ sqlite3\_libversion\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>libversion}}
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#define\ sqlite3\_libversion\_number\ \ \ \ \ \ sqlite3\_api-\/>libversion\_number}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#define\ sqlite3\_malloc\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>malloc}}
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#define\ sqlite3\_mprintf\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>mprintf}}
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#define\ sqlite3\_open\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>open}}
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#define\ sqlite3\_open16\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>open16}}
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare16\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare16}}
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare\_v2\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare\_v2}}
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare16\_v2\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare16\_v2}}
+\DoxyCodeLine{00482\ \textcolor{preprocessor}{\#define\ sqlite3\_profile\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>profile}}
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#define\ sqlite3\_progress\_handler\ \ \ \ \ \ \ sqlite3\_api-\/>progress\_handler}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#define\ sqlite3\_realloc\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>realloc}}
+\DoxyCodeLine{00485\ \textcolor{preprocessor}{\#define\ sqlite3\_reset\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>reset}}
+\DoxyCodeLine{00486\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_blob\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_blob}}
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_double\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_double}}
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_error\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_error}}
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_error16\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_error16}}
+\DoxyCodeLine{00490\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_int\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_int}}
+\DoxyCodeLine{00491\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_int64\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_int64}}
+\DoxyCodeLine{00492\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_null\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_null}}
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_text\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_text}}
+\DoxyCodeLine{00494\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_text16\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_text16}}
+\DoxyCodeLine{00495\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_text16be\ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_text16be}}
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_text16le\ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_text16le}}
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_value\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_value}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#define\ sqlite3\_rollback\_hook\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>rollback\_hook}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\#define\ sqlite3\_set\_authorizer\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>set\_authorizer}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\#define\ sqlite3\_set\_auxdata\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>set\_auxdata}}
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\#define\ sqlite3\_snprintf\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>xsnprintf}}
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\#define\ sqlite3\_step\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>step}}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#define\ sqlite3\_table\_column\_metadata\ \ sqlite3\_api-\/>table\_column\_metadata}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\#define\ sqlite3\_thread\_cleanup\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>thread\_cleanup}}
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\#define\ sqlite3\_total\_changes\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>total\_changes}}
+\DoxyCodeLine{00506\ \textcolor{preprocessor}{\#define\ sqlite3\_trace\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>trace}}
+\DoxyCodeLine{00507\ \textcolor{preprocessor}{\#ifndef\ SQLITE\_OMIT\_DEPRECATED}}
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{\#define\ sqlite3\_transfer\_bindings\ \ \ \ \ \ sqlite3\_api-\/>transfer\_bindings}}
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00510\ \textcolor{preprocessor}{\#define\ sqlite3\_update\_hook\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>update\_hook}}
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#define\ sqlite3\_user\_data\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>user\_data}}
+\DoxyCodeLine{00512\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_blob\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_blob}}
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_bytes\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_bytes}}
+\DoxyCodeLine{00514\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_bytes16\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_bytes16}}
+\DoxyCodeLine{00515\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_double\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_double}}
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_int\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_int}}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_int64\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_int64}}
+\DoxyCodeLine{00518\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_numeric\_type\ \ \ \ \ sqlite3\_api-\/>value\_numeric\_type}}
+\DoxyCodeLine{00519\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_text\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_text}}
+\DoxyCodeLine{00520\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_text16\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_text16}}
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_text16be\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_text16be}}
+\DoxyCodeLine{00522\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_text16le\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_text16le}}
+\DoxyCodeLine{00523\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_type\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_type}}
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#define\ sqlite3\_vmprintf\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vmprintf}}
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\#define\ sqlite3\_vsnprintf\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>xvsnprintf}}
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#define\ sqlite3\_overload\_function\ \ \ \ \ \ sqlite3\_api-\/>overload\_function}}
+\DoxyCodeLine{00527\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare\_v2\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare\_v2}}
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare16\_v2\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare16\_v2}}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#define\ sqlite3\_clear\_bindings\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>clear\_bindings}}
+\DoxyCodeLine{00530\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_zeroblob\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_zeroblob}}
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#define\ sqlite3\_blob\_bytes\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>blob\_bytes}}
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#define\ sqlite3\_blob\_close\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>blob\_close}}
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#define\ sqlite3\_blob\_open\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>blob\_open}}
+\DoxyCodeLine{00534\ \textcolor{preprocessor}{\#define\ sqlite3\_blob\_read\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>blob\_read}}
+\DoxyCodeLine{00535\ \textcolor{preprocessor}{\#define\ sqlite3\_blob\_write\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>blob\_write}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_collation\_v2\ \ \ \ sqlite3\_api-\/>create\_collation\_v2}}
+\DoxyCodeLine{00537\ \textcolor{preprocessor}{\#define\ sqlite3\_file\_control\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>file\_control}}
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#define\ sqlite3\_memory\_highwater\ \ \ \ \ \ \ sqlite3\_api-\/>memory\_highwater}}
+\DoxyCodeLine{00539\ \textcolor{preprocessor}{\#define\ sqlite3\_memory\_used\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>memory\_used}}
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#define\ sqlite3\_mutex\_alloc\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>mutex\_alloc}}
+\DoxyCodeLine{00541\ \textcolor{preprocessor}{\#define\ sqlite3\_mutex\_enter\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>mutex\_enter}}
+\DoxyCodeLine{00542\ \textcolor{preprocessor}{\#define\ sqlite3\_mutex\_free\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>mutex\_free}}
+\DoxyCodeLine{00543\ \textcolor{preprocessor}{\#define\ sqlite3\_mutex\_leave\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>mutex\_leave}}
+\DoxyCodeLine{00544\ \textcolor{preprocessor}{\#define\ sqlite3\_mutex\_try\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>mutex\_try}}
+\DoxyCodeLine{00545\ \textcolor{preprocessor}{\#define\ sqlite3\_open\_v2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>open\_v2}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#define\ sqlite3\_release\_memory\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>release\_memory}}
+\DoxyCodeLine{00547\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_error\_nomem\ \ \ \ \ sqlite3\_api-\/>result\_error\_nomem}}
+\DoxyCodeLine{00548\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_error\_toobig\ \ \ \ sqlite3\_api-\/>result\_error\_toobig}}
+\DoxyCodeLine{00549\ \textcolor{preprocessor}{\#define\ sqlite3\_sleep\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>sleep}}
+\DoxyCodeLine{00550\ \textcolor{preprocessor}{\#define\ sqlite3\_soft\_heap\_limit\ \ \ \ \ \ \ \ sqlite3\_api-\/>soft\_heap\_limit}}
+\DoxyCodeLine{00551\ \textcolor{preprocessor}{\#define\ sqlite3\_vfs\_find\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vfs\_find}}
+\DoxyCodeLine{00552\ \textcolor{preprocessor}{\#define\ sqlite3\_vfs\_register\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vfs\_register}}
+\DoxyCodeLine{00553\ \textcolor{preprocessor}{\#define\ sqlite3\_vfs\_unregister\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vfs\_unregister}}
+\DoxyCodeLine{00554\ \textcolor{preprocessor}{\#define\ sqlite3\_threadsafe\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>xthreadsafe}}
+\DoxyCodeLine{00555\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_zeroblob\ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_zeroblob}}
+\DoxyCodeLine{00556\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_error\_code\ \ \ \ \ \ sqlite3\_api-\/>result\_error\_code}}
+\DoxyCodeLine{00557\ \textcolor{preprocessor}{\#define\ sqlite3\_test\_control\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>test\_control}}
+\DoxyCodeLine{00558\ \textcolor{preprocessor}{\#define\ sqlite3\_randomness\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>randomness}}
+\DoxyCodeLine{00559\ \textcolor{preprocessor}{\#define\ sqlite3\_context\_db\_handle\ \ \ \ \ \ sqlite3\_api-\/>context\_db\_handle}}
+\DoxyCodeLine{00560\ \textcolor{preprocessor}{\#define\ sqlite3\_extended\_result\_codes\ \ sqlite3\_api-\/>extended\_result\_codes}}
+\DoxyCodeLine{00561\ \textcolor{preprocessor}{\#define\ sqlite3\_limit\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>limit}}
+\DoxyCodeLine{00562\ \textcolor{preprocessor}{\#define\ sqlite3\_next\_stmt\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>next\_stmt}}
+\DoxyCodeLine{00563\ \textcolor{preprocessor}{\#define\ sqlite3\_sql\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>sql}}
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#define\ sqlite3\_status\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>status}}
+\DoxyCodeLine{00565\ \textcolor{preprocessor}{\#define\ sqlite3\_backup\_finish\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>backup\_finish}}
+\DoxyCodeLine{00566\ \textcolor{preprocessor}{\#define\ sqlite3\_backup\_init\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>backup\_init}}
+\DoxyCodeLine{00567\ \textcolor{preprocessor}{\#define\ sqlite3\_backup\_pagecount\ \ \ \ \ \ \ sqlite3\_api-\/>backup\_pagecount}}
+\DoxyCodeLine{00568\ \textcolor{preprocessor}{\#define\ sqlite3\_backup\_remaining\ \ \ \ \ \ \ sqlite3\_api-\/>backup\_remaining}}
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#define\ sqlite3\_backup\_step\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>backup\_step}}
+\DoxyCodeLine{00570\ \textcolor{preprocessor}{\#define\ sqlite3\_compileoption\_get\ \ \ \ \ \ sqlite3\_api-\/>compileoption\_get}}
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#define\ sqlite3\_compileoption\_used\ \ \ \ \ sqlite3\_api-\/>compileoption\_used}}
+\DoxyCodeLine{00572\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_function\_v2\ \ \ \ \ sqlite3\_api-\/>create\_function\_v2}}
+\DoxyCodeLine{00573\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_config\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_config}}
+\DoxyCodeLine{00574\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_mutex\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_mutex}}
+\DoxyCodeLine{00575\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_status\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_status}}
+\DoxyCodeLine{00576\ \textcolor{preprocessor}{\#define\ sqlite3\_extended\_errcode\ \ \ \ \ \ \ sqlite3\_api-\/>extended\_errcode}}
+\DoxyCodeLine{00577\ \textcolor{preprocessor}{\#define\ sqlite3\_log\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>log}}
+\DoxyCodeLine{00578\ \textcolor{preprocessor}{\#define\ sqlite3\_soft\_heap\_limit64\ \ \ \ \ \ sqlite3\_api-\/>soft\_heap\_limit64}}
+\DoxyCodeLine{00579\ \textcolor{preprocessor}{\#define\ sqlite3\_sourceid\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>sourceid}}
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#define\ sqlite3\_stmt\_status\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>stmt\_status}}
+\DoxyCodeLine{00581\ \textcolor{preprocessor}{\#define\ sqlite3\_strnicmp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>strnicmp}}
+\DoxyCodeLine{00582\ \textcolor{preprocessor}{\#define\ sqlite3\_unlock\_notify\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>unlock\_notify}}
+\DoxyCodeLine{00583\ \textcolor{preprocessor}{\#define\ sqlite3\_wal\_autocheckpoint\ \ \ \ \ sqlite3\_api-\/>wal\_autocheckpoint}}
+\DoxyCodeLine{00584\ \textcolor{preprocessor}{\#define\ sqlite3\_wal\_checkpoint\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>wal\_checkpoint}}
+\DoxyCodeLine{00585\ \textcolor{preprocessor}{\#define\ sqlite3\_wal\_hook\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>wal\_hook}}
+\DoxyCodeLine{00586\ \textcolor{preprocessor}{\#define\ sqlite3\_blob\_reopen\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>blob\_reopen}}
+\DoxyCodeLine{00587\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_config\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_config}}
+\DoxyCodeLine{00588\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_on\_conflict\ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_on\_conflict}}
+\DoxyCodeLine{00589\ \textcolor{comment}{/*\ Version\ 3.7.16\ and\ later\ */}}
+\DoxyCodeLine{00590\ \textcolor{preprocessor}{\#define\ sqlite3\_close\_v2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>close\_v2}}
+\DoxyCodeLine{00591\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_filename\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_filename}}
+\DoxyCodeLine{00592\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_readonly\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_readonly}}
+\DoxyCodeLine{00593\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_release\_memory\ \ \ \ \ \ sqlite3\_api-\/>db\_release\_memory}}
+\DoxyCodeLine{00594\ \textcolor{preprocessor}{\#define\ sqlite3\_errstr\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>errstr}}
+\DoxyCodeLine{00595\ \textcolor{preprocessor}{\#define\ sqlite3\_stmt\_busy\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>stmt\_busy}}
+\DoxyCodeLine{00596\ \textcolor{preprocessor}{\#define\ sqlite3\_stmt\_readonly\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>stmt\_readonly}}
+\DoxyCodeLine{00597\ \textcolor{preprocessor}{\#define\ sqlite3\_stricmp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>stricmp}}
+\DoxyCodeLine{00598\ \textcolor{preprocessor}{\#define\ sqlite3\_uri\_boolean\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>uri\_boolean}}
+\DoxyCodeLine{00599\ \textcolor{preprocessor}{\#define\ sqlite3\_uri\_int64\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>uri\_int64}}
+\DoxyCodeLine{00600\ \textcolor{preprocessor}{\#define\ sqlite3\_uri\_parameter\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>uri\_parameter}}
+\DoxyCodeLine{00601\ \textcolor{preprocessor}{\#define\ sqlite3\_uri\_vsnprintf\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>xvsnprintf}}
+\DoxyCodeLine{00602\ \textcolor{preprocessor}{\#define\ sqlite3\_wal\_checkpoint\_v2\ \ \ \ \ \ sqlite3\_api-\/>wal\_checkpoint\_v2}}
+\DoxyCodeLine{00603\ \textcolor{comment}{/*\ Version\ 3.8.7\ and\ later\ */}}
+\DoxyCodeLine{00604\ \textcolor{preprocessor}{\#define\ sqlite3\_auto\_extension\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>auto\_extension}}
+\DoxyCodeLine{00605\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_blob64\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_blob64}}
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_text64\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_text64}}
+\DoxyCodeLine{00607\ \textcolor{preprocessor}{\#define\ sqlite3\_cancel\_auto\_extension\ \ sqlite3\_api-\/>cancel\_auto\_extension}}
+\DoxyCodeLine{00608\ \textcolor{preprocessor}{\#define\ sqlite3\_load\_extension\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>load\_extension}}
+\DoxyCodeLine{00609\ \textcolor{preprocessor}{\#define\ sqlite3\_malloc64\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>malloc64}}
+\DoxyCodeLine{00610\ \textcolor{preprocessor}{\#define\ sqlite3\_msize\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>msize}}
+\DoxyCodeLine{00611\ \textcolor{preprocessor}{\#define\ sqlite3\_realloc64\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>realloc64}}
+\DoxyCodeLine{00612\ \textcolor{preprocessor}{\#define\ sqlite3\_reset\_auto\_extension\ \ \ sqlite3\_api-\/>reset\_auto\_extension}}
+\DoxyCodeLine{00613\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_blob64\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_blob64}}
+\DoxyCodeLine{00614\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_text64\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_text64}}
+\DoxyCodeLine{00615\ \textcolor{preprocessor}{\#define\ sqlite3\_strglob\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>strglob}}
+\DoxyCodeLine{00616\ \textcolor{comment}{/*\ Version\ 3.8.11\ and\ later\ */}}
+\DoxyCodeLine{00617\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_dup\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_dup}}
+\DoxyCodeLine{00618\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_free\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_free}}
+\DoxyCodeLine{00619\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_zeroblob64\ \ \ \ \ \ sqlite3\_api-\/>result\_zeroblob64}}
+\DoxyCodeLine{00620\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_zeroblob64\ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_zeroblob64}}
+\DoxyCodeLine{00621\ \textcolor{comment}{/*\ Version\ 3.9.0\ and\ later\ */}}
+\DoxyCodeLine{00622\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_subtype\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_subtype}}
+\DoxyCodeLine{00623\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_subtype\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_subtype}}
+\DoxyCodeLine{00624\ \textcolor{comment}{/*\ Version\ 3.10.0\ and\ later\ */}}
+\DoxyCodeLine{00625\ \textcolor{preprocessor}{\#define\ sqlite3\_status64\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>status64}}
+\DoxyCodeLine{00626\ \textcolor{preprocessor}{\#define\ sqlite3\_strlike\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>strlike}}
+\DoxyCodeLine{00627\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_cacheflush\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_cacheflush}}
+\DoxyCodeLine{00628\ \textcolor{comment}{/*\ Version\ 3.12.0\ and\ later\ */}}
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{\#define\ sqlite3\_system\_errno\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>system\_errno}}
+\DoxyCodeLine{00630\ \textcolor{comment}{/*\ Version\ 3.14.0\ and\ later\ */}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\#define\ sqlite3\_trace\_v2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>trace\_v2}}
+\DoxyCodeLine{00632\ \textcolor{preprocessor}{\#define\ sqlite3\_expanded\_sql\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>expanded\_sql}}
+\DoxyCodeLine{00633\ \textcolor{comment}{/*\ Version\ 3.18.0\ and\ later\ */}}
+\DoxyCodeLine{00634\ \textcolor{preprocessor}{\#define\ sqlite3\_set\_last\_insert\_rowid\ \ sqlite3\_api-\/>set\_last\_insert\_rowid}}
+\DoxyCodeLine{00635\ \textcolor{comment}{/*\ Version\ 3.20.0\ and\ later\ */}}
+\DoxyCodeLine{00636\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare\_v3\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare\_v3}}
+\DoxyCodeLine{00637\ \textcolor{preprocessor}{\#define\ sqlite3\_prepare16\_v3\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>prepare16\_v3}}
+\DoxyCodeLine{00638\ \textcolor{preprocessor}{\#define\ sqlite3\_bind\_pointer\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>bind\_pointer}}
+\DoxyCodeLine{00639\ \textcolor{preprocessor}{\#define\ sqlite3\_result\_pointer\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>result\_pointer}}
+\DoxyCodeLine{00640\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_pointer\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_pointer}}
+\DoxyCodeLine{00641\ \textcolor{comment}{/*\ Version\ 3.22.0\ and\ later\ */}}
+\DoxyCodeLine{00642\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_nochange\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_nochange}}
+\DoxyCodeLine{00643\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_nochange\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_nochange}}
+\DoxyCodeLine{00644\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_collation\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_collation}}
+\DoxyCodeLine{00645\ \textcolor{comment}{/*\ Version\ 3.24.0\ and\ later\ */}}
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#define\ sqlite3\_keyword\_count\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>keyword\_count}}
+\DoxyCodeLine{00647\ \textcolor{preprocessor}{\#define\ sqlite3\_keyword\_name\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>keyword\_name}}
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#define\ sqlite3\_keyword\_check\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>keyword\_check}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_new\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_new}}
+\DoxyCodeLine{00650\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_finish\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_finish}}
+\DoxyCodeLine{00651\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_appendf\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_appendf}}
+\DoxyCodeLine{00652\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_vappendf\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_vappendf}}
+\DoxyCodeLine{00653\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_append\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_append}}
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_appendall\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_appendall}}
+\DoxyCodeLine{00655\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_appendchar\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_appendchar}}
+\DoxyCodeLine{00656\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_reset\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_reset}}
+\DoxyCodeLine{00657\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_errcode\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_errcode}}
+\DoxyCodeLine{00658\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_length\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_length}}
+\DoxyCodeLine{00659\ \textcolor{preprocessor}{\#define\ sqlite3\_str\_value\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>str\_value}}
+\DoxyCodeLine{00660\ \textcolor{comment}{/*\ Version\ 3.25.0\ and\ later\ */}}
+\DoxyCodeLine{00661\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_window\_function\ sqlite3\_api-\/>create\_window\_function}}
+\DoxyCodeLine{00662\ \textcolor{comment}{/*\ Version\ 3.26.0\ and\ later\ */}}
+\DoxyCodeLine{00663\ \textcolor{preprocessor}{\#define\ sqlite3\_normalized\_sql\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>normalized\_sql}}
+\DoxyCodeLine{00664\ \textcolor{comment}{/*\ Version\ 3.28.0\ and\ later\ */}}
+\DoxyCodeLine{00665\ \textcolor{preprocessor}{\#define\ sqlite3\_stmt\_isexplain\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>stmt\_isexplain}}
+\DoxyCodeLine{00666\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_frombind\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_frombind}}
+\DoxyCodeLine{00667\ \textcolor{comment}{/*\ Version\ 3.30.0\ and\ later\ */}}
+\DoxyCodeLine{00668\ \textcolor{preprocessor}{\#define\ sqlite3\_drop\_modules\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>drop\_modules}}
+\DoxyCodeLine{00669\ \textcolor{comment}{/*\ Version\ 3.31.0\ and\ later\ */}}
+\DoxyCodeLine{00670\ \textcolor{preprocessor}{\#define\ sqlite3\_hard\_heap\_limit64\ \ \ \ \ \ sqlite3\_api-\/>hard\_heap\_limit64}}
+\DoxyCodeLine{00671\ \textcolor{preprocessor}{\#define\ sqlite3\_uri\_key\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>uri\_key}}
+\DoxyCodeLine{00672\ \textcolor{preprocessor}{\#define\ sqlite3\_filename\_database\ \ \ \ \ \ sqlite3\_api-\/>filename\_database}}
+\DoxyCodeLine{00673\ \textcolor{preprocessor}{\#define\ sqlite3\_filename\_journal\ \ \ \ \ \ \ sqlite3\_api-\/>filename\_journal}}
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#define\ sqlite3\_filename\_wal\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>filename\_wal}}
+\DoxyCodeLine{00675\ \textcolor{comment}{/*\ Version\ 3.32.0\ and\ later\ */}}
+\DoxyCodeLine{00676\ \textcolor{preprocessor}{\#define\ sqlite3\_create\_filename\ \ \ \ \ \ \ \ sqlite3\_api-\/>create\_filename}}
+\DoxyCodeLine{00677\ \textcolor{preprocessor}{\#define\ sqlite3\_free\_filename\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>free\_filename}}
+\DoxyCodeLine{00678\ \textcolor{preprocessor}{\#define\ sqlite3\_database\_file\_object\ \ \ sqlite3\_api-\/>database\_file\_object}}
+\DoxyCodeLine{00679\ \textcolor{comment}{/*\ Version\ 3.34.0\ and\ later\ */}}
+\DoxyCodeLine{00680\ \textcolor{preprocessor}{\#define\ sqlite3\_txn\_state\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>txn\_state}}
+\DoxyCodeLine{00681\ \textcolor{comment}{/*\ Version\ 3.36.1\ and\ later\ */}}
+\DoxyCodeLine{00682\ \textcolor{preprocessor}{\#define\ sqlite3\_changes64\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>changes64}}
+\DoxyCodeLine{00683\ \textcolor{preprocessor}{\#define\ sqlite3\_total\_changes64\ \ \ \ \ \ \ \ sqlite3\_api-\/>total\_changes64}}
+\DoxyCodeLine{00684\ \textcolor{comment}{/*\ Version\ 3.37.0\ and\ later\ */}}
+\DoxyCodeLine{00685\ \textcolor{preprocessor}{\#define\ sqlite3\_autovacuum\_pages\ \ \ \ \ \ \ sqlite3\_api-\/>autovacuum\_pages}}
+\DoxyCodeLine{00686\ \textcolor{comment}{/*\ Version\ 3.38.0\ and\ later\ */}}
+\DoxyCodeLine{00687\ \textcolor{preprocessor}{\#define\ sqlite3\_error\_offset\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>error\_offset}}
+\DoxyCodeLine{00688\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_rhs\_value\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_rhs\_value}}
+\DoxyCodeLine{00689\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_distinct\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_distinct}}
+\DoxyCodeLine{00690\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_in\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_in}}
+\DoxyCodeLine{00691\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_in\_first\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_in\_first}}
+\DoxyCodeLine{00692\ \textcolor{preprocessor}{\#define\ sqlite3\_vtab\_in\_next\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>vtab\_in\_next}}
+\DoxyCodeLine{00693\ \textcolor{comment}{/*\ Version\ 3.39.0\ and\ later\ */}}
+\DoxyCodeLine{00694\ \textcolor{preprocessor}{\#ifndef\ SQLITE\_OMIT\_DESERIALIZE}}
+\DoxyCodeLine{00695\ \textcolor{preprocessor}{\#define\ sqlite3\_deserialize\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>deserialize}}
+\DoxyCodeLine{00696\ \textcolor{preprocessor}{\#define\ sqlite3\_serialize\ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>serialize}}
+\DoxyCodeLine{00697\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_name\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_name}}
+\DoxyCodeLine{00699\ \textcolor{comment}{/*\ Version\ 3.40.0\ and\ later\ */}}
+\DoxyCodeLine{00700\ \textcolor{preprocessor}{\#define\ sqlite3\_value\_encoding\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>value\_encoding}}
+\DoxyCodeLine{00701\ \textcolor{comment}{/*\ Version\ 3.41.0\ and\ later\ */}}
+\DoxyCodeLine{00702\ \textcolor{preprocessor}{\#define\ sqlite3\_is\_interrupted\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>is\_interrupted}}
+\DoxyCodeLine{00703\ \textcolor{comment}{/*\ Version\ 3.43.0\ and\ later\ */}}
+\DoxyCodeLine{00704\ \textcolor{preprocessor}{\#define\ sqlite3\_stmt\_explain\ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>stmt\_explain}}
+\DoxyCodeLine{00705\ \textcolor{comment}{/*\ Version\ 3.44.0\ and\ later\ */}}
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\#define\ sqlite3\_get\_clientdata\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>get\_clientdata}}
+\DoxyCodeLine{00707\ \textcolor{preprocessor}{\#define\ sqlite3\_set\_clientdata\ \ \ \ \ \ \ \ \ sqlite3\_api-\/>set\_clientdata}}
+\DoxyCodeLine{00708\ \textcolor{comment}{/*\ Version\ 3.50.0\ and\ later\ */}}
+\DoxyCodeLine{00709\ \textcolor{preprocessor}{\#define\ sqlite3\_setlk\_timeout\ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>setlk\_timeout}}
+\DoxyCodeLine{00710\ \textcolor{comment}{/*\ Version\ 3.51.0\ and\ later\ */}}
+\DoxyCodeLine{00711\ \textcolor{preprocessor}{\#define\ sqlite3\_set\_errmsg\ \ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>set\_errmsg}}
+\DoxyCodeLine{00712\ \textcolor{preprocessor}{\#define\ sqlite3\_db\_status64\ \ \ \ \ \ \ \ \ \ \ \ sqlite3\_api-\/>db\_status64}}
+\DoxyCodeLine{00713\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ !defined(SQLITE\_CORE)\ \&\&\ !defined(SQLITE\_OMIT\_LOAD\_EXTENSION)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00714\ }
+\DoxyCodeLine{00715\ \textcolor{preprocessor}{\#if\ !defined(SQLITE\_CORE)\ \&\&\ !defined(SQLITE\_OMIT\_LOAD\_EXTENSION)}}
+\DoxyCodeLine{00716\ \ \ \textcolor{comment}{/*\ This\ case\ when\ the\ file\ really\ is\ being\ compiled\ as\ a\ loadable\ }}
+\DoxyCodeLine{00717\ \textcolor{comment}{\ \ **\ extension\ */}}
+\DoxyCodeLine{00718\ \textcolor{preprocessor}{\#\ define\ SQLITE\_EXTENSION\_INIT1\ \ \ \ \ const\ sqlite3\_api\_routines\ *sqlite3\_api=0;}}
+\DoxyCodeLine{00719\ \textcolor{preprocessor}{\#\ define\ SQLITE\_EXTENSION\_INIT2(v)\ \ sqlite3\_api=v;}}
+\DoxyCodeLine{00720\ \textcolor{preprocessor}{\#\ define\ SQLITE\_EXTENSION\_INIT3\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00721\ \textcolor{preprocessor}{\ \ \ \ extern\ const\ sqlite3\_api\_routines\ *sqlite3\_api;}}
+\DoxyCodeLine{00722\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00723\ \ \ \textcolor{comment}{/*\ This\ case\ when\ the\ file\ is\ being\ statically\ linked\ into\ the\ }}
+\DoxyCodeLine{00724\ \textcolor{comment}{\ \ **\ application\ */}}
+\DoxyCodeLine{00725\ \textcolor{preprocessor}{\#\ define\ SQLITE\_EXTENSION\_INIT1\ \ \ \ \ }\textcolor{comment}{/*no-\/op*/}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00726\ \textcolor{preprocessor}{\#\ define\ SQLITE\_EXTENSION\_INIT2(v)\ \ (void)v;\ }\textcolor{comment}{/*\ unused\ parameter\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00727\ \textcolor{preprocessor}{\#\ define\ SQLITE\_EXTENSION\_INIT3\ \ \ \ \ }\textcolor{comment}{/*no-\/op*/}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00728\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00729\ }
+\DoxyCodeLine{00730\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SQLITE3EXT\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,28 @@
+\doxysection{Transmission\+Controller.\+h}
+\hypertarget{_transmission_controller_8h_source}{}\label{_transmission_controller_8h_source}\index{FuelTracker/TransmissionController.h@{FuelTracker/TransmissionController.h}}
+\doxymbox{\hyperlink{_transmission_controller_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_telemetry_file_reader_8h}{TelemetryFileReader.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_packet_builder_8h}{PacketBuilder.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_client_config_8h}{ClientConfig.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <winsock2.h>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ TransmissionController.h}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ Two-\/thread\ producer-\/consumer\ design\ (CLT-\/N-\/003):}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ \ \ \ Reader\ Thread\ \ →\ reads\ validated\ records\ into\ queue}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ \ \ \ Sender\ Thread\ \ →\ pops\ records,\ builds\ +\ sends\ packets}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_transmission_controller}{TransmissionController}}\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ Runs\ both\ threads\ to\ completion,\ then\ signals\ disconnect.}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{comment}{//\ Returns\ total\ packets\ successfully\ sent.}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_transmission_controller_ac3caf095f883488420fbf9fa2b2b7337}{transmit}}(SOCKET\ sock,}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_telemetry_file_reader}{TelemetryFileReader}}\&\ reader,}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_client_config}{ClientConfig}}\&\ config);}
+\DoxyCodeLine{00022\ \};}
+
+\end{DoxyCode}

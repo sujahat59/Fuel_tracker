@@ -1,0 +1,39 @@
+\doxysection{Fuel\+Tracker\+\_\+\+Server/\+\+Worker\+Thread.cpp File Reference}
+\hypertarget{_worker_thread_8cpp}{}\label{_worker_thread_8cpp}\index{FuelTracker\_Server/WorkerThread.cpp@{FuelTracker\_Server/WorkerThread.cpp}}
+{\ttfamily \+\#include "{}Worker\+Thread.\+h"{}}\newline
+{\ttfamily \+\#include "{}Packet\+Parser.\+h"{}}\newline
+{\ttfamily \+\#include "{}Console\+Logger.\+h"{}}\newline
+{\ttfamily \+\#include "{}Protocol.\+h"{}}\newline
+{\ttfamily \+\#include $<$winsock2.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{_worker_thread_8cpp_a92f1911eb5b0596d1bd2e9b49160bace}{worker\+Thread\+Func}} (\doxymbox{\hyperlink{struct_worker_args}{Worker\+Args}} args)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+constexpr int \doxymbox{\hyperlink{_worker_thread_8cpp_a7ca4208264788a9f760c6bb3a21ace7b}{LIVE\+\_\+\+UPDATE\+\_\+\+INTERVAL}} = 100
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{_worker_thread_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_worker_thread_8cpp_a92f1911eb5b0596d1bd2e9b49160bace}\index{WorkerThread.cpp@{WorkerThread.cpp}!workerThreadFunc@{workerThreadFunc}}
+\index{workerThreadFunc@{workerThreadFunc}!WorkerThread.cpp@{WorkerThread.cpp}}
+\doxysubsubsection{\texorpdfstring{workerThreadFunc()}{workerThreadFunc()}}
+{\footnotesize\ttfamily \label{_worker_thread_8cpp_a92f1911eb5b0596d1bd2e9b49160bace} 
+void worker\+Thread\+Func (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{struct_worker_args}{Worker\+Args}}}]{args}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{_worker_thread_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{_worker_thread_8cpp_a7ca4208264788a9f760c6bb3a21ace7b}\index{WorkerThread.cpp@{WorkerThread.cpp}!LIVE\_UPDATE\_INTERVAL@{LIVE\_UPDATE\_INTERVAL}}
+\index{LIVE\_UPDATE\_INTERVAL@{LIVE\_UPDATE\_INTERVAL}!WorkerThread.cpp@{WorkerThread.cpp}}
+\doxysubsubsection{\texorpdfstring{LIVE\_UPDATE\_INTERVAL}{LIVE\_UPDATE\_INTERVAL}}
+{\footnotesize\ttfamily \label{_worker_thread_8cpp_a7ca4208264788a9f760c6bb3a21ace7b} 
+int LIVE\+\_\+\+UPDATE\+\_\+\+INTERVAL = 100\hspace{0.3cm}{\ttfamily [constexpr]}}
+

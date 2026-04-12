@@ -1,0 +1,41 @@
+\doxysection{Plane\+Data\+Store.\+h}
+\hypertarget{_plane_data_store_8h_source}{}\label{_plane_data_store_8h_source}\index{FuelTracker\_Server/PlaneDataStore.h@{FuelTracker\_Server/PlaneDataStore.h}}
+\doxymbox{\hyperlink{_plane_data_store_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{sqlite3_8h}{sqlite3.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ PlaneDataStore.h}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ SQLite-\/backed\ persistent\ flight\ record\ storage.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ Thread-\/safe\ via\ mutex.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_plane_data_store_ac3325c713d48845d855b92885b507001}{PlaneDataStore}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \ \ \doxymbox{\hyperlink{class_plane_data_store_ac3325c713d48845d855b92885b507001}{PlaneDataStore}}();}
+\DoxyCodeLine{00016\ \ \ \ \ \doxymbox{\hyperlink{class_plane_data_store_af5f506393f9c09c442a2ba2bba39da6d}{\string~PlaneDataStore}}();}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{comment}{//\ Open\ (or\ create)\ the\ database.\ Call\ once\ at\ server\ startup.}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_plane_data_store_a73e9a1637c217951145c32428b29e18b}{open}}(\textcolor{keyword}{const}\ std::string\&\ dbPath\ =\ \textcolor{stringliteral}{"{}telemetry.db"{}});}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Store\ a\ completed\ flight\ record.}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_plane_data_store_a233689c5ed6471af69e68f1b98d10067}{storeFlight}}(uint32\_t\ planeID,\ \textcolor{keywordtype}{double}\ avgFuelConsumption,\ \textcolor{keywordtype}{int}\ packetCount);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Get\ lifetime\ average\ fuel\ consumption\ for\ a\ plane\ (across\ all\ flights).}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{class_plane_data_store_a6f567791f3aa2d0461d11ea1387d1bd7}{getLifetimeAvg}}(uint32\_t\ planeID);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Close\ the\ database.\ Called\ at\ server\ shutdown.}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_plane_data_store_a1cca1254fdd9dceabb1365efed399d41}{close}}();}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{structsqlite3}{sqlite3}}*\ \ \ \doxymbox{\hyperlink{class_plane_data_store_a0287e51b2a1a45a7eae078cf42003b89}{m\_db}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00032\ \ \ \ \ std::mutex\ \doxymbox{\hyperlink{class_plane_data_store_a80b3a120c1766e632879723b234a1e75}{m\_mutex}};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_plane_data_store_a676de9273ec44b01b28278688ac3403b}{createTableIfNotExists}}();}
+\DoxyCodeLine{00035\ \};}
+
+\end{DoxyCode}
